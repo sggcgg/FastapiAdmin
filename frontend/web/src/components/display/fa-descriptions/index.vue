@@ -14,6 +14,8 @@
 </template>
 
 <script lang="ts">
+// 根据字段配置展示详情键值对，供只读详情弹窗复用。
+
 import { h, defineComponent, type PropType, type VNode } from "vue";
 import { ElDescriptions, ElDescriptionsItem, ElTag } from "element-plus";
 

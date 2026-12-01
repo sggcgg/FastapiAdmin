@@ -1,3 +1,5 @@
+# 数据库链式迁移，处理「补充早期工作流各界面菜单」。从 upgrade() 看升级操作，从 downgrade() 看脚本提供的回退路径。
+
 """workflow P0 menus: library, detail, design, inbox, monitor
 
 Revision ID: a1b2c3d4e5f6

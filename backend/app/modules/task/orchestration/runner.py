@@ -1,3 +1,5 @@
+# 校验画布结构并沿节点连线执行编排，生成逐节点输出、日志和运行状态。保存和历史记录由 service.py 处理。
+
 """任务编排校验与执行引擎。
 
 画布保存时只做结构校验；运行前做严格校验（开始/结束、处理器、参数、可达性），
@@ -37,6 +39,10 @@ def _spec_map() -> dict[str, dict[str, Any]]:
 
 
 def _path_value(data: Any, path: str) -> Any:
+    """按点分路径读取字典键和列表下标，缺少中间值时返回 None。
+
+    例如 ``items.0.price`` 取 items 列表第一项的 price。
+    """
     current = data
     for part in path.split("."):
         if isinstance(current, dict):
@@ -69,6 +75,7 @@ def _coerce(value: Any) -> Any:
 
 
 def _condition_matches(actual: Any, expected: Any, operator: str) -> bool:
+    """比较经过类型归一化的值。字典的 contains 判断键是否存在。"""
     left = _coerce(actual)
     right = _coerce(expected)
     if operator == "eq":
@@ -105,6 +112,8 @@ def _detect_cycle(graph: GraphSchema) -> list[str]:
     adjacency: dict[str, list[str]] = defaultdict(list)
     for edge in graph.edges:
         adjacency[edge.source].append(edge.target)
+    # 三色 DFS：未出现表示未访问，1 表示在当前递归栈上，2 表示已完成。
+    # 再次遇到 1 是环，遇到 2 可以跳过已检查的子图。
     color: dict[str, int] = {}
 
     def visit(node_id: str) -> bool:
@@ -138,6 +147,7 @@ def _reachable(graph: GraphSchema, start: str) -> set[str]:
 
 
 def _normalize_params(node: GraphNodeSchema, spec: dict[str, Any] | None) -> dict[str, Any]:
+    """按处理器元数据填充缺省参数，并转换表单传入的字符串。"""
     params = dict(node.data.params or {})
     definitions = (spec or {}).get("params", []) or []
     for definition in definitions:
@@ -185,6 +195,8 @@ def validate_graph(graph: GraphSchema, *, strict: bool) -> list[str]:
             errors.append(f"连线 {edge.id} 不能指向自己")
     errors.extend(_detect_cycle(graph))
 
+    # 草稿可暂时少配运行信息。例如先放上任务节点，下次编辑再选择处理器。
+    # 连线端点和环检查在两个模式都运行，因为画布结构需要先有效。
     starts = [node for node in graph.nodes if node.type == "start"]
     ends = [node for node in graph.nodes if node.type == "end"]
     handlers = [node for node in graph.nodes if node.type == "handler"]
@@ -244,6 +256,7 @@ def validate_graph(graph: GraphSchema, *, strict: bool) -> list[str]:
         if not handlers:
             errors.append("至少需要一个任务节点")
         if starts and not errors:
+            # 从唯一开始点沿所有边检查可达性。例如单独摆在角落的任务节点在运行前会被指出。
             reached = _reachable(graph, starts[0].id)
             for node in graph.nodes:
                 if node.id not in reached:
@@ -263,6 +276,15 @@ def _jsonable(value: Any) -> Any:
 
 
 async def run_graph(graph: GraphSchema) -> dict[str, Any]:
+    """从开始节点按连线深度优先执行编排。
+
+    Returns:
+        含整体状态、节点结果、日志和 UTC 起止时间的运行快照。
+        处理器异常会写进快照，尚未访问的节点标为 skipped。
+
+    Raises:
+        GraphValidationError: 画布未通过运行前检查。
+    """
     errors = validate_graph(graph, strict=True)
     if errors:
         raise GraphValidationError(errors)
@@ -291,6 +313,8 @@ async def run_graph(graph: GraphSchema) -> dict[str, Any]:
         logs.append(f"{datetime.now(UTC).strftime('%H:%M:%S')}  {message}")
 
     async def visit(node_id: str, last_output: Any) -> None:
+        # 分支汇合时只运行同一节点一次，输入取决于哪条路径先到达。
+        # 例如 A 和 B 都指向 C，A 路径先到时 C 只执行一次，使用 A 路径传来的输入。
         if node_id in visited:
             return
         visited.add(node_id)
@@ -328,6 +352,7 @@ async def run_graph(graph: GraphSchema) -> dict[str, Any]:
                 branch = "true" if matched else "false"
                 for edge in _outgoing(graph.edges, node.id):
                     if edge.sourceHandle == branch:
+                        # 后续节点继续收到原任务输出，条件结果只保留在本节点的执行记录中。
                         await visit(edge.target, last_output)
             else:
                 key = (node.data.handler or "").strip()
@@ -336,6 +361,7 @@ async def run_graph(graph: GraphSchema) -> dict[str, Any]:
                 if handler is None or spec is None:
                     raise ValueError(f"处理器不可用：{key}")
                 params = _normalize_params(node, spec)
+                # 同步处理器放到线程里，避免阻塞事件循环。等待超时后，已运行的线程仍可能继续执行。
                 output = await asyncio.wait_for(
                     asyncio.to_thread(handler, **params),
                     timeout=MAX_NODE_SECONDS,
@@ -352,6 +378,7 @@ async def run_graph(graph: GraphSchema) -> dict[str, Any]:
             log_line(f"「{node.data.label}」失败：{exc}")
             raise
         finally:
+            # 后继节点在递归返回前运行，因此这里的耗时可能包含下游节点。
             result["duration_ms"] = round((time.perf_counter() - node_started) * 1000)
 
     error: str | None = None
@@ -363,6 +390,7 @@ async def run_graph(graph: GraphSchema) -> dict[str, Any]:
         error = str(exc)
         logger.warning(f"任务编排运行失败: {error}")
 
+    # 统一结束未执行节点的状态。例如条件为真时，未访问的否分支由 pending 改为 skipped。
     for node_id, result in results.items():
         if result["status"] == "pending":
             result["status"] = "skipped"

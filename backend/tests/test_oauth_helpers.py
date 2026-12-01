@@ -1,3 +1,5 @@
+# 验证 oauth_helpers 相关行为。可以从 test_callback_url_host_validation、test_frontend_redirects 看起。
+
 """OAuth 跳转 URL/回调域名/前端重定向工具。"""
 
 from __future__ import annotations

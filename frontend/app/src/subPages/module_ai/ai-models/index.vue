@@ -1,4 +1,6 @@
 <script setup lang="ts">
+// 维护小程序 AI 模型配置，区分保存配置和选择当前模型两个操作。
+
 import type { AIModelConfig, AIModelForm } from '@/api/module_ai/chat'
 import { onLoad, onPullDownRefresh } from '@dcloudio/uni-app'
 import { computed, reactive, ref } from 'vue'
@@ -40,6 +42,7 @@ const form = reactive<AIModelForm>({
 const temperature = computed<number>({
   get: () => form.temperature ?? 0.7,
   set: (v) => {
+    // 把滑块值归整到一位小数。例如 0.7000000001 保存为 0.7。
     form.temperature = Math.round(v * 10) / 10
   },
 })
@@ -51,6 +54,7 @@ async function loadModels() {
     const res = await ChatAPI.getModels()
     // 接口返回 { items, active_id }，取 items 并过滤 null/undefined 元素
     models.value = (res.items || []).filter((m): m is AIModelConfig => m != null)
+    // 模型列表和当前使用的配置分别返回。例如保存一个新模型后，原有配置仍可能是启用项。
     activeId.value = res.active_id ?? null
   }
   catch {

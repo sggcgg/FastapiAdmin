@@ -1,3 +1,5 @@
+// 管理已打开标签、当前页和页面缓存排除记录。
+
 /**
  * 工作标签页状态管理模块
  *
@@ -380,7 +382,8 @@ export const useWorktabStore = defineStore(
 
     /**
      * KeepAlive 的 exclude 按「组件名」匹配，会一次性清掉所有同名实例。
-     * 仅当 remaining 中已无任何同名标签时，才把该组件名加入 exclude（支持同 route_name 多 path 并存）。
+     * 例如 /detail/1 和 /detail/2 共用详情组件，关闭其中一个时，另一个标签仍需要缓存。
+     * 只有 remaining 中没有同名标签时，才把组件名加入 exclude。
      */
     const pushExcludeIfLastSiblingOfName = (
       name: string | undefined,

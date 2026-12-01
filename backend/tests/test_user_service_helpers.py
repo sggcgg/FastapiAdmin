@@ -1,3 +1,5 @@
+# 验证 user_service_helpers 相关行为。可以从 test_import_gender、test_import_template_and_export 看起。
+
 """用户服务导入/导出/模板分支。"""
 
 from __future__ import annotations

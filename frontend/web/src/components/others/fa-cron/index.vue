@@ -245,6 +245,8 @@
 </template>
 
 <script setup lang="ts">
+// 编辑或预览 Cron 表达式，供定时任务配置复用。
+
 import { computed, nextTick, ref, watch } from "vue";
 import cronParser from "cron-parser";
 import dayjs from "dayjs";

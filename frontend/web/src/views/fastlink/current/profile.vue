@@ -332,6 +332,8 @@
 </template>
 
 <script lang="ts" setup>
+// 个人资料页面入口，组织页面的数据读取、展示及用户操作。
+
 import type { FormInstance, UploadRequestOptions, UploadFile } from "element-plus";
 import type { ElUpload } from "element-plus";
 import UserAPI, { type InfoFormState, type PasswordFormState } from "@/api/module_system/user";

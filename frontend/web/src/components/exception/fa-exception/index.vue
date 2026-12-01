@@ -109,6 +109,8 @@
 </style>
 
 <script setup lang="ts">
+// 提供异常页通用布局和用户可用的返回操作。
+
 import { useCommon } from "@/hooks/core/useCommon";
 import { useUserStore } from "@stores";
 

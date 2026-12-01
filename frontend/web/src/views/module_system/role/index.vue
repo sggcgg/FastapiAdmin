@@ -181,6 +181,8 @@
 </template>
 
 <script setup lang="ts">
+// 维护角色基本资料；菜单授权及数据范围设置交给 FaPermissonDrawer。
+
 import { computed } from "vue";
 import { useCrudForm } from "@/hooks/core/useCrudForm";
 import { confirmToggleStatus } from "@/hooks/core/useConfirm";

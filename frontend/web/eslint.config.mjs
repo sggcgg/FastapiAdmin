@@ -1,3 +1,5 @@
+// 配置 JavaScript、TypeScript 与 Vue 源码的 ESLint 检查规则。
+
 // ESLint 配置文件
 import fs from "fs";
 import path, { dirname } from "path";

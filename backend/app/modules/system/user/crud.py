@@ -1,3 +1,5 @@
+# 封装用户资料、账号与角色岗位关联的持久化操作。业务流程从 service.py 进入，通用查询和写入规则看 core/base_crud.py。
+
 from collections.abc import Sequence
 from datetime import datetime
 from typing import Any
@@ -44,12 +46,14 @@ class UserCRUD(CRUDBase[UserModel, UserCreateSchema, UserUpdateSchema]):
     async def set_user_roles(self, user_objs: Sequence[UserModel], role_objs: Sequence[Any]) -> None:
         """替换用户的角色关联（纯数据操作；目标对象加载与校验由 Service 完成）"""
         for obj in user_objs:
+            # ORM 根据集合变化更新中间表。例如角色从 A、B 改成 B、C 时，变更只涉及用户与角色的关联。
             obj.roles.clear()
             obj.roles.extend(role_objs)
         await self.db.flush()
 
     async def set_user_positions(self, user_objs: Sequence[UserModel], position_objs: Sequence[Any]) -> None:
         """替换用户的岗位关联（纯数据操作；目标对象加载与校验由 Service 完成）"""
+        # 空集合表示清空岗位关系。服务层决定何时把空选择传到这个数据方法。
         for obj in user_objs:
             obj.positions.clear()
             obj.positions.extend(position_objs)

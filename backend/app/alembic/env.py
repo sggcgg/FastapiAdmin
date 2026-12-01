@@ -1,3 +1,5 @@
+# Alembic 迁移入口，负责加载配置与 ORM metadata、选择迁移模式并控制自动生成范围。
+
 import asyncio
 from collections.abc import Iterable
 
@@ -16,17 +18,18 @@ from app.utils.import_util import ImportUtil
 
 ALEMBIC_VERSION_DIR.mkdir(parents=True, exist_ok=True)
 
+# 先导入模型再取 metadata。例如新增业务表若未注册到 metadata，自动迁移无法看到它。
 ImportUtil.find_models(MappedBase)
 
 alembic_config = context.config
 
 target_metadata = MappedBase.metadata
-alembic_config.set_main_option("sqlalchemy.url", settings.ASYNC_DB_URI)
+# Alembic 配置使用 ConfigParser 插值，先转义百分号，取出时才能还原 URL 的百分号编码。
+alembic_config.set_main_option("sqlalchemy.url", settings.ASYNC_DB_URI.replace("%", "%%"))
 
 
 def run_migrations_offline() -> None:
-    """离线模式运行迁移
-    """
+    """将迁移编译成 SQL 文本，例如用 upgrade --sql 生成待审查脚本。"""
     url = alembic_config.get_main_option("sqlalchemy.url")
     # 确保URL不为None
     if url is None:
@@ -44,7 +47,9 @@ def run_migrations_offline() -> None:
 
 
 def run_migrations_online() -> None:
-    """异步模式运行迁移
+    """连接实际数据库并执行迁移。
+
+    外层创建异步连接，run_sync 将它桥接给 Alembic 的同步迁移回调。
     """
     url = alembic_config.get_main_option("sqlalchemy.url")
     if url is None:

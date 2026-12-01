@@ -1,3 +1,5 @@
+# 验证 common_util_rows_integration 相关行为。可以从 test_row_serialization_branches 看起。
+
 """Row 序列化分支（真实 PG）。"""
 
 from __future__ import annotations

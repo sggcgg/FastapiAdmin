@@ -1,3 +1,5 @@
+# 验证 base_crud_edges 相关行为。可以从 test_loader_options、test_clear_non_soft 看起。
+
 """CRUDBase 主键/预加载/清空分支。"""
 
 from __future__ import annotations

@@ -1,3 +1,6 @@
+# 验证 utils_coverage 相关行为。
+# 可以从 test_banner_reads_file_and_missing、test_excel_read_dicts_and_async 看起。
+
 """小工具模块的全分支覆盖：banner / excel / password。"""
 
 from __future__ import annotations

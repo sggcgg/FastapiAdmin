@@ -1,3 +1,5 @@
+# 验证 integration_log_pg 相关行为。可以从 test_login_log_service、test_operation_log_service 看起。
+
 """真实 PostgreSQL 登录/操作日志服务集成。"""
 
 from __future__ import annotations

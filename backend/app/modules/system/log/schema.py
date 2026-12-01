@@ -1,3 +1,7 @@
+# 定义登录日志与操作日志的请求、校验或响应结构。
+# 控制器用于解析参数和声明响应，服务用于转换数据。
+# 本文件的入口可从 LoginLogCreateSchema、LoginLogOutSchema 看起。
+
 from pydantic import BaseModel, ConfigDict, Field, field_validator
 
 from app.core.base_schema import BaseQueryParam, BaseSchema

@@ -403,6 +403,8 @@
 </template>
 
 <script setup lang="ts">
+// 管理工单筛选、创建、处理和评论；状态转换规则由后端工单服务检查。
+
 import { formatDateTime, formatToDate } from "@utils";
 import { useCrudForm } from "@/hooks/core/useCrudForm";
 import TicketAPI, {
@@ -768,6 +770,7 @@ async function handleDialogConfirm() {
   if (!id) return;
   submitLoading.value = true;
   try {
+    // 处理弹窗只提交状态和非空回复。例如受理时没有填写回复，请求体只包含状态。
     const payload: Record<string, unknown> = {};
     if (formData.value.status !== undefined) payload.status = formData.value.status;
     if (formData.value.reply_content?.trim()) {
@@ -883,6 +886,7 @@ watch(
 async function loadComments(ticketId: number) {
   commentsLoading.value = true;
   try {
+    // 详情目前固定展示第一页。commentsTotal 保留接口统计的总数，即使页面只拿到最多 50 条。
     const res = await getTicketComments(ticketId, { page_no: 1, page_size: 50 });
     const result = res.data?.data;
     comments.value = (result?.items as TicketCommentTable[]) || [];

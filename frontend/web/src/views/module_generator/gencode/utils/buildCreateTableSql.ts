@@ -1,3 +1,5 @@
+// 将建表向导的字段配置转换为相应数据库方言的 SQL 文本。
+
 /**
  * 将「表结构」表单状态编译为可执行的 CREATE TABLE SQL（MySQL / PostgreSQL）。
  */
@@ -92,6 +94,7 @@ function buildPostgresTable(name: string, comment: string, columns: ColDef[]): s
   );
 }
 
+// PostgreSQL 列说明用独立语句生成。例如 nickname 的说明写成 COMMENT ON COLUMN 表名.nickname。
 function buildPostgresColumnComments(table: string, columns: ColDef[]): string {
   return columns
     .filter((c) => c.comment)

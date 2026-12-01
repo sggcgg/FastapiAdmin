@@ -195,6 +195,8 @@
 </template>
 
 <script setup lang="ts">
+// 编辑数据库列在生成表单、列表与筛选中的配置。
+
 import { Rank, Search } from "@element-plus/icons-vue";
 import { useDraggable } from "vue-draggable-plus";
 import type { GenTableSchema, GenTableColumnSchema } from "@/api/module_generator/gencode";

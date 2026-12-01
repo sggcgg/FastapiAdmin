@@ -1,3 +1,6 @@
+# 验证 redis_browser 相关行为。
+# 可以从 test_list_databases_parses_keyspace、test_scan_keys_returns_meta_and_cursor 看起。
+
 """Redis 通用键空间浏览（只读）回归测试。
 
 用假 Redis 客户端验证：INFO keyspace 解析、SCAN 分页与 type/ttl 批量获取、

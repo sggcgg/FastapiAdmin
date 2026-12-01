@@ -69,6 +69,8 @@
 </template>
 
 <script setup lang="ts">
+// 展示移动登录相关界面与入口。
+
 import { Iphone } from "@element-plus/icons-vue";
 import { ElMessage } from "element-plus";
 

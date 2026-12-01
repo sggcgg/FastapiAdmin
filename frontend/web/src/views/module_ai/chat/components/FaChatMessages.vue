@@ -16,6 +16,8 @@
 </template>
 
 <script setup lang="ts">
+// 承载并展示会话的消息列表。
+
 import WelcomeScreen from "./FaWelcomeScreen.vue";
 import FaMessageItem from "./FaMessageItem.vue";
 import type { ChatMessage } from "../types";

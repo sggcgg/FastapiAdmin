@@ -1,3 +1,5 @@
+# 查询和维护生成器元数据，并从数据库反射物理表、字段和约束，供导入及同步使用。
+
 import asyncio
 import re
 from collections.abc import Sequence
@@ -175,6 +177,7 @@ class GenTableCRUD(CRUDBase[GenTableModel, GenTableSchema, GenTableSchema]):
         name_kw = table_name.strip() if table_name else None
         comment_kw = table_comment.strip() if table_comment else None
 
+        # 列表与总数要复用过滤条件。例如按表注释搜索时，总数也只统计匹配的物理表。
         # MySQL / MariaDB
         if db_type in {"mysql", "mariadb"}:
             where_sql = "WHERE table_schema = :db AND table_type = 'BASE TABLE'"
@@ -238,7 +241,7 @@ class GenTableCRUD(CRUDBase[GenTableModel, GenTableSchema, GenTableSchema]):
                 )
             return items, total
 
-        # Fallback：回退旧逻辑（全量遍历再分页由上层处理）
+        # 其他方言先获取匹配表列表，再在此处按偏移量切片。例如 SQLite 仍走 Inspector。
         all_items = await self.get_db_table_list(table_name=name_kw, table_comment=comment_kw)
         total = len(all_items)
         return all_items[offset : offset + limit], total
@@ -386,6 +389,7 @@ class GenTableColumnCRUD(CRUDBase[GenTableColumnModel, GenTableColumnSchema, Gen
         # 获取唯一约束信息
         unique_columns = set()
         unique_constraints = inspector.get_unique_constraints(table_name)
+        # 这里把约束里的列展开为列级标记。例如联合唯一键的两列都会被标记，组合信息不会进入这个返回值。
         for constraint in unique_constraints:
             unique_columns.update(constraint.get("column_names", []))
 

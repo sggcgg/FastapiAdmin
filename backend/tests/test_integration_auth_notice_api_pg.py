@@ -1,3 +1,5 @@
+# 验证 integration_auth_notice_api_pg 相关行为。可以从 test_auth_controller_extra、test_notice_extra 看起。
+
 """认证/公告 controller 剩余接口。"""
 
 from __future__ import annotations

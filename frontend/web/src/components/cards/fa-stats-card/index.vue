@@ -43,6 +43,8 @@
 </template>
 
 <script setup lang="ts">
+// 封装统计指标卡片，让仪表盘页面传入数据后复用同一展示结构。
+
 defineOptions({ name: "FaStatsCard" });
 
 interface Props {

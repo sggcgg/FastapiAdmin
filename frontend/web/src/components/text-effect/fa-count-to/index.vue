@@ -9,6 +9,8 @@
 </template>
 
 <script setup lang="ts">
+// 在数字变动时展示递增或递减动画。
+
 import { computed, watch, nextTick, onUnmounted, shallowRef } from "vue";
 import { useTransition, TransitionPresets } from "@vueuse/core";
 

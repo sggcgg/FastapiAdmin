@@ -1,3 +1,5 @@
+// 配置提交信息需要遵循的格式。
+
 module.exports = {
   // 继承的规则
   extends: ["@commitlint/config-conventional"],

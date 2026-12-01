@@ -1,3 +1,7 @@
+# 定义数据库与 Redis 健康检查的 HTTP 接口，连接请求参数、依赖注入与结果封装。
+# 具体业务逻辑从调用的服务继续读。
+# 本文件的入口可从 health_check、health_stream_controller 看起。
+
 import asyncio
 from collections.abc import AsyncGenerator
 from typing import Annotated, Any
@@ -22,6 +26,8 @@ async def health_check(request: Request, settings: Annotated[Settings, Depends(g
     """健康检查：实时探测 DB / Redis 网络连通状态。"""
     redis: Any | None = getattr(request.app.state, "redis", None)
     info = await HealthService.collect(redis)
+    # 两个探测字段都为 1 才显示「系统健康」。
+    # 例如 Redis 探测失败时仍返回可读的 JSON，请检查 data.redis_status 与 msg。
     ok = info.db_status == 1 and info.redis_status == 1
     return SuccessResponse(data=info, msg=f"系统健康-{settings.VERSION}" if ok else f"服务异常-{settings.VERSION}")
 
@@ -42,4 +48,5 @@ async def health_stream_controller(
             "正常" if info.redis_status == 1 else "异常",
         )
         yield ServerSentEvent(raw_data=info.model_dump_json())
+        # 先产出首帧再等待。例如页面刚订阅就能拿到一份结果，无需先等 30 秒。
         await asyncio.sleep(30) # SSE 推送间隔（秒）

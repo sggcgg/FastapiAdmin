@@ -152,6 +152,8 @@
 </template>
 
 <script setup lang="ts">
+// 展示首页欢迎横幅或引导内容。
+
 import { computed } from "vue";
 import { useRouter } from "vue-router";
 import { useUserStore } from "@stores";

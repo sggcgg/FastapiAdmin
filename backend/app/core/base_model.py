@@ -1,3 +1,5 @@
+# 定义 SQLAlchemy 声明基类、共享字段和审计关联；业务 model.py 继承这些定义建模。
+
 from datetime import UTC, datetime
 
 from sqlalchemy import JSON, Boolean, DateTime, Index, Integer, MetaData, String
@@ -47,19 +49,10 @@ class MappedBase(AsyncAttrs, DeclarativeBase):
 
 
 class ModelMixin(MappedBase):
-    """模型混入类 - 提供通用字段和功能
+    """为业务模型提供主键、状态、时间戳和软删除字段。
 
-    基础模型混合类 Mixin: 一种面向对象编程概念, 使结构变得更加清晰
-
-    数据隔离设计原则：
-    ==================
-    数据权限 (created_id/updated_id):
-        - 配合角色的data_scope字段实现精细化权限控制
-        - 1:仅本人
-        - 2:本部门
-        - 3:本部门及以下
-        - 4:全部数据
-        - 5:自定义
+    角色的数据范围由 Permission 解释：1 为仅本人，2 为本部门及下级部门，3 为全部。
+    需要创建人字段的模型另用 UserMixin。例如查询业务记录时可以通过创建者关联筛选部门。
 
     SQLAlchemy加载策略说明:
     - select(默认): 延迟加载,访问时单独查询
@@ -162,7 +155,11 @@ class UserMixin(MappedBase):
 
     @declared_attr
     def created_by(self):
-        """创建人关联关系"""
+        """按审计人 ID 关联用户对象，供序列化和数据范围条件读取。
+
+        例如记录的 created_id 对应用户 ID，预加载后可以展示该用户的姓名。
+        declared_attr 会针对使用此混入类的每张模型表分别建立关系。
+        """
         return relationship(
             "UserModel",
             primaryjoin=f"foreign({self.__name__}.created_id) == remote(UserModel.id)",

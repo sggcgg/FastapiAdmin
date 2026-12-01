@@ -1,3 +1,5 @@
+// 覆盖项目中需要统一调整的 Element Plus 默认样式。
+
 // 优化 Element Plus 组件库默认样式
 // 业务色 hex 全部从 _fa-tokens.scss 引入（唯一来源）。
 // 运行时 setElementThemeColor() 动态覆盖 --el-color-primary。

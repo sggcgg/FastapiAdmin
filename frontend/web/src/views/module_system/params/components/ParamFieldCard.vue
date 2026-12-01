@@ -22,6 +22,8 @@
 </template>
 
 <script setup lang="ts">
+// 展示和编辑单个系统参数，提供保存或变更提示。
+
 defineOptions({ name: "ParamFieldCard" });
 
 interface Props {

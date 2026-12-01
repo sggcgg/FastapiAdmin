@@ -1,3 +1,5 @@
+// 加载并持久化系统配置，为品牌、展示及配置读取提供来源。
+
 /**
  * 系统配置状态管理模块
  *
@@ -58,6 +60,7 @@ export const useConfigStore = defineStore(
       if (!force && isConfigLoaded.value) {
         return;
       }
+      // 刷新按钮也受时间窗口限制。例如刚成功拉取就再次请求强刷，这次会沿用上次结果。
       if (force && Date.now() - _lastFetchedAt < MIN_FETCH_INTERVAL_MS) {
         return;
       }
@@ -86,6 +89,7 @@ export const useConfigStore = defineStore(
     function applyConfigList(list: ConfigTable[]) {
       list.forEach((item: ConfigTable) => {
         if (item.config_value !== undefined && item.config_key) {
+          // 把列表变成按键索引。例如站点标题可以直接从 configData.sys_name 读取。
           configData.value[item.config_key] = item;
         }
       });

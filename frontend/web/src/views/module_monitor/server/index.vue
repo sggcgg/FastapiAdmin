@@ -220,6 +220,8 @@
 </template>
 
 <script lang="ts" setup>
+// 显示 CPU、内存、磁盘和进程数据，并随组件激活情况启停刷新。
+
 import { Refresh } from "@element-plus/icons-vue";
 import ServerAPI, { type ServerInfo } from "@/api/module_monitor/server";
 import type { ColumnOption } from "@/types/component";
@@ -284,6 +286,7 @@ function progressStatus(level: Level): ProgressStatus {
 }
 
 const health = computed<{ type: Level; label: string; desc: string }>(() => {
+  // 健康提示取三类指标中最高的压力值。例如磁盘占用 90% 时，CPU 再空闲也会显示高风险级别。
   const max = Math.max(cpuUsage.value, memUsage.value, diskUsage.value);
   if (max >= DANGER_THRESHOLD) {
     return { type: "danger", label: "资源紧张", desc: "存在使用率超过 80% 的核心资源，请及时处理" };
@@ -414,6 +417,7 @@ function stopRefreshTimer() {
   }
 }
 
+// 挂载、缓存页恢复和自动刷新开关都可能启动定时器，先关闭旧定时器，避免换页回来后重复轮询。
 function startRefreshTimer() {
   stopRefreshTimer();
   if (!autoRefresh.value) return;

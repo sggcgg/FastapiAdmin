@@ -1,3 +1,5 @@
+# 验证 integration_redis_crud 相关行为。可以从 test_set_get_delete、test_expire_and_ttl 看起。
+
 """真实 Redis 集成测试：RedisCURD 常用语义（范围 A，不使用 mock）。"""
 
 from __future__ import annotations

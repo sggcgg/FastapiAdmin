@@ -14,6 +14,8 @@
 </template>
 
 <script setup lang="ts">
+// 将结构化 JSON 渲染成便于浏览的内容。
+
 defineOptions({ name: "FaJsonPretty" });
 
 import { computed } from "vue";

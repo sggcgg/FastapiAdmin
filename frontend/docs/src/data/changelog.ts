@@ -1,3 +1,5 @@
+// 组织文档站的版本变更数据，供更新记录视图展示。
+
 /**
  * Changelog 数据 — 真实项目历史(2024-01 → 2026-07)
  * 字段:version / date / features / improvements / fixes

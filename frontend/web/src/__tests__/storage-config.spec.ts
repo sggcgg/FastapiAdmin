@@ -1,3 +1,5 @@
+// 验证 storage-config 相关行为。可以从 storage config、失效标志位可设置/重置 看起。
+
 import { describe, expect, it } from "vitest";
 import {
   checkStorageInvalidated,

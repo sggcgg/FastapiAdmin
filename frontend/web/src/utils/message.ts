@@ -1,3 +1,5 @@
+// 合并短时间内重复的成功或失败消息，减少请求层和页面同时提示造成的重复弹窗。
+
 /**
  * 全局消息去重/合并。
  *
@@ -38,6 +40,7 @@ function installLevel(level: Level, duration: number): void {
     const text = textOf(options);
     if (!text) return raw(options);
 
+    // 同级消息按文本去重。例如请求层和页面同时报「保存失败」，合并后只展示一次。
     state.pending.add(text);
     if (state.timer) clearTimeout(state.timer);
     state.timer = setTimeout(() => {

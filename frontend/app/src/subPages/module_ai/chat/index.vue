@@ -1,4 +1,6 @@
 <script setup lang="ts">
+// 展示小程序聊天会话和历史窗口，通过 useAiChat 接收流式回复。
+
 import type { ChatMessage, ChatSession } from '@/api/module_ai/chat'
 import { onLoad, onUnload } from '@dcloudio/uni-app'
 import { computed, nextTick, ref } from 'vue'
@@ -46,6 +48,7 @@ const visibleMessages = computed(() => messages.value.slice(-messageWindow.value
 const hasOlderMessages = computed(() => messages.value.length > messageWindow.value)
 
 function loadOlderMessages() {
+  // 扩大当前已加载消息的渲染范围。例如已有 120 条时，首次只画最近 60 条，点一次可看最近 100 条。
   messageWindow.value += INCREMENT
   // 滚动到新增窗口边界，保持已读消息位置不跳变
   scrollTarget.value = `msg-${INCREMENT - 1}`
@@ -187,6 +190,7 @@ async function sendMessage() {
   scrollToBottom()
 
   try {
+    // 这次消息的回调共享同一个气泡。例如收到两段文本时，两段都会追加到同一条回复。
     await streamChat.sendMessage({ message: text, session_id: String(sid) }, {
       onChunk: (chunk) => {
         aiMsg.content += chunk

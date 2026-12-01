@@ -1,3 +1,5 @@
+// 提供小程序底部标签栏的共享状态或操作，供页面和标签栏布局对接。
+
 export interface TabbarItem {
   name: string
   value?: number

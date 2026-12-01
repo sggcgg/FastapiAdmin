@@ -1,3 +1,7 @@
+# 定义字典类型与字典项的 HTTP 接口，连接请求参数、依赖注入与结果封装。
+# 具体业务逻辑从调用的服务继续读。
+# 本文件的入口可从 get_type_detail_controller、get_type_list_controller 看起。
+
 from typing import Annotated, Any
 
 from fastapi import APIRouter, Body, Depends, Path, Query, Security, status
@@ -35,6 +39,8 @@ async def get_type_detail_controller(
     return SuccessResponse(data=result_dict, msg="获取字典类型详情成功")
 
 
+# 读这个接口可以串起典型列表链路：FastAPI 注入权限与会话，Query 解析筛选条件，Service 调用 CRUD 分页。
+# 例如 page_no=2 先进入分页参数，再由 Service 计算查询偏移。
 @DictRouter.get("/type/list", summary="查询字典类型", response_model=ResponseSchema[PageResultSchema[DictTypeOutSchema]])
 async def get_type_list_controller(
     auth: Annotated[AuthSchema, Security(AuthPermission(["module_system:dict_type:query"]))],

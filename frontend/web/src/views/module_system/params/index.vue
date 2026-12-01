@@ -249,6 +249,8 @@
 </template>
 
 <script setup lang="ts">
+// 按分组编辑系统参数，记录每项未保存的变更，并支持单项、分组和全部保存。
+
 import { ElMessage } from "element-plus";
 import ParamsAPI from "@/api/module_system/params";
 import { useConfigStore } from "@stores";
@@ -428,6 +430,7 @@ async function saveField(field: ParamField) {
 }
 
 async function saveGroup(fields: ParamField[]) {
+  // 分组保存会逐项请求。例如三项中有一项失败时，成功项更新基线，失败项仍可单独重试。
   const modified = fields.filter((f) => f.modified && f.id);
   if (modified.length === 0) {
     ElMessage.info("该分组无未保存的修改");
@@ -459,6 +462,7 @@ async function saveGroup(fields: ParamField[]) {
   }
 }
 
+// 全局保存从各组汇总待保存字段。仅修改了本地值且已有后端 ID 的字段才会进入队列。
 const modifiedFields = computed(() =>
   Object.values(fieldsMap)
     .flat()

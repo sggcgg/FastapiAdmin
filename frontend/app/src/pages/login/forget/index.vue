@@ -1,4 +1,6 @@
 <script setup lang="ts">
+// 承载小程序找回密码页面的输入和提交。
+
 import type { FormSchema } from '@wot-ui/ui/components/wd-form/types'
 import { reactive, ref } from 'vue'
 import { useI18n } from 'vue-i18n'

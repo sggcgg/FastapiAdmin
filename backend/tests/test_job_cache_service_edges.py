@@ -1,3 +1,5 @@
+# 验证 job_cache_service_edges 相关行为。可以从 test_job_service_edges、test_cache_browser_edges 看起。
+
 """调度日志服务/缓存浏览边缘。"""
 
 from __future__ import annotations

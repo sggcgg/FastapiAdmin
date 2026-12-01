@@ -1,3 +1,5 @@
+# 验证 dependencies_auth_unit 相关行为。可以从 test_authenticate_invalid_tokens、test_auth_permission 看起。
+
 """认证核心分支与权限校验。"""
 
 from __future__ import annotations

@@ -1,3 +1,5 @@
+// 验证 sys-error-handler 相关行为。可以从 sys error handler、忽略 ResizeObserver 噪声 看起。
+
 import { describe, expect, it, vi } from "vitest";
 vi.mock("@utils", () => ({
   Auth: { getAccessToken: () => "" },

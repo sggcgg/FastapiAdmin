@@ -40,6 +40,8 @@
 </template>
 
 <script setup lang="ts">
+// 编辑编排名称、描述等整体设置。
+
 import { computed } from "vue";
 
 defineOptions({ name: "OrchestrationSettingsDialog" });

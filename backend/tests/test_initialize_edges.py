@@ -1,3 +1,5 @@
+# 验证 initialize_edges 相关行为。可以从 test_apply_empty_db、test_apply_existing_and_autogen 看起。
+
 """初始化迁移/种子数据错误分支。"""
 
 from __future__ import annotations

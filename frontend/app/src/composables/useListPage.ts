@@ -1,3 +1,5 @@
+// 将业务 API 包装成小程序列表分页逻辑，统一首屏、刷新及下一页的调用方式。
+
 import type { AlovaGenerics, Method } from 'alova'
 import { usePagination } from 'alova/client'
 import { computed, ref } from 'vue'
@@ -104,7 +106,9 @@ export function useListPage<T, AG extends AlovaGenerics = AlovaGenerics>(options
     await loadData()
   }
 
-  /** 下一页：已到 total 上限时不再发请求 */
+  /** 当当前 data 条数达到 total 时停止继续翻页。
+   * 例如只有 8 条且每页 10 条时，已加载全部记录。
+   */
   async function loadNext() {
     if (total.value > 0 && (data.value?.length ?? 0) >= total.value)
       return

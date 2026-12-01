@@ -1,3 +1,7 @@
+# 定义公告与已读状态的 SQLAlchemy 存储结构，包括表字段、关系和约束。
+# 对外请求与响应字段看 schema.py。
+# 本文件的入口可从 NoticeModel、NoticeReadModel 看起。
+
 from datetime import datetime
 
 from sqlalchemy import DateTime, ForeignKey, Integer, String, Text, UniqueConstraint
@@ -28,6 +32,7 @@ class NoticeReadModel(ModelMixin):
 
     __tablename__: str = "sys_notice_read"
     __table_args__ = (
+        # 例如甲读过公告 7 后，乙仍可有自己的公告 7 已读记录；同一个用户和公告的组合只能有一行。
         UniqueConstraint("user_id", "notice_id", name="uq_sys_notice_read_user_notice"),
         {"comment": "公告已读记录表"},
     )

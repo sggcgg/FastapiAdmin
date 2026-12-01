@@ -1,3 +1,5 @@
+// 在 Vite 解析启动配置后打印开发环境、API 地址和端口等终端信息。
+
 import type { PluginOption, ResolvedConfig } from "vite";
 import pc from "picocolors";
 import { BANNER } from "./banner";

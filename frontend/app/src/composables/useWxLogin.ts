@@ -1,3 +1,5 @@
+// 封装 uni-app 微信登录和手机号快速登录入口，调用用户仓库完成登录状态更新。
+
 import { useI18n } from 'vue-i18n'
 import { useUserStore } from '@/store/userStore'
 

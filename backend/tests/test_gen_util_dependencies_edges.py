@@ -1,3 +1,5 @@
+# 验证 gen_util_dependencies_edges 相关行为。可以从 test_type_helpers、test_authenticate_guards 看起。
+
 """代码生成类型工具 / 认证依赖边缘。"""
 
 from __future__ import annotations

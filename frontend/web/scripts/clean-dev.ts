@@ -1,3 +1,5 @@
+// 提供开发期产物清理命令，在本地维护工作区前查看目标范围。
+
 // scripts/clean-dev.ts
 import fs from "fs/promises";
 import path from "path";

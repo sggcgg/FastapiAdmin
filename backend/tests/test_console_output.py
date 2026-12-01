@@ -1,3 +1,5 @@
+# 验证 console_output 相关行为。可以从 test_console_start_ready、test_console_start_failed 看起。
+
 """启动/关闭控制台面板渲染。"""
 
 from __future__ import annotations

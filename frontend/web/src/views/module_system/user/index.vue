@@ -254,6 +254,8 @@
 </template>
 
 <script setup lang="ts">
+// 维护账号资料与角色岗位关联，组合部门筛选、分页表格、表单和 Excel 导入导出。
+
 defineOptions({
   name: "User",
   inheritAttrs: false,
@@ -661,6 +663,8 @@ const {
   refreshRemove,
 } = useTable({
   core: {
+    // 页面定义用户接口和默认分页，useTable 承担加载状态和分页。
+    // 例如切到第 2 页时，hook 用新页码调用 fetchUserTableList，并用响应更新表格。
     apiFn: fetchUserTableList,
     apiParams: {
       page_no: 1,

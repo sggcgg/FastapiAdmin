@@ -1,3 +1,5 @@
+# 通过 Agno 的存储适配器创建、查询和维护聊天会话，按当前用户读取。聊天服务从这里获取历史数据。
+
 import json
 import threading
 import time
@@ -31,6 +33,7 @@ def _get_agno_db() -> Any:
     global _db_instance
     if _db_instance is None:
         with _db_lock:
+            # 锁内再次检查。例如两个线程同时首次访问，后拿锁的线程可直接复用前者创建的实例。
             if _db_instance is None:
                 db_type = settings.DATABASE_TYPE
                 # agno 异步 DB 内部走 SQLAlchemy asyncio 扩展（create_async_engine），
@@ -111,10 +114,10 @@ class ChatSessionCRUD:
         title: str | None = None,
         order_by: list[dict[str, str]] | None = None,
     ) -> tuple[list[dict[str, Any]], int]:
-        """分页查询会话（分页/排序/计数均在 DB 层完成）。
+        """按用户查询会话摘要，返回当前页和匹配总数。
 
-        使用 deserialize=False 返回原始字典，避免全量反序列化 runs 消息；
-        返回 (会话字典列表, 总数)。
+        例如输入「会议」作为标题关键字时，先筛出该用户的所有匹配会话再切页，
+        避免先截取一页而漏掉后面的匹配项。常规列表由数据库分页。
         """
         # 前端排序字段（created_time/updated_time）映射为 agno 会话表列名
         sort_by, sort_order = "updated_at", "desc"
@@ -148,6 +151,7 @@ class ChatSessionCRUD:
 
         rows: list[dict[str, Any]] = []
         total = 0
+        # 存储适配器可能返回列表，或返回列表加总数的二元组；统一成后续代码需要的 rows 和 total。
         if isinstance(result, tuple) and len(result) == 2:
             rows, total = list(result[0] or []), int(result[1] or 0)
         else:

@@ -1,3 +1,7 @@
+# 定义工单与评论的 HTTP 接口，连接请求参数、依赖注入与结果封装。
+# 具体业务逻辑从调用的服务继续读。
+# 本文件的入口可从 ticket_stats_controller、ticket_list_controller 看起。
+
 from typing import Annotated
 
 from fastapi import APIRouter, Body, Depends, Path, Query, Security, status

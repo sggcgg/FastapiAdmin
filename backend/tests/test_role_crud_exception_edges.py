@@ -1,3 +1,5 @@
+# 验证 role_crud_exception_edges 相关行为。可以从 test_role_relations、test_integrity_error_variants 看起。
+
 """角色关联 CRUD / 数据库异常分类。"""
 
 from __future__ import annotations

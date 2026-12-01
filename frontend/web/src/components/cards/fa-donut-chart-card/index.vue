@@ -39,6 +39,8 @@
 </template>
 
 <script setup lang="ts">
+// 封装环形图卡片，让仪表盘页面传入数据后复用同一展示结构。
+
 import { type EChartsOption } from "@/plugins/echarts";
 import { useChartOps, useChartComponent } from "@/hooks/core/useChart";
 

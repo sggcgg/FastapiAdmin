@@ -1,3 +1,5 @@
+// 组装 Web 开发服务器、API 转发、构建目标与插件。Vue 入口在 src/main.ts。
+
 import { defineConfig, loadEnv } from "vite";
 import vue from "@vitejs/plugin-vue";
 import autoprefixer from "autoprefixer";
@@ -45,6 +47,7 @@ export default ({ mode }: { mode: string }) => {
       host: true,
       port: Number(env.VITE_PORT),
       open: true,
+      // 开发时浏览器把 /api/v1 下的请求发到 Vite 同源地址，Vite 保留路径再转发到后端。
       proxy: {
         [env.VITE_APP_BASE_API]: {
           target: env.VITE_API_BASE_URL,

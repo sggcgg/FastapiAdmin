@@ -1,3 +1,5 @@
+# 验证 import_util_edges 相关行为。可以从 test_is_valid_model_edges 看起。
+
 """导入工具基础校验分支。"""
 
 from __future__ import annotations

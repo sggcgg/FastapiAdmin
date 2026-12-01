@@ -1,3 +1,5 @@
+# 验证 monitor_controllers 相关行为。可以从 test_server_info_controller、test_health_check_ok_and_fail 看起。
+
 """监控控制器基础分支（健康检查/服务器信息/SSE）。"""
 
 from __future__ import annotations

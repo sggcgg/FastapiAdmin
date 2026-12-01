@@ -1,3 +1,5 @@
+# 封装 OAuth2 凭据入口与 JWT 编解码；请求鉴权继续查看 dependencies.py，签发入口查看系统登录服务。
+
 from datetime import datetime
 
 import jwt

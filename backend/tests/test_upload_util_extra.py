@@ -1,3 +1,5 @@
+# 验证 upload_util_extra 相关行为。可以从 test_get_file_tree、test_delete_file 看起。
+
 """上传工具文件树/删除边界。"""
 
 from __future__ import annotations

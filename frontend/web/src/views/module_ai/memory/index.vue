@@ -147,6 +147,8 @@
 </template>
 
 <script setup lang="ts">
+// 维护历史会话列表，提供标题修改与详情查看；实际消息由会话详情接口提供。
+
 defineOptions({
   // 与菜单 route_name 一致：KeepAlive 的 include/exclude 按组件 name 匹配
   name: "Memory",
@@ -511,6 +513,7 @@ function handleEditTitle(row: ChatSession) {
 }
 
 async function handleSaveTitle(row: ChatSession) {
+  // 一行只认自己的编辑状态。例如切换到另一行后，上一行的保存事件不会提交当前输入。
   if (editingRowId.value !== row.id) return;
 
   const newTitle = editingTitle.value.trim();
@@ -519,6 +522,7 @@ async function handleSaveTitle(row: ChatSession) {
     return;
   }
 
+  // 输入清理后与原值相同就结束编辑，避免仅加尾部空格也发一次请求。
   if (newTitle === row.title) {
     editingRowId.value = null;
     return;

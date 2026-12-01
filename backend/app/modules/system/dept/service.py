@@ -1,3 +1,5 @@
+# 执行业务层的部门树流程，协调校验、数据库操作和其他依赖。接口入口可对照同目录 controller.py。
+
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.core.base_schema import AuthSchema, BatchSetAvailable
@@ -88,6 +90,10 @@ class DeptService:
         await DeptCRUD(self.auth, self.db).delete(ids=ids)
 
     async def set_available(self, data: BatchSetAvailable) -> None:
+        """沿部门树联动启用或停用。
+
+        例如启用子部门时同步启用其上级，停用某个上级部门时同步停用下级。
+        """
         dept_list = await DeptCRUD(self.auth, self.db).get_list()
         total_ids = []
 

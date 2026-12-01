@@ -1,3 +1,5 @@
+# 验证 integration_menu_pg 相关行为。可以从 test_menu_roundtrip、test_menu_duplicate_title 看起。
+
 """真实 PostgreSQL 菜单服务集成。"""
 
 from __future__ import annotations

@@ -54,6 +54,8 @@
 </template>
 
 <script setup lang="ts">
+// 展示首页待处理事项或工单摘要。
+
 import { computed } from "vue";
 import { useRouter } from "vue-router";
 import { formatDateTime } from "@utils";

@@ -1,3 +1,5 @@
+// 管理表格列顺序与显隐，并在页面重新打开时恢复用户设置。
+
 /**
  * 表格列配置：显隐、拖拽排序、增删改；与 `useTable` 的 `columnsFactory` 配合。
  * 导出 `getColumnVisibility` / `getColumnChecks` 供表头等处复用同一套 visible/checked 规则。
@@ -132,6 +134,7 @@ export function useTableColumns<T = any>(
       const settings = JSON.parse(raw) as { order: string[]; visibility: Record<string, boolean> };
       if (!settings?.order?.length) return;
 
+      // 本地只存列顺序和显隐。比如新版移除了「备注」、新增了「更新时间」，恢复时会跳过旧列并补上新列。
       const defaultCols = columnsFactory();
       const defaultKeys = defaultCols.map((c) => getColumnKey(c));
 

@@ -34,6 +34,8 @@
 </template>
 
 <script setup lang="ts">
+// 封装进度展示卡片，让仪表盘页面传入数据后复用同一展示结构。
+
 defineOptions({ name: "FaProgressCard" });
 
 interface Props {

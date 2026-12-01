@@ -1,3 +1,5 @@
+# 定义系统参数的请求、校验或响应结构。控制器用于解析参数和声明响应，服务用于转换数据。本文件的入口可从 ParamsBaseSchema、ParamsUpdateSchema 看起。
+
 import re
 
 from pydantic import BaseModel, ConfigDict, Field, field_validator

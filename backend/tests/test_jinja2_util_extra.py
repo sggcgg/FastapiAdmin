@@ -1,3 +1,5 @@
+# 验证 jinja2_util_extra 相关行为。可以从 test_normalize_column_type、test_business_name_slug_and_path 看起。
+
 """代码生成 Jinja 工具纯函数。"""
 
 from __future__ import annotations

@@ -1,3 +1,5 @@
+# 验证 app_lifespan_unit 相关行为。可以从 test_lifespan_start_stop 看起。
+
 """应用 lifespan 启停分支（依赖全部 mock）。"""
 
 from __future__ import annotations

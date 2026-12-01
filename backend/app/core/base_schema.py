@@ -1,3 +1,5 @@
+# 提供 Pydantic 通用模型，包括分页、会话、鉴权上下文及审计输出，供各模块的 schema.py 和 controller.py 引用。
+
 import json
 from datetime import datetime
 from typing import Any
@@ -71,7 +73,7 @@ class DownloadFileSchema(BaseModel):
 class SessionInfoSchema(BaseModel):
     """Redis 中存储的会话信息结构
 
-    由 ``AuthService._assemble_session_dict`` 构造，存入 Redis 后被认证、
+    由 ``AuthService._build_session_dict`` 构造，存入 Redis 后被认证、
     在线用户等模块读取。``OnlineOutSchema`` 为此结构的公开子集。
     """
 
@@ -97,7 +99,11 @@ class SessionInfoSchema(BaseModel):
 
 
 class JWTPayloadSchema(BaseModel):
-    """JWT载荷模型"""
+    """令牌签发和认证共用的载荷格式。
+
+    sub 存放会话编号。同一用户在两个设备登录时，可根据各自的会话编号管理登录状态。
+    is_refresh 让接口区分访问令牌和续期令牌。
+    """
 
     sub: str = Field(..., description="用户登录信息")
     is_refresh: bool = Field(default=False, description="是否刷新token")
@@ -147,7 +153,11 @@ class PaginationQueryParam(BaseModel):
     @field_validator("order_by")
     @classmethod
     def validate_order_by(cls, v: Any) -> Any:
-        """校验 order_by：None→默认升序，str→json.loads 转 list，list→直接返回，其他→抛异常。"""
+        """允许从查询字符串或 Python 列表提供排序规则。
+
+        例如 ``[{"status": "asc"}, {"id": "desc"}]`` 表示先按状态分组排序，
+        同状态内再按 ID 降序。省略时使用 ID 升序。
+        """
         if v is None:
             return [{"id": "asc"}]
         if isinstance(v, str):

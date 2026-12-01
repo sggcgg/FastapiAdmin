@@ -1,3 +1,7 @@
+# 定义用户资料、账号与角色岗位关联的请求、校验或响应结构。
+# 控制器用于解析参数和声明响应，服务用于转换数据。
+# 本文件的入口可从 CurrentUserUpdateSchema、UserForgetPasswordSchema 看起。
+
 import re
 from urllib.parse import urlparse
 
@@ -60,6 +64,7 @@ class CurrentUserUpdateSchema(BaseModel):
         """校验头像地址为合法的 HTTP/HTTPS URL"""
         if not value:
             return value
+        # 头像字段存可供页面访问的地址。例如完整的 HTTPS 图片 URL 可通过，只有本地文件名会缺少主机和协议。
         parsed = urlparse(str(value))
         if parsed.scheme in ("http", "https") and parsed.netloc:
             return value

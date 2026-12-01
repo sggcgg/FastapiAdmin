@@ -1,3 +1,5 @@
+# 数据库链式迁移，处理「调整示例与 AI 会话菜单」。从 upgrade() 看升级操作，从 downgrade() 看脚本提供的回退路径。
+
 """hide example demo menu and rename AI memory menu
 
 Revision ID: a5b6c7d8e9f0

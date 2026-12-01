@@ -1,3 +1,5 @@
+// 提供小程序分享相关的通用逻辑，供页面配置分享信息。
+
 import { onShareAppMessage, onShareTimeline } from '@dcloudio/uni-app'
 import { useI18n } from 'vue-i18n'
 

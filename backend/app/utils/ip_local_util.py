@@ -1,3 +1,5 @@
+# 为登录日志和会话计算客户端地址、来源指纹以及可选的离线归属地。
+
 import hashlib
 import ipaddress
 import json
@@ -160,6 +162,7 @@ class IpLocalUtil:
         if not cls.is_valid_ip(ip):
             return None
         assert ip is not None  # is_valid_ip 已确保非空
+        # 内网地址有自己的展示结果。例如本机请求的 127.0.0.1 会标为内网，跳过归属地开关和离线查询。
         if cls.is_private_ip(ip):
             return LOCATION_INTRANET
         if not await cls._is_location_enabled(redis):

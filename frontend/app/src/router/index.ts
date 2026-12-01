@@ -1,8 +1,12 @@
 /// <reference types="@uni-helper/vite-plugin-uni-pages/client" />
+// 从主包及分包页面生成小程序路由，统一执行首次访问和登录后的跳转守卫。
+
 import { createRouter } from '@wot-ui/router'
 import { pages, subPackages } from 'virtual:uni-pages'
 import { useUserStore } from '@/store/userStore'
 
+// virtual:uni-pages 提供主包页面和分包根路径，统一补成导航能直接使用的绝对路径。
+// 例如资料页由 subPages 和 module_system/profile/index 拼成 /subPages/module_system/profile/index。
 function generateRoutes() {
   const routes = pages.map((page) => {
     const newPath = `/${page.path}`

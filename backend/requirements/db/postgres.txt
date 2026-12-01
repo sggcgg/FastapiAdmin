@@ -1,3 +1,5 @@
+# 列出 PostgreSQL 方言使用的 Python 驱动等依赖。
+
 # ============================================================================
 # PostgreSQL 驱动（DATABASE_TYPE=postgres 时必需）
 #   asyncpg：异步驱动，对应 ASYNC_DB_URI（postgresql+asyncpg://）

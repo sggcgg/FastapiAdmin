@@ -16,6 +16,8 @@
 </template>
 
 <script setup lang="ts">
+// 提供系统主题和明暗模式选项。
+
 import { useSettingsStore } from "@stores";
 
 defineOptions({ name: "FaThemeSettings" });

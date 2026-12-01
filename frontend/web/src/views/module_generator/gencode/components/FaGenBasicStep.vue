@@ -261,6 +261,8 @@
 </template>
 
 <script setup lang="ts">
+// 编辑代码生成配置中的基础信息。
+
 import type { FormInstance, FormRules } from "element-plus";
 import { QuestionFilled } from "@element-plus/icons-vue";
 import type { GenTableSchema } from "@/api/module_generator/gencode";

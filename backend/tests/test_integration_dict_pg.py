@@ -1,3 +1,5 @@
+# 验证 integration_dict_pg 相关行为。可以从 test_dict_type_roundtrip、test_dict_type_duplicate 看起。
+
 """真实 PostgreSQL + Redis 字典类型/数据集成。"""
 
 from __future__ import annotations

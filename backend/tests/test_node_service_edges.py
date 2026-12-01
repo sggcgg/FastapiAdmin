@@ -1,3 +1,5 @@
+# 验证 node_service_edges 相关行为。可以从 test_create_none、test_update_invalid_trigger_and_none 看起。
+
 """定时任务节点服务错误/运行时分支。"""
 
 from __future__ import annotations

@@ -1,3 +1,5 @@
+# 验证 discover_build_edges 相关行为。可以从 test_bad_top_dir、test_no_router_and_empty_container 看起。
+
 """动态路由构建异常分支。"""
 
 from __future__ import annotations

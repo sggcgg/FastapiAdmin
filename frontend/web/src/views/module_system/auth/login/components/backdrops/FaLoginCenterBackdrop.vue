@@ -13,6 +13,8 @@
 </template>
 
 <script setup lang="ts">
+// 绘制居中登录布局使用的背景。
+
 import loginIcon from "@fa_imgs/background.svg";
 
 defineOptions({ name: "LoginCenterBackdrop" });

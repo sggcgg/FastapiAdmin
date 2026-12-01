@@ -1,5 +1,7 @@
 /// <reference types="vite/client" />
 /// <reference types="element-plus/global" />
+// 声明或汇出构建环境变量相关类型与取值约定，供调用方和编译器使用。
+
 
 // https://cn.vitejs.dev/guide/env-and-mode
 

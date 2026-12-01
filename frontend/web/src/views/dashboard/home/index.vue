@@ -87,6 +87,8 @@
 </template>
 
 <script setup lang="ts">
+// 组装首页仪表盘的公告、状态和待办板块；各板块共用的数据请求在 composables/useHomeData.ts。
+
 defineOptions({ name: "Home", inheritAttrs: false });
 
 import { computed, defineAsyncComponent, ref } from "vue";

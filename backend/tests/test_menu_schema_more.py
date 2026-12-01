@@ -1,3 +1,5 @@
+# 验证 menu_schema_more 相关行为。可以从 test_menu_update_normalize 看起。
+
 """菜单 schema 归一化分支。"""
 
 from __future__ import annotations

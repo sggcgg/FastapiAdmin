@@ -9,6 +9,8 @@
 </template>
 
 <script setup lang="ts">
+// 把传入的数据和配置转换为折线图选项，交给公共图表逻辑渲染。
+
 import { graphic, type EChartsOption } from "@/plugins/echarts";
 import { getCssVar, hexToRgba } from "@utils";
 import { useChartOps, useChartComponent } from "@/hooks/core/useChart";

@@ -1,3 +1,6 @@
+# 验证 ai_model_probe 相关行为。
+# 可以从 test_probe_available_models_returns_ids、test_probe_available_models_error_status_hides_key 看起。
+
 """AI 接口探测（拉取模型列表 / 连通性测试）回归测试。
 
 不访问真实网络：把 ``httpx.AsyncClient`` 替换为假客户端，验证 URL/请求头/请求体，

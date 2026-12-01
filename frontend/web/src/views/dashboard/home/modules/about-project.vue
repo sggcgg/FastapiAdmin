@@ -29,6 +29,8 @@
 </template>
 
 <script setup lang="ts">
+// 展示首页中的项目简介及项目入口。
+
 import AppConfig from "@/config";
 import { WEB_LINKS } from "@utils";
 

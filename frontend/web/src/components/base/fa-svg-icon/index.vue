@@ -4,6 +4,8 @@
 </template>
 
 <script setup lang="ts">
+// 把传入图标名或资源渲染为统一图标样式。
+
 import { Icon } from "@iconify/vue";
 
 defineOptions({ name: "FaSvgIcon", inheritAttrs: false });

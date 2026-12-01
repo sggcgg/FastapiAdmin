@@ -1,3 +1,5 @@
+// 将翻译键转换为小程序导航栏标题，供页面在显示时同步语言。
+
 import { onShow } from '@dcloudio/uni-app'
 import { watch } from 'vue'
 import { useI18n } from 'vue-i18n'

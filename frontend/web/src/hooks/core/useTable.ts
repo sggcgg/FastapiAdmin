@@ -1,3 +1,5 @@
+// 负责业务列表的请求、分页、筛选、缓存和同请求合并，供 FaTable 页面使用。
+
 /**
  * 表格列表数据组合式函数。
  *
@@ -379,6 +381,7 @@ function useTableImpl<TApiFn extends (params: any) => Promise<any>>(
       requestParams = filteredParams as TParams;
     }
 
+    // 相同参数复用进行中的 Promise。例如页面初始化和搜索同时请求第 1 页时，只发起一组同参查询。
     const dedupeKey = stableDedupeKeyFromParams(requestParams);
 
     if (inFlightDedupePromise !== null && inFlightDedupeKey === dedupeKey) {
@@ -438,6 +441,7 @@ function useTableImpl<TApiFn extends (params: any) => Promise<any>>(
           logger.log("HTTP 请求", dedupeKey);
           const response = await apiFn(requestParams);
 
+          // 这里用 signal 判定响应已作废。比如第 2 页响应晚于第 3 页返回时，旧数据不会写回表格。
           if (currentController.signal.aborted) {
             throw new Error("请求已取消");
           }

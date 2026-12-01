@@ -1,3 +1,5 @@
+// 定义公共弹层的 props、选项或事件类型。
+
 import type {
   DialogProps,
   DrawerProps,

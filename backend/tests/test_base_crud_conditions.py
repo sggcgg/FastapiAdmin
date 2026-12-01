@@ -1,3 +1,5 @@
+# 验证 base_crud_conditions 相关行为。可以从 test_resolve_condition_all_operators、test_parse_order 看起。
+
 """CRUDBase 条件解析/排序/预加载分支。"""
 
 from __future__ import annotations

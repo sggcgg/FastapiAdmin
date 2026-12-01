@@ -21,6 +21,8 @@
 </template>
 
 <script setup lang="ts">
+// 调整菜单展示样式。
+
 import { MenuThemeEnum, MenuTypeEnum } from "@/enums/appEnum";
 import AppConfig from "@/config";
 

@@ -84,6 +84,8 @@
 </template>
 
 <script setup lang="ts">
+// 提供菜单项相关的右侧操作入口。
+
 import { ref, computed } from "vue";
 import type { CSSProperties } from "vue";
 

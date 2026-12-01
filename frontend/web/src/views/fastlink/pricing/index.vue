@@ -126,6 +126,8 @@
 </template>
 
 <script setup lang="ts">
+// 版本价格介绍页面入口，组织页面的数据读取、展示及用户操作。
+
 import { ref, computed, onMounted } from "vue";
 import { ElMessage } from "element-plus";
 

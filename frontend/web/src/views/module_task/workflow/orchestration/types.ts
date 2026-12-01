@@ -1,3 +1,5 @@
+// 声明或汇出画布任务编排相关类型与取值约定，供调用方和编译器使用。
+
 import type { ConditionConfig, OrchestrationNodeKind } from "@/api/module_task/orchestration";
 
 export interface PaletteItem {

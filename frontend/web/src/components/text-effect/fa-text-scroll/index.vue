@@ -46,6 +46,8 @@
 </template>
 
 <script setup lang="ts">
+// 对长文本或提示项提供可重复使用的滚动展示。
+
 import { ref, computed, watch, onMounted, onBeforeUnmount } from "vue";
 import { storeToRefs } from "pinia";
 import DOMPurify from "dompurify";

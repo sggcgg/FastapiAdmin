@@ -13,6 +13,8 @@
 </template>
 
 <script setup lang="ts">
+// 统一表格行中的操作按钮展示。
+
 defineOptions({ name: "FaButtonTable" });
 
 interface Props {

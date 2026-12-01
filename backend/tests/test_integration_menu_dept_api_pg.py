@@ -1,3 +1,5 @@
+# 验证 integration_menu_dept_api_pg 相关行为。可以从 test_menu_controller、test_dept_controller 看起。
+
 """菜单/部门 controller 接口。"""
 
 from __future__ import annotations

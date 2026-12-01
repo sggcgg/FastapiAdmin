@@ -1,3 +1,5 @@
+// 声明或汇出路由与菜单相关类型与取值约定，供调用方和编译器使用。
+
 import "vue-router";
 import type { RouteRecordRaw } from "vue-router";
 

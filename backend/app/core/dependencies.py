@@ -1,3 +1,5 @@
+# 提供 FastAPI 请求依赖，包括数据库事务、Redis 客户端、当前登录用户和操作权限校验。
+
 import hashlib
 import json
 from collections.abc import AsyncGenerator
@@ -21,10 +23,13 @@ from app.core.security import OAuth2Schema, decode_access_token
 
 
 async def db_getter() -> AsyncGenerator[AsyncSession, None]:
-    """数据库会话 — 请求级生命周期管理。
+    """为请求提供带事务的异步会话。
 
-    一个 HTTP 请求内所有 SQL 共享同一个事务：要么全成功，要么全失败。
-    读操作也走这个事务（牺牲一点 MVCC 隔离换取读已写一致性）。
+    依赖复用时，路由和下游服务共享这次请求的会话。事务上下文正常退出时提交，
+    抛异常时回滚尚未提交的事务。服务显式提交会提前结束当前事务。
+
+    Yields:
+        传给 Service 或 CRUD 的 AsyncSession。
     """
     async with async_db_session() as session, session.begin():
         yield session
@@ -236,6 +241,7 @@ async def _authenticate(
             expire=session_ttl if session_ttl and session_ttl > 0 else settings.REFRESH_TOKEN_EXPIRE_SECONDS,
         )
 
+    # 例如角色刚被停用时，即使客户端还持有旧令牌，本次 AuthSchema 也采用重新计算的权限。
     user = CoreUserSchema.model_validate(user_obj)
     return AuthSchema(
         user=user,
@@ -255,7 +261,11 @@ async def _revoke_session(crud: RedisCURD, session_id: str) -> None:
 
 
 class AuthPermission:
-    """权限验证类"""
+    """校验接口操作权限，并向路由提供登录上下文。
+
+    参数列表按「任意一项匹配」判断。空列表表示接口仅要求登录。
+    业务记录的可见范围由查询层的 Permission 另行计算。
+    """
 
     def __init__(
         self,

@@ -1,3 +1,5 @@
+// 声明或汇出图表参数相关类型与取值约定，供调用方和编译器使用。
+
 import type { EChartsOption } from "@/plugins/echarts";
 
 /** 图例位置类型 */

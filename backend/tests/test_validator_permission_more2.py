@@ -1,3 +1,5 @@
+# 验证 validator_permission_more2 相关行为。可以从 test_validator_extra、test_permission_more 看起。
+
 """验证器/数据权限剩余分支。"""
 
 from __future__ import annotations

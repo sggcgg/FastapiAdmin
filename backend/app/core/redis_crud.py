@@ -1,3 +1,5 @@
+# 封装 Redis 客户端的生命周期、缓存命令和带所有者校验的锁操作，供会话、调度和配置服务使用。
+
 from typing import Any
 
 from fastapi import FastAPI
@@ -31,6 +33,7 @@ async def redis_connect(app: FastAPI, status: bool) -> Redis | None:
                 max_connections=settings.POOL_SIZE,
                 socket_timeout=settings.POOL_TIMEOUT,
             )
+            # 把共享客户端挂到当前应用实例。例如健康检查从 request.app.state.redis 复用它。
             app.state.redis = rd
             if await rd.ping():  # pyright: ignore[reportGeneralTypeIssues]
                 return rd
@@ -174,7 +177,9 @@ class RedisCURD:
             return False
 
     async def lock(self, key: str, expire: int, value: str | None = None) -> tuple[bool, str]:
-        """获取分布式锁
+        """获取带有效期的分布式锁。
+
+        例如两个 worker 同时争抢调度锁，只有写入成功的进程能用返回的锁值续期或释放。
 
         参数:
         - key (str): 锁键名

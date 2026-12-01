@@ -1,3 +1,5 @@
+# 提供 Compose 的本地附加设置，启动时由 Compose 将这些设置与主配置合并。
+
 # 优化项：静态资源缓存 + nginx 版本固定。撤销：删除本文件并重建 nginx。
 services:
   nginx:

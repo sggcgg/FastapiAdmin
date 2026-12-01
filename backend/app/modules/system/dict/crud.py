@@ -1,3 +1,5 @@
+# 封装字典类型与字典项的持久化操作。业务流程从 service.py 进入，通用查询和写入规则看 core/base_crud.py。
+
 from collections.abc import Sequence
 from typing import Any
 
@@ -80,6 +82,7 @@ class DictDataCRUD(CRUDBase[DictDataModel, DictDataCreateSchema, DictDataUpdateS
         - Sequence[DictDataModel]: 数据字典数据模型序列
         """
         search: dict[str, Any] = {"dict_type": dict_type}
+        # 0 是有效状态。例如下拉框默认只查启用项，传 None 才会同时查询停用项。
         if status is not None:
             search["status"] = status
         return await self.get_list(search=search, order_by=[{"id": "asc"}])

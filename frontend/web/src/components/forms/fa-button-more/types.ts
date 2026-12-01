@@ -1,3 +1,5 @@
+// 描述「更多」菜单项的标识、文案与交互属性。
+
 /** FaButtonMore 组件相关类型 */
 
 export interface ButtonMoreItem {

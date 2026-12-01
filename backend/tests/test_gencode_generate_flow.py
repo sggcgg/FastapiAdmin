@@ -1,3 +1,5 @@
+# 验证 gencode_generate_flow 相关行为。可以从 test_generate_code_success、test_batch_gen_code 看起。
+
 """代码生成主流程成功路径（隔离文件系统/菜单/模板）。"""
 
 from __future__ import annotations

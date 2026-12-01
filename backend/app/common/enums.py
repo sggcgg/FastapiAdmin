@@ -1,3 +1,5 @@
+# 定义业务状态码、环境类型和 Redis 命名空间等枚举，供控制器、服务和配置共用。
+
 from enum import Enum, unique
 
 

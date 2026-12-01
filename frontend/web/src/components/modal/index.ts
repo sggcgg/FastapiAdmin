@@ -1,3 +1,5 @@
+// 集中导出可复用的弹层组件。
+
 /** 通用弹窗、抽屉（与业务 CRUD 解耦） */
 export { default as FaDialog } from "./fa-dialog/index.vue";
 export { default as FaDrawer } from "./fa-drawer/index.vue";

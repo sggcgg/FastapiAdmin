@@ -7,6 +7,8 @@
 </template>
 
 <script setup lang="ts">
+// 封装页面上传控件共用的基础行为，供业务上传组件复用。
+
 import { ref } from "vue";
 import { ElUpload } from "element-plus";
 

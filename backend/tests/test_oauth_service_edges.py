@@ -1,3 +1,5 @@
+# 验证 oauth_service_edges 相关行为。可以从 test_github_token_edges 看起。
+
 """GitHub OAuth token 错误分支。"""
 
 from __future__ import annotations

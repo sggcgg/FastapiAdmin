@@ -1,3 +1,5 @@
+// 集中读取和应用设置面板需要的共享状态。
+
 import { MenuTypeEnum, MenuThemeEnum } from "@/enums/appEnum";
 import { useSettingsStore } from "@stores";
 import { MOBILE_BREAKPOINT } from "@/utils/constants/definitions";

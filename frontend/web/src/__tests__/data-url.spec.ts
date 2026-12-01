@@ -1,3 +1,5 @@
+// 验证 data-url 相关行为。可以从 dataURLToFile、无效 data URL 抛错 看起。
+
 import { describe, expect, it } from "vitest";
 import { dataURLToFile } from "@/utils/file/dataUrl";
 

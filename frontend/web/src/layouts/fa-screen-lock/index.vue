@@ -146,6 +146,8 @@
 </template>
 
 <script setup lang="ts">
+// 提供界面锁屏和恢复操作。
+
 defineOptions({ name: "FaScreenLock" });
 import type { FormInstance, FormRules } from "element-plus";
 import FaDialog from "@/components/modal/fa-dialog/index.vue";

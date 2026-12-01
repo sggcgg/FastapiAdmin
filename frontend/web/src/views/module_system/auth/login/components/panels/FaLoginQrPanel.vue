@@ -34,6 +34,8 @@
 </template>
 
 <script setup lang="ts">
+// 展示扫码登录入口或提示区域。
+
 import QrcodeVue from "qrcode.vue";
 import type { Level, RenderAs } from "qrcode.vue";
 

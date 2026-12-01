@@ -1,3 +1,5 @@
+// 保存小程序的系统配置缓存，页面读取公用参数时复用已加载数据。
+
 import type { ParamsItem } from '@/api/module_system/params'
 import { defineStore } from 'pinia'
 import ParamsAPI from '@/api/module_system/params'

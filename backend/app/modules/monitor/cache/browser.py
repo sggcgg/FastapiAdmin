@@ -1,3 +1,5 @@
+# 按 Redis 逻辑库扫描键并读取类型化详情，供缓存监控页面浏览与翻页。
+
 """Redis 通用键空间浏览（**只读**）。
 
 与 ``CacheService`` 的区别：后者按应用缓存名前缀浏览（``cache_names``），只覆盖本系统自己的键；
@@ -119,6 +121,7 @@ class RedisBrowserService:
             metas: list[RedisKeyMetaSchema] = []
             if keys:
                 # pipeline 批量取 type/ttl，避免逐键往返
+                # SCAN 只给键名，用 pipeline 合并 TYPE 和 TTL 的网络往返，两项结果按入队顺序取回。
                 async with client.pipeline(transaction=False) as pipe:
                     for key in keys:
                         pipe.type(key)
@@ -159,6 +162,7 @@ class RedisBrowserService:
             except Exception:
                 size = None
 
+            # 敏感键仍可展示类型和过期时间，值本身在这里直接拦截。
             if is_sensitive_key(key):
                 return RedisValueSchema(
                     key=key,

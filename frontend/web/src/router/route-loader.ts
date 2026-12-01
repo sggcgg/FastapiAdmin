@@ -1,3 +1,5 @@
+// 把菜单中的组件路径变成 Vue 组件，并注册或卸载转换后的动态路由。
+
 /**
  * 动态路由加载管道
  *
@@ -21,6 +23,8 @@ import {
 // ──────── ComponentLoader ────────
 
 /** 页面组件映射表（eager 加载：src/views 及 layouts 下所有 .vue 文件） */
+// Vite 在构建时收集候选组件，运行时用菜单路径查这个映射。
+// 例如菜单组件路径 module_system/user 对应 /src/views/module_system/user/index.vue。
 const pageComponents = import.meta.glob("/src/{views,layouts}/**/*.vue", { eager: true });
 
 /**

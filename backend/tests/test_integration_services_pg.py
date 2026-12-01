@@ -1,3 +1,5 @@
+# 验证 integration_services_pg 相关行为。可以从 test_role_service_roundtrip、test_role_service_duplicate 看起。
+
 """真实 PostgreSQL 服务层集成：角色/用户 CRUD 与约束。"""
 
 from __future__ import annotations

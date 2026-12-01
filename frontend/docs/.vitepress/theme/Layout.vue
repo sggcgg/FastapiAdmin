@@ -1,4 +1,6 @@
 <script setup lang="ts">
+// 组织 VitePress 页面布局及文档站自定义展示区域。
+
 import { computed } from 'vue'
 import { useData, useRoute } from 'vitepress'
 import DefaultTheme from 'vitepress/theme'

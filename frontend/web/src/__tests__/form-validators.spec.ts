@@ -1,3 +1,5 @@
+// 验证 form-validators 相关行为。可以从 form validators、trimSpaces 非字符串回退空串 看起。
+
 import { describe, expect, it } from "vitest";
 import {
   PasswordStrength,

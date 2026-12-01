@@ -1,3 +1,6 @@
+# 验证 gencode_generate_validation 相关行为。
+# 可以从 test_generate_rejects_empty_table、test_generate_rejects_missing_module_and_function 看起。
+
 """代码生成写入前校验。"""
 
 from __future__ import annotations

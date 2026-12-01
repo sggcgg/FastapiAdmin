@@ -1,3 +1,5 @@
+# 数据库链式迁移，处理「合并调度器监控与节点菜单入口」。从 upgrade() 看升级操作，从 downgrade() 看脚本提供的回退路径。
+
 """merge cronjob monitor and node menus
 
 Revision ID: e9f0a1b2c3d4

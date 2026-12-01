@@ -1,3 +1,5 @@
+# 定义账号登录、令牌与身份验证的请求、校验或响应结构。控制器用于解析参数和声明响应，服务用于转换数据。本文件的入口可从 CaptchaOutSchema、LoginOutSchema 看起。
+
 from typing import Any
 
 from pydantic import BaseModel, ConfigDict, Field

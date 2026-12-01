@@ -1,3 +1,5 @@
+# 验证 user_service_guards 相关行为。可以从 test_user_service_no_id_guards、test_user_import_errors 看起。
+
 """用户服务守卫分支（真实 PG）。"""
 
 from __future__ import annotations

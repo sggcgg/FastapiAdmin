@@ -1,3 +1,6 @@
+# 验证 integration_scheduler_pg 相关行为。
+# 可以从 test_reconcile_real_db_registers_and_removes、test_reconcile_read_failure_is_safe 看起。
+
 """真实 PostgreSQL 调度器节点自愈集成（不启动真实 APScheduler）。"""
 
 from __future__ import annotations

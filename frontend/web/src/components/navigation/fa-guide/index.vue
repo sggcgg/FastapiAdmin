@@ -59,6 +59,8 @@
 </template>
 
 <script setup lang="ts">
+// 驱动页面功能引导，关联步骤和被高亮的界面位置。
+
 defineOptions({ name: "FaGuide" });
 import { MenuTypeEnum } from "@/enums/appEnum";
 import { computed } from "vue";

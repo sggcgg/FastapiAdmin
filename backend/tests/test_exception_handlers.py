@@ -1,3 +1,5 @@
+# 验证 exception_handlers 相关行为。可以从 test_handlers 看起。
+
 """全局异常处理器：业务/HTTP/校验/数据库/未知异常。"""
 
 from __future__ import annotations

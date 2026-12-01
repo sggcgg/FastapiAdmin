@@ -1,3 +1,6 @@
+# 验证 integration_gencode_generate_pg 相关行为。
+# 可以从 test_generate_code_isolated、test_generate_guards 看起。
+
 """代码生成写盘（隔离到临时仓库目录，不污染真实仓库）。"""
 
 from __future__ import annotations

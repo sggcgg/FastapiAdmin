@@ -1,3 +1,5 @@
+// 定义项目公共组件可复用的样式变量。
+
 // 主题色 token 单一来源（partial，不单独编译）
 // 任何 SCSS 模块需要使用功能性色 hex 值，都从这里 @use 引入：
 //   @use "@styles/core/fa-tokens" as *;

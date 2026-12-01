@@ -85,6 +85,8 @@
 </template>
 
 <script setup lang="ts">
+// 按任务或全局条件加载并分页展示执行日志。
+
 import { h } from "vue";
 import { Refresh } from "@element-plus/icons-vue";
 import JobAPI, { type JobLogPageQuery, type JobLogTable } from "@/api/module_task/cronjob/job";
@@ -225,6 +227,7 @@ async function load() {
 watch(
   () => props.visible,
   (visible) => {
+    // 打开抽屉时从第一页重新拉取。例如刚做完一次手动运行，重开可查询最新执行记录。
     if (!visible) return;
     pageNo.value = 1;
     void load();

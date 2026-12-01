@@ -1,3 +1,5 @@
+// 验证 permission-check 相关行为。可以从 checkPerm、空权限视为有权限 看起。
+
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 const mocks = vi.hoisted(() => ({ user: {} as any }));

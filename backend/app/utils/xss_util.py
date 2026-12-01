@@ -1,3 +1,5 @@
+# 按允许列表清理富文本 HTML，供公告、工单等需要存放或展示富文本的功能调用。
+
 import bleach
 from bleach.css_sanitizer import CSSSanitizer
 
@@ -108,6 +110,7 @@ def sanitize_html(content: str) -> str:
     if not content:
         return content
 
+    # 清理时保留允许的排版标签。例如粗体可保留，HTML 注释会被移除。
     return bleach.clean(
         content,
         tags=ALLOWED_TAGS,

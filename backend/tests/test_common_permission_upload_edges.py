@@ -1,3 +1,5 @@
+# 验证 common_permission_upload_edges 相关行为。可以从 test_row_and_transform、test_traversal_children 看起。
+
 """通用工具/权限/上传工具边缘。"""
 
 from __future__ import annotations

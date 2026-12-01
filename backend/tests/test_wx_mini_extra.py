@@ -1,3 +1,5 @@
+# 验证 wx_mini_extra 相关行为。可以从 test_check_wx_error、test_code2session 看起。
+
 """微信小程序服务外部边界（无真实微信服务时 mock HTTP）。"""
 
 from __future__ import annotations

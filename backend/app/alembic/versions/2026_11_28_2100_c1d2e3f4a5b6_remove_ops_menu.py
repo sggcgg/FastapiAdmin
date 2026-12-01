@@ -1,3 +1,5 @@
+# 数据库链式迁移，处理「移除已下线的运维菜单」。从 upgrade() 看升级操作，从 downgrade() 看脚本提供的回退路径。
+
 """remove removed ops menu entries
 
 Revision ID: c1d2e3f4a5b6

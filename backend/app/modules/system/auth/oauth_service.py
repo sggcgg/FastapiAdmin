@@ -1,3 +1,5 @@
+# 组织第三方 OAuth 授权入口、回调处理与本地用户登录。路由入口在同目录 controller.py。
+
 """第三方 OAuth2 登录（微信开放平台扫码、QQ、GitHub、Gitee）。
 
 各平台需在开放平台登记「授权回调域 / redirect_uri」为：
@@ -438,6 +440,7 @@ async def start_oauth_login(
         if not redirect_uri:
             raise CustomException(msg="缺少 redirect_uri 参数")
         state = secrets.token_urlsafe(32)
+        # 跳离本站前保存本次授权的 state 与回跳地址，供回调恢复同一次登录上下文。
         await save_oauth_state(
             redis=redis,
             state=state,

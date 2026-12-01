@@ -1,3 +1,5 @@
+// 为搜索栏和编辑表单共用模型克隆、字段属性解析和提交数据清洗。
+
 /**
  * 表单组件公共组合式函数 —— 提取 FaForm 与 FaSearchBar 的共享逻辑。
  *
@@ -81,7 +83,8 @@ export const isRichTextEmpty = (value: string): boolean => {
 };
 
 /**
- * 清洗输出值 —— 按配置移除空字符串/空数组/空对象/空富文本
+ * 递归清理提交数据，默认保留有业务意义的 0 和 false。
+ * 例如 { name: "", status: 0, enabled: false } 清理后只留下 status 和 enabled。
  */
 export const sanitizeOutputValue = (value: unknown, options: SanitizeOutputOptions): unknown => {
   if (Array.isArray(value)) {
@@ -103,6 +106,7 @@ export const sanitizeOutputValue = (value: unknown, options: SanitizeOutputOptio
       },
       {}
     );
+    // 父对象清完子字段后可能变空。例如 { filters: { name: "" } } 最终连 filters 都可一起省略。
     return Object.keys(sanitizedObject).length === 0 && options.removeEmptyObject
       ? undefined
       : sanitizedObject;

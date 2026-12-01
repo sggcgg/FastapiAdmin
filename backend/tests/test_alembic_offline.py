@@ -1,3 +1,5 @@
+# 验证 alembic_offline 相关行为。可以从 test_offline_upgrade 看起。
+
 """Alembic 离线 SQL 生成（覆盖 env.py 离线分支）。"""
 
 from __future__ import annotations

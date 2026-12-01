@@ -1,3 +1,5 @@
+// 管理 Web 令牌存储、登录重定向与 OAuth 入口；接口续期和重放逻辑在 utils/http/index.ts。
+
 /**
  * Auth 认证令牌管理。
  *
@@ -38,6 +40,7 @@ export class Auth {
   static setTokens(accessToken: string, refreshToken: string, rememberMe: boolean): void {
     localStorage.setItem(AUTH_KEYS.REMEMBER_ME, String(rememberMe));
 
+    // 记住登录决定令牌放在哪种存储。例如关闭标签页后，新标签页仍可读取 localStorage 中的令牌。
     if (rememberMe) {
       localStorage.setItem(AUTH_KEYS.ACCESS_TOKEN, accessToken);
       localStorage.setItem(AUTH_KEYS.REFRESH_TOKEN, refreshToken);
@@ -86,6 +89,7 @@ export async function redirectToLogin(message: string = "请重新登录"): Prom
       await useUserStore().resetAllState();
 
       const currentPath = router.currentRoute.value.fullPath;
+      // 保留进入登录前的完整路径，例如筛选条件也随 query 一起回传。登录页本身无需回跳。
       const redirectQuery = currentPath.startsWith("/login")
         ? ""
         : `?redirect=${encodeURIComponent(currentPath)}`;

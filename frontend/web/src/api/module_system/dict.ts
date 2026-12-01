@@ -1,8 +1,11 @@
+// 封装字典类型与字典项的接口调用，让页面复用请求路径、参数与响应类型。可以从 listDictType 跟到统一请求层。
+
 import { request } from "@utils";
 
 const API_PATH = "/system/dict";
 
 const DictAPI = {
+  // 例如 page_no=2 随 GET 查询串发送。request 统一加 API 前缀，后端对应字典 controller 的 /type/list。
   listDictType(query: DictPageQuery) {
     return request<ApiResponse<PageResult<DictTable>>>({
       url: `${API_PATH}/type/list`,

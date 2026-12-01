@@ -1,3 +1,5 @@
+# 验证 host_guard 相关行为。可以从 test_host_of_normalizes_host、test_ipv6_hosts_are_allowed 看起。
+
 """Host 头校验中间件回归测试。
 
 重点固化两件事：

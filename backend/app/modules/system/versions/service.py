@@ -1,3 +1,5 @@
+# 执行业务层的版本发布与更新公告流程，协调校验、数据库操作和其他依赖。接口入口可对照同目录 controller.py。
+
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
@@ -47,7 +49,11 @@ class VersionService:
         )
 
     async def _sync_release_notice(self, version: VersionModel) -> None:
-        """Publish one release notice for a published version; keep it idempotent."""
+        """按版本生成或刷新一条发布公告。
+
+        例如再次保存 v3.0 的发布说明时，会按标题找到同版本公告并更新内容。
+        未发布的版本直接返回，已有公告也保留原状。
+        """
         if version.status != 1:
             return
         title = f"{version.version} 版本更新"
@@ -58,6 +64,7 @@ class VersionService:
             )
         )
         notice = result.scalar_one_or_none()
+        # 公告优先用完整更新内容，内容为空时再使用摘要，最后用版本标题兜底。
         content = version.content or version.description or version.title
         if notice is None:
             notice = NoticeModel(
@@ -74,6 +81,7 @@ class VersionService:
             notice.notice_content = content
             notice.status = 1
             notice.updated_id = self.auth.user.id if self.auth.user else None
+        # 版本和它生成的公告共用一个会话，发布路径会在此提交两项数据库修改。
         await self.db.commit()
 
     async def create(self, data: VersionCreateSchema) -> VersionOutSchema:

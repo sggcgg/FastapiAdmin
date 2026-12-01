@@ -1,3 +1,6 @@
+# 验证 security_dict_schema_edges 相关行为。
+# 可以从 test_decode_token_edges、test_oauth2_scheme_no_auto_error 看起。
+
 """JWT 解析/字典 schema 错误分支。"""
 
 from __future__ import annotations

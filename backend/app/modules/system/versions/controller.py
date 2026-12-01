@@ -1,3 +1,7 @@
+# 定义版本发布与更新公告的 HTTP 接口，连接请求参数、依赖注入与结果封装。
+# 具体业务逻辑从调用的服务继续读。
+# 本文件的入口可从 get_version_list_controller、get_published_versions_controller 看起。
+
 from typing import Annotated
 
 from fastapi import APIRouter, Body, Depends, Path, Query, Security, status

@@ -1,3 +1,7 @@
+# 定义调度器任务与执行记录的请求、校验或响应结构。
+# 控制器用于解析参数和声明响应，服务用于转换数据。
+# 本文件的入口可从 SchedulerStatusSchema、SchedulerJobSchema 看起。
+
 from pydantic import (
     BaseModel,
     ConfigDict,
@@ -39,7 +43,10 @@ class SchedulerJobModifySchema(BaseModel):
     misfire_grace_time: int | None = Field(default=None, ge=0, le=86400, description="错过执行的宽限时间(秒)")
 
     def to_changes(self) -> dict:
-        """转换为调度器属性参数（忽略未传字段）"""
+        """提取要修改的任务属性，保留显式的 false 或 0。
+
+        例如提交 coalesce=false 仍会改调度器，省略 coalesce 则沿用现值。
+        """
         return self.model_dump(exclude_none=True)
 
 

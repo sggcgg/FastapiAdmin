@@ -1,3 +1,5 @@
+// 声明或汇出uni-app 页面插件相关类型与取值约定，供调用方和编译器使用。
+
 // Type definitions for vite-plugin-uni-pages
 // This file provides type definitions for the uni-pages plugin
 

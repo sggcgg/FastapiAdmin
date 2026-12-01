@@ -1,3 +1,5 @@
+# 验证 gencode_utils 相关行为。可以从 test_arrays_contains_and_names、test_db_type_and_length 看起。
+
 """代码生成器纯工具分支。"""
 
 from __future__ import annotations

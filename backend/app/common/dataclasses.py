@@ -1,3 +1,5 @@
+# 集中定义公共数据类，为需要多字段一起传递的上下文提供固定结构。
+
 import dataclasses
 from datetime import datetime
 

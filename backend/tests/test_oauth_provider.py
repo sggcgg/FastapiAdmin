@@ -1,3 +1,5 @@
+# 验证 oauth_provider 相关行为。可以从 test_exchange_tokens、test_exchange_errors 看起。
+
 """OAuth 提供方令牌/用户信息映射。"""
 
 from __future__ import annotations

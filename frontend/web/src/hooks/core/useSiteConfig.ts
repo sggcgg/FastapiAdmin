@@ -1,8 +1,10 @@
+// 加载站点配置并同步页面标题及 favicon。
+
 /**
  * useSiteConfig - 站点配置初始化（标题 + favicon）。
  *
  * 从 configStore 拉取系统配置，同步到浏览器标题和 favicon。
- * 通过 watch 响应配置变更<｜image｜>（如管理员在后台修改后重新拉取时自动更新）。
+ * 通过 watch 响应配置对象的替换，例如管理员保存站点名称并重新拉取配置。
  *
  * 应在 App.vue 的 onMounted 中调用。
  */
@@ -29,6 +31,7 @@ export function useSiteConfig() {
     if (!sys_name?.config_value) return;
     const siteName = sys_name.config_value.trim();
     const existing = document.title;
+    // 例如「用户管理 - 旧站名」会保留页面名称，只把最后一段替换为新站名。
     const dashIdx = existing.lastIndexOf(" - ");
     document.title = dashIdx > 0 ? `${existing.slice(0, dashIdx)} - ${siteName}` : siteName;
     if (favicon?.config_value) updateFavicon(favicon.config_value);

@@ -27,6 +27,8 @@
 </template>
 
 <script setup lang="ts">
+// 展示尚未开始对话时的欢迎信息与提示。
+
 import { ChatDotRound } from "@element-plus/icons-vue";
 
 interface Emits {

@@ -1,3 +1,5 @@
+# 提供 AI 对话的 HTTP 与 WebSocket 入口，负责会话和模型操作请求、流式消息的接收与发送。
+
 import asyncio
 import json
 from typing import Annotated, Any
@@ -298,6 +300,8 @@ async def websocket_chat_controller(websocket: WebSocket) -> None:
                     await websocket.send_text(f"消息格式错误: {e}")
                     continue
 
+                # 当前连接在同一个循环里按顺序读消息与消费流。
+                # 例如生成流尚未结束时，下一条 stop 要等本轮消费退出后才能由这个循环读取。
                 # 处理停止指令
                 if query.action == "stop":
                     if is_generating.is_set():
@@ -334,6 +338,7 @@ async def websocket_chat_controller(websocket: WebSocket) -> None:
                 finally:
                     is_generating.clear()
                     stop_event.set()
+                    # 主动关闭生成器，让它的清理逻辑在发送失败等提前退出的场景也能执行。
                     await stream.aclose()
 
                 # 告知前端生成结束

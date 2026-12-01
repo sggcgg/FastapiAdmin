@@ -1,3 +1,5 @@
+# 验证 database_unit 相关行为。可以从 test_create_sync_engine_error、test_create_async_sqlite_pragma 看起。
+
 """数据库引擎创建/建表失败分支。"""
 
 from __future__ import annotations

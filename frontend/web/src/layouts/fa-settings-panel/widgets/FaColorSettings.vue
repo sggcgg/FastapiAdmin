@@ -22,6 +22,8 @@
 </template>
 
 <script setup lang="ts">
+// 提供界面主题颜色选择。
+
 import { useSettingsStore } from "@stores";
 
 defineOptions({ name: "FaColorSettings" });

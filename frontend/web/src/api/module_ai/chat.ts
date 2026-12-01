@@ -1,3 +1,5 @@
+// 封装AI 会话、消息和模型配置的接口调用，让页面复用请求路径、参数与响应类型。可以从 getSessionList 跟到统一请求层。
+
 import { request } from "@utils";
 
 const API_PATH = "/ai/chat";

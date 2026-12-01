@@ -19,6 +19,8 @@
 </template>
 
 <script setup lang="ts">
+// 把业务数据交给 Excel 导出流程，并提供页面上的触发入口。
+
 import * as XLSX from "xlsx";
 import FileSaver from "file-saver";
 import { formatToDate } from "@utils";

@@ -1,3 +1,5 @@
+// 集中管理主题、菜单、标签和工具栏等布局设置。
+
 /**
  * 全局界面设置：布局、主题、页签、水印、工具栏显隐等；部分字段持久化（useStorage / persist）。
  * `reload` 翻转 `refresh` 布尔值，触发 `FaPageContent` 重建 RouterView（与 useCommon.refresh 一致）。

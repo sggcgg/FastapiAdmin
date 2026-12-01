@@ -68,6 +68,8 @@
 </template>
 
 <script setup lang="ts">
+// 渲染文档站页脚的导航。
+
 import { computed } from 'vue'
 import { useData } from 'vitepress'
 

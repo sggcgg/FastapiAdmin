@@ -36,6 +36,8 @@
 </template>
 
 <script setup lang="ts">
+// 展示首页公告摘要和交互入口。
+
 import { computed } from "vue";
 import { useRouter } from "vue-router";
 import { formatDateTime } from "@utils";

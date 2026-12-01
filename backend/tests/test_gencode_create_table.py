@@ -1,3 +1,6 @@
+# 验证 gencode_create_table 相关行为。
+# 可以从 test_create_table_validation、test_create_table_exists_and_success 看起。
+
 """代码生成建表 SQL 白名单校验。"""
 
 from __future__ import annotations

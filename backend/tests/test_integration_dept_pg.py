@@ -1,3 +1,5 @@
+# 验证 integration_dept_pg 相关行为。可以从 test_dept_tree_and_detail、test_dept_update 看起。
+
 """真实 PostgreSQL 部门服务集成。"""
 
 from __future__ import annotations

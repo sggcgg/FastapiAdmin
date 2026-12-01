@@ -1,3 +1,6 @@
+# 验证 user_service_crud 相关行为。
+# 可以从 test_create_validation_and_success、test_update_duplicate_and_success 看起。
+
 """用户服务创建/更新/删除校验分支（fake CRUD）。"""
 
 from __future__ import annotations

@@ -1,3 +1,5 @@
+# 验证 ip_xss_utils 相关行为。可以从 test_trusted_proxy_and_client_ip、test_ip_validation_and_format 看起。
+
 """IP 归属地与 XSS 工具覆盖。"""
 
 from __future__ import annotations

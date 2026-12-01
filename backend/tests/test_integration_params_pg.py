@@ -1,3 +1,5 @@
+# 验证 integration_params_pg 相关行为。可以从 test_update_and_cache、test_update_missing 看起。
+
 """真实 PostgreSQL + Redis 系统参数集成。"""
 
 from __future__ import annotations

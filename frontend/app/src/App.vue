@@ -1,4 +1,6 @@
 <script setup lang="ts">
+// 根组件，承载应用页面和全局初始化。应用实例及插件的安装顺序可对照 main.ts。
+
 onLaunch(() => {})
 </script>
 

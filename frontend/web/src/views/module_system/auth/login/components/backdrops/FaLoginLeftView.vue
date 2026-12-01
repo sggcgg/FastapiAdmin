@@ -98,6 +98,8 @@
 </template>
 
 <script setup lang="ts">
+// 承载登录页左侧的品牌及辅助展示。
+
 import AppConfig from "@/config";
 import loginIcon from "@fa_imgs/background.svg";
 import { useConfigStore } from "@stores";

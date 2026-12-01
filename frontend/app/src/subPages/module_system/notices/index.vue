@@ -1,4 +1,6 @@
 <script setup lang="ts">
+// 分页展示公告并同步个人已读状态，也承载现有公告管理操作。
+
 import type { NoticeForm, NoticeItem } from '@/api/module_system/notice'
 import { onLoad, onPullDownRefresh } from '@dcloudio/uni-app'
 import { reactive, ref } from 'vue'
@@ -42,6 +44,7 @@ function isUnread(item: NoticeItem) {
 /** 拉取已读状态（失败不影响列表浏览） */
 async function loadReadState() {
   try {
+    // 已读 ID 用来标记每张卡片，未读数量由服务端汇总。例如未加载的下一页也可能有未读公告。
     const [ids, unread] = await Promise.all([NoticeAPI.getReadIds(), NoticeAPI.getUnreadCount()])
     readIds.value = new Set(ids ?? [])
     unreadCount.value = unread?.unread ?? 0
@@ -70,6 +73,7 @@ async function markAllRead() {
   if (unreadCount.value === 0)
     return
   try {
+    // 省略 ID 列表表示服务端标记所有可见公告。当前页用本地 ID 立即更新标记。
     const res = await NoticeAPI.markRead()
     unreadCount.value = res?.unread ?? 0
     readIds.value = new Set(list.value.map(item => item.id).filter((id): id is number => id != null))

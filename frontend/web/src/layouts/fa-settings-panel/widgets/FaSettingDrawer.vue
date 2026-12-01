@@ -19,6 +19,8 @@
 </template>
 
 <script setup lang="ts">
+// 承载设置面板抽屉，并将开关状态交给外层控制。
+
 defineOptions({ name: "FaSettingDrawer" });
 
 interface Props {

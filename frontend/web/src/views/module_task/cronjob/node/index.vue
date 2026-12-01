@@ -567,6 +567,8 @@
 </template>
 
 <script lang="ts" setup>
+// 管理定时节点的处理器、参数、执行计划及手动运行。实际注册逻辑在后端节点服务。
+
 defineOptions({
   name: "Node",
   inheritAttrs: false,
@@ -908,6 +910,7 @@ function buildNodeRowActions(row: NodeTable): TableOperationAction[] {
 /** 立即执行一次（走后端临时 job，不影响已保存的执行计划） */
 async function handleExecuteOnce(id: number) {
   try {
+    // 接口返回即刷新当前列表。临时任务可能仍在执行，最近一次结果会在日志落库后出现。
     await NodeAPI.executeNode(id);
     await refreshData();
   } catch (error: unknown) {
@@ -1073,6 +1076,7 @@ function applyHandlerDefaults(overwrite = false) {
   if (!spec) return;
   const next: Record<string, unknown> = overwrite ? {} : { ...handlerParams.value };
   for (const param of spec.params) {
+    // 编辑回填保留已保存参数。例如已有 false 是显式填写的值，不使用处理器默认值覆盖它。
     if (next[param.name] === undefined) {
       next[param.name] =
         param.default ??
@@ -1216,6 +1220,7 @@ function parseIntervalArgs(args?: string): { value: number; unit: IntervalUnit }
   if (parts.length !== 5 || parts.some((part) => !Number.isFinite(part))) {
     return { value: 30, unit: "minute" };
   }
+  // 界面只显示一个量和单位。多段旧配置例如「30 5 0 0 0」会优先显示 30 秒，回填本身保留原表达式。
   const candidates: Array<[number, IntervalUnit]> = [
     [parts[0] ?? 0, "second"],
     [parts[1] ?? 0, "minute"],

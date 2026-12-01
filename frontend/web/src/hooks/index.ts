@@ -1,3 +1,5 @@
+// 汇总 Web 常用组合式函数，供各业务页面复用。
+
 // 通用功能集合
 export { useCommon } from "./core/useCommon";
 

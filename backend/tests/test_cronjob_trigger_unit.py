@@ -1,3 +1,5 @@
+# 验证 cronjob_trigger_unit 相关行为。可以从 test_build_triggers、test_add_job 看起。
+
 """调度节点 trigger 解析与添加任务。"""
 
 from __future__ import annotations

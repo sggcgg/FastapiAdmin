@@ -125,6 +125,8 @@
 </template>
 
 <script setup lang="ts">
+// 渲染侧栏布局中的主导航。
+
 import AppConfig from "@/config";
 import { useConfigStore, useSettingsStore, useMenuStore } from "@stores";
 import { MenuWidth, MenuTypeEnum } from "@/enums/appEnum";

@@ -1,3 +1,5 @@
+# 验证 integration_ai_local_http 相关行为。可以从 test_ai_probe_local_openai_compatible 看起。
+
 """本地 OpenAI 兼容 mock 服务上的 AI 探测（不依赖外部模型）。"""
 
 from __future__ import annotations

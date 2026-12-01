@@ -44,6 +44,8 @@
 </template>
 
 <script setup lang="ts">
+// 展示会话页标题并承载顶部操作。
+
 import { Connection, Loading, Delete, Setting } from "@element-plus/icons-vue";
 import { resolveIconForFaSvgIcon } from "@utils";
 

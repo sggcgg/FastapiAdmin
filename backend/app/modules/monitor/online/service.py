@@ -1,3 +1,5 @@
+# 从 Redis 读取在线会话并补全用户资料，维护下线操作，同时汇总仪表盘的登录与用户统计。
+
 import json
 from datetime import date, datetime, timedelta
 
@@ -24,10 +26,16 @@ class OnlineService:
         search: OnlineQueryParam | None = None,
         db: AsyncSession | None = None,
     ) -> list[dict]:
+        """读取在线会话，并在有数据库会话时补充当前用户资料。
+
+        例如同一用户在手机和电脑上登录，结果按会话列出两项。
+        传入 db 后，两项都可显示更新过的昵称。
+        """
         keys = await RedisCURD(redis).scan_keys(f"{RedisInitKeyConfig.ACCESS_TOKEN.key}:*")
         tokens = await RedisCURD(redis).mget(keys)
 
         online_users: list[dict] = []
+        # MGET 的值按键顺序对应。例如扫描后某个键过期时，其位置的空值会被跳过。
         for key, token in zip(keys, tokens, strict=True):
             if not token:
                 continue
@@ -152,6 +160,7 @@ class OnlineService:
         )
         today_login_count = (await db.execute(today_login_sql)).scalar() or 0
 
+        # 记录数和独立账号数口径不同。例如同一账号今天有三条登录日志，分别计为 3 次和 1 人。
         today_unique_sql = (
             select(func.count(func.distinct(LoginLogModel.username)))
             .select_from(LoginLogModel)
@@ -189,15 +198,13 @@ class OnlineService:
 
     @staticmethod
     async def _build_login_trend(db: AsyncSession, *, today_start: datetime, week_start: datetime) -> list[LoginTrendItem]:
-        """构建近 7 天登录趋势（含今天，共 7 天，按日期倒序填充缺口为 0）。
+        """从起点生成七个连续日期的统计结果。
 
-        参数:
-        - db (AsyncSession): 数据库会话
-        - today_start (datetime): 今天零点
-        - week_start (datetime): 7 天前零点
+        Args:
+            week_start: 趋势第一天的零点，由调用方传入今天往前推六天的时间。
 
-        返回:
-        - list[LoginTrendItem]: 按日期升序的 7 天趋势
+        Returns:
+            日期升序的七项趋势。例如某天没有成功登录，该天的登录数仍会以 0 返回。
         """
         # 查询 7 天内每天登录次数与独立用户数
         login_sql = (

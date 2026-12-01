@@ -1,3 +1,5 @@
+// 封装服务器资源采样的接口调用，让页面复用请求路径、参数与响应类型。可以从 getServer 跟到统一请求层。
+
 import { request } from "@utils";
 
 const API_PATH = "/monitor/server";

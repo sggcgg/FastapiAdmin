@@ -1,3 +1,5 @@
+# 管理 APScheduler 生命周期、Redis 选主、任务同步和结果记录。定时节点服务调用它注册和执行任务。
+
 import asyncio
 import inspect
 import json
@@ -181,6 +183,7 @@ class SchedulerUtil:
         if acquired:
             cls._leader_token = token
             cls._start_scheduler_local()
+        # 持有者和候选者都需要维护协程，分别负责续约和等待接管。
         cls._spawn_maintain()
         if acquired:
             cls._spawn_reconcile()
@@ -472,6 +475,7 @@ class SchedulerUtil:
         is_temp = cls._is_temp_job_id(job_id)
         try:
             record = {
+                # 立即执行使用临时任务 ID，历史归回原任务，便于按节点查看完整记录。
                 "job_id": cls._normalize_job_id(job_id),
                 "job_name": job.name if job else None,
                 "trigger_type": "manual" if is_temp else (SchedulerUtil._get_trigger_type(job_id) if job else "manual"),

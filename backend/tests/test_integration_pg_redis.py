@@ -1,3 +1,5 @@
+# 验证 integration_pg_redis 相关行为。可以从 test_postgres_select_one、test_postgres_user_roundtrip 看起。
+
 """真实 PostgreSQL / Redis 集成测试（范围 A：排除协议不受影响）。
 
 运行方式：

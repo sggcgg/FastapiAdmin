@@ -1,3 +1,5 @@
+# 按默认值和用户配置构造 Agno Agent 与 Team，供聊天服务执行模型请求。
+
 from typing import Any
 
 from agno.agent import Agent
@@ -52,6 +54,7 @@ class AgnoFactory:
             base_url = model_config.get("base_url") or base_url
             api_key = model_config.get("api_key") or api_key
             model_id = model_config.get("model_id") or model_id
+            # 0 是有效的温度值，例如在模型配置里填 0 时要保留，不能用真假判断回退到默认温度。
             if isinstance(model_config.get("temperature"), (int, float)):
                 temperature = float(model_config["temperature"])
 
@@ -82,6 +85,7 @@ class AgnoFactory:
             add_datetime_to_context=True,
             add_history_to_context=True,
             markdown=True,
+            # 历史上下文按 Agno 的运行轮次计数，限制带入模型的上下文范围。
             num_history_runs=self.NUM_HISTORY_RUNS,
             input_schema=None,
             output_schema=None,

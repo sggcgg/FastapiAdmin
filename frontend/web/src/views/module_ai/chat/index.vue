@@ -53,6 +53,8 @@
 </template>
 
 <script setup lang="ts">
+// 组织 Web 聊天页面、当前会话与 WebSocket 消息收发，子组件负责输入和消息渲染。
+
 defineOptions({
   name: "Chat",
   inheritAttrs: false,
@@ -365,6 +367,7 @@ onUnmounted(disconnectWebSocket);
 onActivated(() => {
   if (!isConnected.value) connectWebSocket();
 });
+// 例如从聊天切到用户管理时，页面实例仍在缓存里，连接在此暂停，切回来再建立。
 onDeactivated(disconnectWebSocket);
 </script>
 

@@ -1,3 +1,5 @@
+# 验证 auth_tokens 相关行为。可以从 test_create_token、test_refresh_success_and_replay 看起。
+
 """登录 token 创建/刷新/退出生命周期。"""
 
 from __future__ import annotations

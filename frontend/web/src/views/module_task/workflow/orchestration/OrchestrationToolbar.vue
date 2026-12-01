@@ -32,6 +32,8 @@
 </template>
 
 <script setup lang="ts">
+// 展示编排编辑器的保存、运行以及视图操作。
+
 import { Document, MagicStick, Setting, VideoPlay } from "@element-plus/icons-vue";
 
 defineOptions({ name: "OrchestrationToolbar" });

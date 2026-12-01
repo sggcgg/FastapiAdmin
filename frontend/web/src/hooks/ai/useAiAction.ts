@@ -1,3 +1,5 @@
+// 把 AI 返回的页面操作接到 Web 界面，供聊天视图处理动作建议。
+
 import { useRoute } from "vue-router";
 import { ElMessage, ElMessageBox } from "element-plus";
 import { onMounted, onBeforeUnmount, nextTick } from "vue";

@@ -1,3 +1,5 @@
+# 验证 common_util_extra 相关行为。可以从 test_import_module_errors、test_get_filepath_from_url 看起。
+
 """通用模块导入/文件路径/序列化工具。"""
 
 from __future__ import annotations

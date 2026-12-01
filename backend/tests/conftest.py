@@ -1,3 +1,5 @@
+# 准备测试依赖和共享夹具。接口用例通过这些夹具获取测试应用、认证上下文或隔离的数据环境。
+
 """conftest — 模块化 API 接口测试共享 fixture。
 
 提供:
@@ -212,6 +214,7 @@ async def _test_lifespan(app) -> AsyncGenerator[Any, None]:
 from app import create_app
 
 _app = create_app()
+# 沿用应用工厂注册的真实路由，用测试生命周期接管启动。例如 Redis 会被替换成内存实现。
 _app.router.lifespan_context = _test_lifespan
 
 # ============================================================

@@ -43,6 +43,8 @@
 </template>
 
 <script setup lang="ts">
+// 渲染文档站首页的首屏展示。
+
 import { computed } from 'vue'
 import { useData, withBase } from 'vitepress'
 

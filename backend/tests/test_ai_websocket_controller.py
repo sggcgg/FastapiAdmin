@@ -1,3 +1,5 @@
+# 验证 ai_websocket_controller 相关行为。可以从 test_ws_loop、test_ws_auth_and_permission_errors 看起。
+
 """AI WebSocket 控制器消息循环（fake WebSocket，不依赖网络）。"""
 
 from __future__ import annotations

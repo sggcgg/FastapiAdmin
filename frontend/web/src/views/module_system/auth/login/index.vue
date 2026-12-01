@@ -177,6 +177,8 @@
 </template>
 
 <script setup lang="ts">
+// 组织 Web 登录、验证码及认证面板切换。认证请求查看 api/module_system/auth.ts。
+
 import type { LocationQuery, RouteLocationRaw } from "vue-router";
 import AuthAPI, {
   type CaptchaInfo,

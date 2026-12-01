@@ -1,3 +1,5 @@
+// 配置 VitePress 文档站的站点信息、导航、语言和构建行为。
+
 import { defineConfig } from 'vitepress'
 
 /** 中文指南侧边栏(src/guide/ 下实际存在的文档) */

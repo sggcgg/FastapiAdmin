@@ -1,3 +1,5 @@
+// 提供前端状态仓库的安装或统一导出入口，方便业务页面使用共享状态。
+
 import type { App } from "vue";
 import { createPinia } from "pinia";
 import piniaPluginPersistedstate from "pinia-plugin-persistedstate";

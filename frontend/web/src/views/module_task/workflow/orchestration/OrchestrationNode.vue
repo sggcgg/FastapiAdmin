@@ -54,6 +54,8 @@
 </template>
 
 <script setup lang="ts">
+// 展示单个编排节点及其可连接端口或状态。
+
 import { Handle, Position } from "@vue-flow/core";
 import type { OrchestrationNodeData } from "@/api/module_task/orchestration";
 import { nodeIcon } from "./icons";

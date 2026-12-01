@@ -1,3 +1,5 @@
+# 在线程中采样 CPU、内存、磁盘与 Python 进程数据，供服务器监控接口展示。
+
 import asyncio
 import platform
 import socket
@@ -29,6 +31,10 @@ class ServerService:
 
     @staticmethod
     def _collect_monitor_info() -> ServerMonitorSchema:
+        """汇总当前运行环境的资源采样结果。
+
+        例如部署在容器内时，工作目录和可见的挂载点以容器内的运行环境为准。
+        """
         return ServerMonitorSchema(
             cpu=ServerService._get_cpu_info(),
             mem=ServerService._get_memory_info(),
@@ -95,6 +101,7 @@ class ServerService:
     def _get_python_info() -> PyInfoSchema:
         current_process = psutil.Process()
         memory = psutil.virtual_memory()
+        # RSS 反映当前 Python 进程占用的驻留内存。页面上的 Python 使用率以系统可用内存为分母。
         process_memory = current_process.memory_info()
 
         start_time = current_process.create_time()
@@ -130,6 +137,7 @@ class ServerService:
                         usage=usage.percent,
                     ),
                 )
+            # 挂载点可能在枚举列表后消失。例如外接磁盘刚卸载时，跳过它并继续返回其他磁盘。
             except (PermissionError, FileNotFoundError):
                 continue
         return disk_info

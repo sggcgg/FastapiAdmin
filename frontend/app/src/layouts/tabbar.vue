@@ -1,4 +1,6 @@
 <script lang="ts" setup>
+// 提供小程序底部标签页的布局与导航区域。
+
 import { useI18n } from 'vue-i18n'
 
 const router = useRouter()

@@ -1,3 +1,5 @@
+# 验证 integration_role_ticket_api_pg 相关行为。可以从 test_role_controller、test_ticket_controller 看起。
+
 """角色/工单 controller 接口。"""
 
 from __future__ import annotations

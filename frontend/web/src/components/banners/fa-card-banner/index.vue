@@ -35,6 +35,8 @@
 </template>
 
 <script setup lang="ts">
+// 以卡片样式展示页面提示和入口。
+
 // 导入默认图标
 import defaultIcon from "@imgs/3d/icon1.webp";
 

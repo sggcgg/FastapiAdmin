@@ -62,6 +62,8 @@
 </template>
 
 <script setup lang="ts">
+// 支持文档截图的预览或放大查看。
+
 import { ref, watch, nextTick, computed } from 'vue'
 import { useData } from 'vitepress'
 

@@ -3,6 +3,8 @@
 </template>
 
 <script setup lang="ts">
+// 将 Markdown 文本转换成可阅读的界面内容。
+
 import { computed } from "vue";
 import MarkdownIt from "markdown-it";
 import hljs from "highlight.js/lib/core";

@@ -1,3 +1,5 @@
+# 验证 health_service 相关行为。可以从 test_check_database、test_check_redis 看起。
+
 """健康检查服务 DB/Redis 探活。"""
 
 from __future__ import annotations

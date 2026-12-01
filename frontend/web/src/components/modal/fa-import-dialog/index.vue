@@ -69,6 +69,8 @@
 </template>
 
 <script lang="ts" setup>
+// 处理导入文件选择、模板下载及 multipart 数据构造。
+
 import { UploadFilled } from "@element-plus/icons-vue";
 import { ElMessage } from "element-plus";
 import FaDialog from "@/components/modal/fa-dialog/index.vue";
@@ -298,6 +300,7 @@ const handleUpload = async () => {
       formData.append(key, props.uploadData[key]);
     });
 
+    // 弹窗负责构造 multipart 载荷，业务页监听 upload 后调用接口。例如用户页可附加是否覆盖同名用户。
     emit("upload", formData, file);
   } catch (error: any) {
     console.error("上传失败:", error);

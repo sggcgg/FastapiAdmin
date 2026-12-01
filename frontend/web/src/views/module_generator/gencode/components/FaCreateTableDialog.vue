@@ -62,6 +62,8 @@
 </template>
 
 <script setup lang="ts">
+// 提供生成器建表弹窗，将用户输入交给建表流程。
+
 import "codemirror/mode/sql/sql.js";
 import "codemirror/theme/dracula.css";
 import Codemirror from "codemirror-editor-vue3";

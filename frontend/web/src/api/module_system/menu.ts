@@ -1,3 +1,5 @@
+// 封装菜单树与路由配置的接口调用，让页面复用请求路径、参数与响应类型。可以从 listMenu 跟到统一请求层。
+
 import { request } from "@utils";
 
 const API_PATH = "/system/menu";

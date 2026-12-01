@@ -1,3 +1,5 @@
+# 验证 integration_captcha_redis 相关行为。可以从 test_captcha_disabled、test_captcha_slider_and_consume 看起。
+
 """真实 Redis 滑块验证码签发/校验/消费。"""
 
 from __future__ import annotations

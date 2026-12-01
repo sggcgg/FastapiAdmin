@@ -1,3 +1,5 @@
+# 验证 upload_alembic_edges 相关行为。可以从 test_upload_small_helpers、test_upload_file_errors 看起。
+
 """上传工具/公告迁移升级降级分支。"""
 
 from __future__ import annotations

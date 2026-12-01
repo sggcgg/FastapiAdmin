@@ -1,3 +1,5 @@
+# 生成 Excel 模板、读取导入行并导出列表。用户等业务 Service 自己决定列映射和导入规则。
+
 import asyncio
 import io
 from datetime import datetime
@@ -18,6 +20,7 @@ class ExcelUtil:
     @staticmethod
     def read_excel_to_dicts(contents: bytes) -> list[dict[str, Any]]:
         """读取 Excel 文件字节，返回字典列表（首行为列名）。"""
+        # 公式单元格取工作簿里保存的计算结果。openpyxl 读取时不会执行公式。
         wb = load_workbook(io.BytesIO(contents), read_only=True, data_only=True)
         ws = wb.active
         if not ws:
@@ -124,6 +127,7 @@ class ExcelUtil:
             list_data = list_data[:max_rows]
 
         mapping_data = cls.__mapping_list(list_data, mapping_dict)
+        # 字段映射字典的插入顺序就是导出列顺序，读值也按同一顺序对齐。
         headers = list(mapping_dict.values())
 
         wb = Workbook()

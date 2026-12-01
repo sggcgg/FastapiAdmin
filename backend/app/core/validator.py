@@ -1,3 +1,5 @@
+# 在多个 Pydantic 模型间共用字段和业务规则，包含时间展示、账号字段以及菜单和角色参数校验。
+
 import re
 from datetime import UTC, date, datetime, time
 from typing import Annotated, Any
@@ -15,7 +17,11 @@ from app.utils.password_util import PwdUtil
 
 # 自定义日期时间字符串类型
 def to_local_datetime(value: datetime | None) -> datetime | None:
-    """把数据库中的 UTC/naive 时间转为对外展示时区。"""
+    """把数据库时间转换成对外展示时区。
+
+    例如配置为 Asia/Shanghai 时，无时区的 08:00 先按 UTC 解释，再转换为当天 16:00。
+    输入已有时区时，从其原有时区转换。
+    """
     if not isinstance(value, datetime):
         return value
     dt = value if value.tzinfo is not None else value.replace(tzinfo=UTC)
@@ -25,6 +31,7 @@ def to_local_datetime(value: datetime | None) -> datetime | None:
         return dt
 
 
+# 模型内部保留 datetime，JSON 输出时才格式化。例如同一个值可用于 Python 时间比较，也可按站点时区送给页面。
 DateTimeStr = Annotated[
     datetime,
     AfterValidator(lambda x: datetime_validator(x)),
@@ -310,6 +317,7 @@ def menu_request_validator(data: Any) -> Any:
         if not data.route_path:
             raise CustomException(code=RET.ERROR.code, msg="路由路径不能为空")
 
+    # 具体字段由菜单类型决定。例如目录需要指向默认页，功能菜单需要知道要加载哪个 Vue 组件。
     if data.type == 1 and not (data.redirect and str(data.redirect).strip()):
         raise CustomException(code=RET.ERROR.code, msg="目录类型必须填写重定向地址")
 

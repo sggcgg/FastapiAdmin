@@ -1,3 +1,5 @@
+# 统一 HTTP 响应封装，包括 JSON 数据、文件以及流式响应。控制器通过这里的响应类把结果交给客户端。
+
 from collections.abc import Mapping
 from datetime import UTC, date, datetime, time
 from typing import Any
@@ -32,6 +34,7 @@ _JSON_DATETIME_CUSTOM_ENCODER: dict[type[Any], Any] = {
 
 
 def jsonable_response_content(content: Any) -> Any:
+    """将响应数据转为 JSON 可编码值，并统一处理未由 Pydantic 序列化的时间。"""
     return jsonable_encoder(content, custom_encoder=_JSON_DATETIME_CUSTOM_ENCODER)
 
 
@@ -149,9 +152,9 @@ class StreamResponse(StreamingResponse):
         super().__init__(
             data,
             status_code,
-            media_type=media_type,  # 文件类型
-            headers=headers,  # 文件名
-            background=background,  # 文件大小
+            media_type=media_type,
+            headers=headers,
+            background=background,  # 响应流结束后执行，可用于清理临时资源。
         )
 
 

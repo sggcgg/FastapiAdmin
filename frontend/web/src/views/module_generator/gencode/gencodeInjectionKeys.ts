@@ -1,3 +1,5 @@
+// 约定生成向导各步骤用 provide/inject 共享状态时使用的键。
+
 import type { InjectionKey, Ref } from "vue";
 import type { FormInstance } from "element-plus";
 import type { CmComponentRef } from "codemirror-editor-vue3";

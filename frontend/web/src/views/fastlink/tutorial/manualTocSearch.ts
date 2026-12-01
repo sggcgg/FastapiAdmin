@@ -1,3 +1,5 @@
+// 为手册目录按标题和别名匹配关键词。
+
 /**
  * 功能验收手册 — 侧栏「筛选目录」扩展词
  * 含与 platform_menu 对齐前的俗称、简称，避免改名后搜不到。
@@ -45,7 +47,9 @@ function includesLoose(text: string, q: string): boolean {
   return text.toLowerCase().includes(q.toLowerCase());
 }
 
-/** 模块是否在筛选下保留（标题、别名或任一子页命中） */
+/** 当前函数匹配模块标题和别名，页面层另行判断子页。
+ * 例如输入 cron 可命中任务模块的别名，即使标题没有英文。
+ */
 export function manualModuleMatchesQuery(modTitle: string, modAnchor: string, q: string): boolean {
   if (includesLoose(modTitle, q)) return true;
   const ma = MANUAL_MODULE_SEARCH_ALIASES[modAnchor];

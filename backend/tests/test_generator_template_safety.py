@@ -1,3 +1,6 @@
+# 验证 generator_template_safety 相关行为。
+# 可以从 test_escape_template_text_neutralizes_quote_and_newline、test_escape_template_text_breaks_js_interpolation 看起。
+
 """代码生成器模板安全（注入面）回归测试。
 
 背景：``backend/audit-backend.md`` B1 —— 代码生成模板以 ``autoescape=False`` 渲染，并把

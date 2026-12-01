@@ -1,3 +1,5 @@
+// 封装数据库表导入、生成配置和源码生成的接口调用，让页面复用请求路径、参数与响应类型。可以从 listTable 跟到统一请求层。
+
 import { request } from "@utils";
 
 const API_PATH = "/generator/gencode";

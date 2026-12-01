@@ -12,6 +12,8 @@
 </template>
 
 <script setup lang="ts">
+// 在地图上显示在线会话分布，并与列表选中状态联动。
+
 import { computed, nextTick, onMounted, onUnmounted, ref, watch } from "vue";
 import { getCssVar } from "@utils";
 import { useSettingsStore } from "@stores";

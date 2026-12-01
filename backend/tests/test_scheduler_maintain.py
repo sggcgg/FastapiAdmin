@@ -1,3 +1,5 @@
+# 验证 scheduler_maintain 相关行为。可以从 test_maintain_leader_renew、test_maintain_candidate_takeover 看起。
+
 """调度器维护协程：续期、候选轮询、接管。"""
 
 from __future__ import annotations

@@ -34,6 +34,8 @@
 </template>
 
 <script setup lang="ts">
+// 沿当前路由生成面包屑导航。
+
 import { computed } from "vue";
 import { useRouter, useRoute } from "vue-router";
 import type { RouteLocationMatched, RouteRecordRaw } from "vue-router";

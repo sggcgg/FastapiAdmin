@@ -1,3 +1,5 @@
+// 将水印偏好与页面展示关联，供布局统一决定水印状态。
+
 import { computed, onUnmounted, ref } from 'vue'
 import { WATERMARK_KEY } from '@/constants'
 import { useUserStore } from '@/store/userStore'

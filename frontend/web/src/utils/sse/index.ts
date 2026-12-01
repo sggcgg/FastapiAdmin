@@ -1,3 +1,5 @@
+// 为 Web 建立带令牌的 SSE 连接，处理串流分帧、断线重连及资源关闭。
+
 /**
  * 通用 SSE（Server-Sent Events）客户端
  * 基于 fetch 流式读取：支持 Authorization 头携带令牌（浏览器原生 EventSource
@@ -82,6 +84,8 @@ export function createSSEClient(options: SSEClientOptions): SSEClient {
     for (;;) {
       const { done, value } = await reader.read();
       if (done) break;
+      // 网络分块可切在任意位置。例如一个汉字的 UTF-8 字节可能跨块，由解码器拼合。
+      // 解码后仍需保存半帧，等下一块补足空行结束符再分发。
       buffer += decoder.decode(value, { stream: true });
       let index: number;
       while ((index = buffer.indexOf("\n\n")) >= 0) {

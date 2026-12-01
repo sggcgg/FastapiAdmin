@@ -47,6 +47,8 @@
 </template>
 
 <script lang="ts" setup>
+// 递归渲染横向菜单的嵌套子项。
+
 import { computed } from "vue";
 import { handleMenuJump, formatMenuTitle } from "@utils";
 import type { AppRouteRecord } from "@/types/router";

@@ -1125,6 +1125,8 @@
 </template>
 
 <script setup lang="ts">
+// 功能教程页面入口，组织页面的数据读取、展示及用户操作。
+
 import { Search } from "@element-plus/icons-vue";
 import { computed, ref } from "vue";
 import lockImg from "@imgs/lock/bg_dark.webp";

@@ -298,6 +298,8 @@
 </template>
 
 <script setup lang="ts">
+// 提供 AI 聊天使用的模型配置管理面板。
+
 import { ElMessage } from "element-plus";
 import type { FormInstance, FormRules } from "element-plus";
 import {

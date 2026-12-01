@@ -1,3 +1,5 @@
+# 启动时扫描插件控制器并注册其路由，同时检查重复路由；内置路由从 api/v1/routers.py 注册。
+
 """简化的动态路由发现与注册。
 
 目录与命名规范：
@@ -76,6 +78,7 @@ class DynamicRouterRegistry:
                 for attr_name in dir(module):
                     attr_value = getattr(module, attr_name, None)
                     if isinstance(attr_value, APIRouter):
+                        # 同一个 APIRouter 对象可能以不同变量名出现，用对象身份避免重复挂载。
                         router_id = id(attr_value)
                         if router_id not in seen_router_ids:
                             seen_router_ids.add(router_id)

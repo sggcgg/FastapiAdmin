@@ -1,3 +1,5 @@
+// 定义 Web 样式的 Stylelint 检查规则。
+
 module.exports = {
   extends: [
     "stylelint-config-standard",

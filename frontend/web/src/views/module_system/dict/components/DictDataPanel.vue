@@ -264,6 +264,8 @@
 </template>
 
 <script setup lang="ts">
+// 在选中字典类型后展示它的字典项及维护操作。
+
 import DictAPI, {
   type DictDataForm,
   type DictDataPageQuery,

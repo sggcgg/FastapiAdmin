@@ -45,6 +45,8 @@
 </template>
 
 <script setup lang="ts">
+// 提供找回密码相关的表单与提示。
+
 import type { ForgetPasswordForm } from "@/api/module_system/user";
 import type { FormRules } from "element-plus";
 

@@ -1,3 +1,5 @@
+# 验证 notice_read_state 相关行为。可以从 test_unread_count_and_mark_read、test_read_state_is_per_user 看起。
+
 """公告已读状态：未读数、按条标记、全部标记、按用户隔离。
 
 口径：公告状态 0 = 启用（对外可见）、1 = 停用；未读数只统计启用公告，

@@ -59,6 +59,8 @@
 </template>
 
 <script setup lang="ts">
+// 呈现首页的统计与快捷入口卡片。
+
 import { ref, watch, markRaw, type Component } from "vue";
 import { Connection } from "@element-plus/icons-vue";
 import { useHomeData } from "../composables/useHomeData";

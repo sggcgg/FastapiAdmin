@@ -1,3 +1,5 @@
+# 验证 import_util_find_models 相关行为。可以从 test_duplicate_paths_and_names、test_import_errors 看起。
+
 """ImportUtil.find_models 去重/导入错误分支。"""
 
 from __future__ import annotations

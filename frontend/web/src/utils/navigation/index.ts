@@ -1,3 +1,5 @@
+// 协调 Web 页面跳转、菜单目标、页面标题及工作标签同步。
+
 import type { RouteLocationNormalized, RouteRecordRaw } from "vue-router";
 import type { AppRouteRecord } from "@/types/router";
 import { router } from "@/router";
@@ -168,6 +170,7 @@ export const setWorktab = (to: RouteLocationNormalized): void => {
     fixedTab: meta.fixedTab as boolean,
   };
 
+  // 工作栏隐藏时仍记录当前导航。例如在单页模式切到角色管理，也可以同步当前路径和查询参数。
   if (useSettingsStore().showWorkTab || path === useCommon().homePath.value) {
     worktabStore.openTab(tabPayload);
   } else {

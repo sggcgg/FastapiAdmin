@@ -1,3 +1,5 @@
+// 验证 responsive-span 相关行为。可以从 responsive span、lg/xl 不降级 看起。
+
 import { describe, expect, it } from "vitest";
 import { calculateResponsiveSpan, createResponsiveSpanCalculator } from "@/utils/form";
 

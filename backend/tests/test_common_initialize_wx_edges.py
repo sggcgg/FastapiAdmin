@@ -1,3 +1,6 @@
+# 验证 common_initialize_wx_edges 相关行为。
+# 可以从 test_import_helpers、test_async_import_attribute_error 看起。
+
 """common_util / initialize / wx 小程序边缘。"""
 
 from __future__ import annotations

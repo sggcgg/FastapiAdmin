@@ -1,3 +1,7 @@
+# 定义用户资料、账号与角色岗位关联的 HTTP 接口，连接请求参数、依赖注入与结果封装。
+# 具体业务逻辑从调用的服务继续读。
+# 本文件的入口可从 get_current_user_info_controller、update_current_user_info_controller 看起。
+
 import urllib.parse
 from typing import Annotated
 
@@ -99,6 +103,8 @@ async def get_user_list_controller(
     page: Annotated[PaginationQueryParam, Depends()],
     search: Annotated[UserQueryParam, Query()],
 ) -> JSONResponse:
+    # 路由层组合三类输入：权限上下文、通用分页和用户筛选。
+    # 例如 page_no=2 由通用分页模型接收，username 由 UserQueryParam 解析，业务层才开始查库。
     result_dict: PageResultSchema[UserOutSchema] = await UserService(auth, db).page(
         page_no=page.page_no,
         page_size=page.page_size,
@@ -180,6 +186,7 @@ async def export_user_list_controller(
     page: Annotated[PaginationQueryParam, Depends()],
     search: Annotated[UserQueryParam, Body()],
 ) -> StreamingResponse:
+    # 导出按传入条件查列表。比如界面当前在第 2 页，导出仍用筛选条件与排序获取整组匹配用户。
     user_list: list[UserOutSchema] = await UserService(auth, db).get_list(search=search, order_by=page.order_by)
     user_export_result: bytes = await UserService.export_list(user_list=[item.model_dump() for item in user_list])
 

@@ -1,3 +1,5 @@
+// 接入 uni-app 构建流水线，组织跨端构建需要的 Vite 插件。
+
 import process from 'node:process'
 import Uni from '@uni-helper/plugin-uni'
 import { isMpWeixin } from '@uni-helper/uni-env'

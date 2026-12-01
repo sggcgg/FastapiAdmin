@@ -1,3 +1,5 @@
+// 读取小程序宿主环境的主题设置，供跟随系统模式使用。
+
 import type { ThemeMode } from '@/composables/types/theme'
 
 interface ThemeOwnerState {

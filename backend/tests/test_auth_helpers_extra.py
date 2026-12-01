@@ -1,3 +1,5 @@
+# 验证 auth_helpers_extra 相关行为。可以从 test_collect_permissions、test_build_login_out 看起。
+
 """认证权限收集与登录响应组装。"""
 
 from __future__ import annotations

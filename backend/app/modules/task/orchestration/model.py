@@ -1,3 +1,7 @@
+# 定义画布任务编排的 SQLAlchemy 存储结构，包括表字段、关系和约束。
+# 对外请求与响应字段看 schema.py。
+# 本文件的入口可从 OrchestrationModel、OrchestrationRunModel 看起。
+
 from datetime import datetime
 
 from sqlalchemy import DateTime, Integer, String, Text
@@ -29,6 +33,7 @@ class OrchestrationRunModel(ModelMixin):
     __table_args__: dict[str, str] = {"comment": "任务编排执行记录表"}
 
     orchestration_id: Mapped[int] = mapped_column(Integer, nullable=False, index=True, comment="编排ID")
+    # 这里保存运行当时的名字。例如将「每日汇总」改名后，旧执行记录仍保留原名称。
     orchestration_name: Mapped[str] = mapped_column(String(64), nullable=False, comment="编排名称快照")
     status: Mapped[str] = mapped_column(String(16), nullable=False, default="running", comment="running/success/failed")
     node_results: Mapped[list] = mapped_column(JSONType, nullable=False, default=list, comment="节点执行结果")

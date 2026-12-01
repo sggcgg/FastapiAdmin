@@ -1,4 +1,6 @@
 <script setup lang="ts">
+// 读取单个工单，分页追加评论，并在发布后刷新评论第一页。
+
 import type { TicketComment, TicketItem } from '@/api/module_system/ticket'
 import { onLoad, onPullDownRefresh } from '@dcloudio/uni-app'
 import { reactive, ref } from 'vue'
@@ -76,6 +78,7 @@ async function loadComments(reset = false) {
   try {
     const res = await TicketAPI.getComments(ticketId.value, { page_no: commentPage.page_no, page_size: commentPage.page_size })
     const items = res.items || []
+    // 加载更多时保留已经见过的项。例如第 2 页成功后，评论区同时展示第 1、2 页。
     comments.value = reset ? items : [...comments.value, ...items]
     commentTotal.value = res.total || 0
   }
@@ -109,6 +112,7 @@ async function submitComment() {
   try {
     await TicketAPI.createComment(ticketId.value, { content: commentText.value.trim() })
     commentText.value = ''
+    // 新评论会影响第一页排序，提交后重查第一页，让列表位置和服务端一致。
     toast.success(t('ticketDetail.commentSuccess'))
     loadComments(true)
   }

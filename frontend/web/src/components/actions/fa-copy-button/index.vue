@@ -8,6 +8,8 @@
 </template>
 
 <script setup lang="ts">
+// 复制给定文本，并向调用页面反馈复制结果。
+
 import { useI18n } from "vue-i18n";
 import { DocumentCopy } from "@element-plus/icons-vue";
 

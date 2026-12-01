@@ -1,3 +1,5 @@
+# 数据库链式迁移，处理「按组织、配置和内容为系统菜单分组」。从 upgrade() 看升级操作，从 downgrade() 看脚本提供的回退路径。
+
 """group system menu items under organization/configuration/content catalogs
 
 Revision ID: f4a5b6c7d8e9

@@ -1,3 +1,5 @@
+# 数据库链式迁移，处理「引入早期可执行工作流并清理存储菜单」。从 upgrade() 看升级操作，从 downgrade() 看脚本提供的回退路径。
+
 """add executable workflow engine and remove storage menus
 
 Revision ID: c7d8e9f0a1b2

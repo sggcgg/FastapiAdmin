@@ -1,3 +1,5 @@
+# 定义业务异常并注册统一异常处理器，把异常转换成前端可识别的 HTTP 状态和响应数据。
+
 from functools import wraps
 from typing import Any
 
@@ -162,6 +164,7 @@ def _is_connection_detail(detail: str | None) -> bool:
 
 
 def handle_exception(app: FastAPI) -> None:
+    """将业务、框架和数据库异常转换为统一的 JSON 响应。"""
     @app.exception_handler(CustomException)
     async def custom_exception_handler(request: Request, exc: CustomException) -> JSONResponse:
         # 4xx 是「客户端可修正」的业务结果，5xx 才是服务端故障：分级记录，
@@ -205,6 +208,7 @@ def handle_exception(app: FastAPI) -> None:
         )
         return ErrorResponse(msg=str(msg), status_code=_HTTP_422, data=errors)
 
+    # 请求参数错误由调用方修正。比如控制器声明返回列表却返回了对象，这是服务端契约错误，走 500。
     @app.exception_handler(ResponseValidationError)
     async def response_validation_handler(request: Request, exc: ResponseValidationError) -> JSONResponse:
         logger.error(

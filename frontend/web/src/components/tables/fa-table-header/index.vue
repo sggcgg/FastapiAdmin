@@ -150,6 +150,8 @@
 </template>
 
 <script lang="ts" setup>
+// 组合列表工具栏及常用表格设置。
+
 import { computed, ref, onMounted, onUnmounted } from "vue";
 import { storeToRefs } from "pinia";
 import { TableSizeEnum } from "@/enums/formEnum";

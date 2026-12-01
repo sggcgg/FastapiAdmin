@@ -51,6 +51,8 @@
   </div>
 </template>
 <script setup lang="ts">
+// 渲染 Vue Router 页面出口，并管理页面缓存、切换与显式刷新。
+
 /**
  * 布局滚动容器 + 业务路由出口；与 settings.refresh 联动可整体重建 RouterView。
  *
@@ -74,6 +76,7 @@ defineOptions({ name: "FaPageContent" });
  * 页面不会重新挂载、接口不会重复请求。
  */
 function routeViewCacheKey(r: RouteLocationNormalizedLoaded): string {
+  // 例如 /ticket/7 与 /ticket/8 各用一份缓存，/ticket/7?tab=logs 仍沿用 /ticket/7 的实例。
   return r.path;
 }
 
@@ -198,6 +201,7 @@ const contentStyle = computed(
   (): CSSProperties => ({ flex: "1", minHeight: "0", minWidth: 0, width: "100%" })
 );
 
+// 显式刷新先让出口卸下页面，等 Vue 提交这次更新后再恢复，页面由此重新挂载。
 const reload = () => {
   isRefresh.value = false;
   nextTick(() => {

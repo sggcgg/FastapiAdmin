@@ -130,6 +130,8 @@
 </template>
 
 <script setup lang="ts">
+// 左侧操作字典类型，右侧由 DictDataPanel 展示选中类型的数据项。
+
 import { useCrudForm } from "@/hooks/core/useCrudForm";
 import DictAPI, { type DictForm, type DictTable } from "@/api/module_system/dict";
 import { useDictStore } from "@stores";
@@ -471,7 +473,7 @@ async function handleDictTypeStatusChange(id: number, newStatus: number) {
   }
 }
 
-// 初始加载后自动选中第一行
+// 首次加载时选中首个字典并填充右侧明细。搜索结果为空时清掉右侧选中状态。
 watch(data, (newData) => {
   if (newData && newData.length > 0 && !hasAutoSelected.value) {
     const firstRow = newData[0]!;

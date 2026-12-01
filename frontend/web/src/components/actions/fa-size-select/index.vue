@@ -26,6 +26,8 @@
 </template>
 
 <script setup lang="ts">
+// 提供界面尺寸选择入口。
+
 defineOptions({ name: "FaSizeSelect" });
 
 import { ComponentSize } from "@/enums/settings/layout.enum";

@@ -1,3 +1,5 @@
+# 验证 gencode_crud_dialects_unit 相关行为。可以从 test_mysql_page、test_fallback_page 看起。
+
 """代码生成物理表分页的 MySQL/回退分支（fake 会话）。"""
 
 from __future__ import annotations

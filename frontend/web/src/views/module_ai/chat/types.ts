@@ -1,3 +1,5 @@
+// 声明或汇出AI 会话、消息和模型配置相关类型与取值约定，供调用方和编译器使用。
+
 // 聊天消息类型
 export interface ChatMessage {
   id: string;

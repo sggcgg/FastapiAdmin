@@ -1,3 +1,5 @@
+# 声明运行监控模块的名称与版本等元数据，便于识别模块职责。
+
 # 见 docs/PLUGIN_ARCHITECTURE.md
 
 name = "monitor"

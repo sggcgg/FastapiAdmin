@@ -1,3 +1,6 @@
+# 验证 menu_permissions 相关行为。
+# 可以从 test_common_file_permissions_are_assignable、test_detail_permissions_exist 看起。
+
 """菜单权限种子与公共文件权限回归测试。"""
 
 import json

@@ -1,3 +1,5 @@
+# 定义画布任务编排的请求、校验或响应结构。控制器用于解析参数和声明响应，服务用于转换数据。本文件的入口可从 PositionSchema、ConditionSchema 看起。
+
 from typing import Any, Literal
 
 from pydantic import BaseModel, ConfigDict, Field, field_validator
@@ -14,6 +16,10 @@ class PositionSchema(BaseModel):
 
 
 class ConditionSchema(BaseModel):
+    """表达对上游输出中某个值的判断。
+
+    例如 field=data.count、operator=gte、value=10 表示读取嵌套计数并比较。
+    """
     field: str = Field(..., min_length=1, max_length=120, description="从上游结果读取的字段路径，如 status / data.id")
     operator: ConditionOperator = "eq"
     value: Any = None
@@ -61,6 +67,10 @@ class GraphEdgeSchema(BaseModel):
 
 
 class GraphSchema(BaseModel):
+    """描述画布的节点和连线形状。
+
+    边引用的是画布节点 ID。例如引用了不存在的 ID，可以通过字段校验，再由执行器检查跨节点关系。
+    """
     nodes: list[GraphNodeSchema] = Field(default_factory=list)
     edges: list[GraphEdgeSchema] = Field(default_factory=list)
 
@@ -81,6 +91,7 @@ class OrchestrationCreateSchema(BaseModel):
 
 
 class OrchestrationUpdateSchema(OrchestrationCreateSchema):
+    """编辑时回传读取到的版本，供服务比较是否已被他人保存。"""
     rev: int | None = Field(default=None, ge=0, description="乐观锁版本")
 
 

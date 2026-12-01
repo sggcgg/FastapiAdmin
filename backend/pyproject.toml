@@ -1,3 +1,5 @@
+# 声明后端的 Python 版本、依赖以及开发工具配置；uv 根据这里及锁文件准备环境。
+
 [project]
 name = "backend"
 version = "3.2.0"

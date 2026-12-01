@@ -16,6 +16,8 @@
 </template>
 
 <script setup lang="ts">
+// 为页面提供 Excel 导入的触发入口及结果交互。
+
 import * as XLSX from "xlsx";
 import type { UploadFile } from "element-plus";
 

@@ -23,6 +23,8 @@
 </template>
 
 <script setup lang="ts">
+// 把多项操作收进「更多」按钮，供列表行或工具栏调用。
+
 import { checkPerm } from "@/utils/checkPerm";
 import type { ButtonMoreItem } from "./types";
 

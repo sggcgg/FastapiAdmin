@@ -1,3 +1,5 @@
+# 验证 integration_ai_config_redis 相关行为。可以从 test_create_and_delete、test_switch_active 看起。
+
 """真实 Redis AI 模型配置集成。"""
 
 from __future__ import annotations

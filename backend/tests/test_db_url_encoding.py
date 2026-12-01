@@ -1,3 +1,6 @@
+# 验证 db_url_encoding 相关行为。
+# 可以从 test_settings_url_handles_password_special_chars、test_redis_url_handles_password_special_chars 看起。
+
 """数据库/Redis 连接串特殊字符转义测试。"""
 
 from sqlalchemy.engine import make_url

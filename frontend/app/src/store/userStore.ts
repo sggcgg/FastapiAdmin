@@ -1,3 +1,5 @@
+// 维护小程序令牌和用户资料，统一处理登录、资料刷新与退出。
+
 import type { LoginFormData, LoginResult } from '@/api/module_system/auth'
 import type { UserInfo } from '@/api/module_system/user'
 import { defineStore } from 'pinia'
@@ -14,7 +16,7 @@ export const useUserStore = defineStore('appUserInfo', {
   }),
 
   getters: {
-    /** 是否已登录（唯一口径：以用户信息为准） */
+    /** 用户资料是否已加载。业务跳转由 isLoggedIn() 同时检查资料和访问令牌。 */
     isLogin: state => !!state.userInfo,
   },
 
@@ -82,7 +84,7 @@ export const useUserStore = defineStore('appUserInfo', {
         this.setAccessToken(result.access_token)
         this.setRefreshToken(result.refresh_token)
 
-        // 登录成功后获取用户信息
+        // 先保存令牌，资料请求才带得上鉴权头。资料返回后，isLoggedIn 才具备两个条件。
         await this.getInfo()
 
         return result

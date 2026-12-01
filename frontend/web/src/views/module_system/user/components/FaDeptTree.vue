@@ -52,6 +52,8 @@
 </template>
 
 <script setup lang="ts">
+// 展示部门树，供用户列表按部门筛选。
+
 import { Switch } from "@element-plus/icons-vue";
 import DeptAPI from "@/api/module_system/dept";
 import { formatTree } from "@utils";

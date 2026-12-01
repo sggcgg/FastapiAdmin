@@ -332,6 +332,8 @@
 </template>
 
 <script setup lang="ts">
+// 维护菜单类型、路由配置和父子关系，并在保存后刷新登录用户的权限数据。
+
 defineOptions({
   // 与菜单 route_name 一致：KeepAlive 的 include/exclude 按组件 name 匹配
   // eslint-disable-next-line vue/no-reserved-component-names -- 须与后端菜单 route_name 对齐；本组件仅由路由加载，不作为模板标签使用
@@ -1357,6 +1359,7 @@ function handleMenuTypeChange() {
     formData.value.component_path = "";
   }
   nextTick(() => {
+    // 表单项会随类型切换，等界面更新后再处理校验。例如切到目录后立即校验目录的跳转字段。
     dataFormRef.value?.clearValidate("redirect");
     if (formData.value.type === MenuTypeEnum.CATALOG) {
       dataFormRef.value?.validateField("redirect")?.catch(() => {});

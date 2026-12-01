@@ -157,6 +157,8 @@
 </template>
 
 <script setup lang="ts">
+// 按字段配置渲染搜索表单，处理折叠、重置和筛选条件输出。
+
 import { ArrowUpBold, ArrowDownBold } from "@element-plus/icons-vue";
 import { useWindowSize, onKeyStroke } from "@vueuse/core";
 import { useI18n } from "vue-i18n";
@@ -432,6 +434,7 @@ const emitImmediateSearch = async () => {
  */
 const visibleFormItems = computed(() => {
   const filteredItems = mergedItems.value.filter((item) => !item.hidden);
+  // 折叠控制表单项展示，值仍在 modelValue 里。例如已选创建日期后把它折叠，下次查询仍会带日期。
   const shouldShowLess = !props.isExpand && !isExpanded.value;
   if (shouldShowLess) {
     // 收起时：只显示非 expandOnly 的字段，且不超过最大数量
@@ -491,6 +494,7 @@ const handleReset = () => {
   Object.keys(modelValue.value).forEach((key) => {
     delete modelValue.value[key];
   });
+  // 恢复初始筛选。例如页面默认查「启用」，点重置后回到「启用」而非全部状态。
   Object.assign(modelValue.value, cloneModelValueShared(initialModelValue.value));
 
   // 触发 reset 事件

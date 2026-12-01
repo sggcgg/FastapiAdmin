@@ -1,3 +1,5 @@
+# 验证 cronjob_job_wrappers 相关行为。可以从 test_status_and_jobs、test_ensure_job_missing 看起。
+
 """调度任务运维包装（fake SchedulerUtil）。"""
 
 from __future__ import annotations

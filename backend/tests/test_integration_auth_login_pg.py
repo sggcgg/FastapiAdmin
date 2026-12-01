@@ -1,3 +1,5 @@
+# 验证 integration_auth_login_pg 相关行为。可以从 test_login_missing_user、test_login_wrong_password 看起。
+
 """真实 PostgreSQL + Redis 账号密码登录集成。"""
 
 from __future__ import annotations

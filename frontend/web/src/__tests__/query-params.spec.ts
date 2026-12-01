@@ -1,3 +1,5 @@
+// 验证 query-params 相关行为。可以从 query utils、清理默认空数组 看起。
+
 import { describe, expect, it } from "vitest";
 import { cleanEmptyArrayParams, stripPaginationParams } from "@/utils/query";
 

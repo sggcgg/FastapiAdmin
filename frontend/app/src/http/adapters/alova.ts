@@ -1,3 +1,5 @@
+// 为 uni-app 配置 Alova 请求实例，统一注入登录令牌、解包响应及处理续期重试。
+
 import type { Method } from 'alova'
 import type { UniappNormalResponse } from '../types'
 import AdapterUniapp from '@alova/adapter-uniapp'
@@ -149,6 +151,7 @@ const alovaInstance = createAlova({
     // 成功响应拦截：统一处理 HTTP 状态码与业务码，错误统一提示并抛出
     onSuccess: async (response, method) => {
       const { config } = method
+      // 传输接口保留原始响应。例如下载调用方还需要从响应里取得临时文件路径。
       if (config.requestType === 'upload' || config.requestType === 'download')
         return response
 

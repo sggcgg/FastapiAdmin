@@ -101,6 +101,8 @@
 </template>
 
 <script setup lang="ts">
+// 展示项目的主要功能。
+
 import { computed } from 'vue'
 import { useData } from 'vitepress'
 

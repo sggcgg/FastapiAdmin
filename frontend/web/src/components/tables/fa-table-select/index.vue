@@ -148,6 +148,8 @@
 </template>
 
 <script lang="ts" setup>
+// 在表格中浏览并选择业务对象，供需要选择记录的表单使用。
+
 defineOptions({ name: "FaTableSelect" });
 
 // 显式声明插槽类型（支持动态列插槽）

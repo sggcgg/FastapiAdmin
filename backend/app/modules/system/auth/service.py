@@ -1,3 +1,5 @@
+# 处理登录前置校验、会话和令牌签发与轮换，并维护验证码状态。HTTP 入口在同目录 controller.py。
+
 import hashlib
 import json
 import secrets
@@ -463,6 +465,7 @@ class LoginService:
         # 旧 token 被再次使用视为泄露/重放 → 撤销整个会话，强制重新登录
         crud = RedisCURD(redis)
         refresh_key = f"{RedisInitKeyConfig.REFRESH_TOKEN.key}:{session_id}"
+        # 例如 A 换成 B 后，再提交 A 会命中下面的撤销分支，客户端因此会合并并发刷新。
         stored_refresh = await crud.get(refresh_key)
         if isinstance(stored_refresh, bytes):
             stored_refresh = stored_refresh.decode()

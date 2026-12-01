@@ -1,3 +1,5 @@
+// 验证 table-adapter 相关行为。可以从 table response adapter、直接 PageResult 看起。
+
 import { describe, expect, it, vi } from "vitest";
 if (typeof window !== "undefined" && !window.matchMedia) {
   (window as any).matchMedia = () => ({

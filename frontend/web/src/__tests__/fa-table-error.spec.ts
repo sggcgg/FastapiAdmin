@@ -1,3 +1,5 @@
+// 验证 fa-table-error 相关行为。可以从 FaTable 错误态、展示错误原因并触发 retry 看起。
+
 import { mount } from "@vue/test-utils";
 import { createPinia } from "pinia";
 import { createI18n } from "vue-i18n";

@@ -1,3 +1,5 @@
+// 处理 Web 系统级前端流程，例如应用版本变化或存储兼容性检查。
+
 /** System helpers (flattened). */
 
 import type { App } from "vue";

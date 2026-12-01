@@ -1,3 +1,5 @@
+# 提供密码派生、校验及强度规则，登录和用户资料流程通过它处理密码。
+
 import asyncio
 import base64
 import hashlib
@@ -24,6 +26,7 @@ _PASSWORD_CLASSES = (re.compile(r"[A-Za-z]"), re.compile(r"\d"), re.compile(r"[^
 class PwdUtil:
     @staticmethod
     def hash_password(password: str) -> str:
+        # 每次生成独立随机盐。例如两个账号设置相同口令，存下来的哈希也会不同。
         salt = os.urandom(_PBKDF2_SALT_LEN)
         dk = hashlib.pbkdf2_hmac(_PBKDF2_ALGO, password.encode(), salt, _PBKDF2_ITERATIONS)
         return f"{_PBKDF2_PREFIX}{_PBKDF2_ITERATIONS}${base64.b64encode(salt).decode()}${base64.b64encode(dk).decode()}"
@@ -55,6 +58,7 @@ class PwdUtil:
                 raise ValueError(f"非法的迭代次数: {iterations}")
             salt = base64.b64decode(salt_b64, validate=True)
             expected = base64.b64decode(hash_b64, validate=True)
+            # 校验用记录里的迭代次数。以后调整新口令的默认次数，旧口令仍能按原参数重新派生。
             derived = hashlib.pbkdf2_hmac(_PBKDF2_ALGO, plain_password.encode(), salt, iterations)
             return hmac.compare_digest(derived, expected)
         except (ValueError, TypeError) as e:

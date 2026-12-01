@@ -1,3 +1,5 @@
+// 设置小程序 UnoCSS 的预设与规则，供模板使用原子样式类。
+
 import { presetUni } from '@uni-helper/unocss-preset-uni'
 import { presetWot } from '@wot-ui/unocss-preset'
 

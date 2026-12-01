@@ -193,6 +193,8 @@
 </template>
 
 <script setup lang="ts">
+// 维护公告内容与发布状态；公告的用户已读状态由后台服务和客户端分别接入。
+
 import { useCrudForm } from "@/hooks/core/useCrudForm";
 import NoticeAPI, { type NoticeForm, type NoticeTable } from "@/api/module_system/notice";
 import {

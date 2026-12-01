@@ -47,6 +47,8 @@
 </template>
 
 <script setup lang="ts">
+// 展示首页各依赖服务的运行状态。
+
 import { computed } from "vue";
 import { useRouter } from "vue-router";
 import { formatDateTime } from "@utils";

@@ -1,3 +1,5 @@
+// 在文档站内容滚动到可见区域时触发展示效果。
+
 import { onMounted, onUnmounted, type Ref } from 'vue'
 
 /**

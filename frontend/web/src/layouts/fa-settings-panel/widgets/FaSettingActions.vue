@@ -11,6 +11,8 @@
 </template>
 
 <script setup lang="ts">
+// 组织设置面板的底部操作。
+
 import { nextTick } from "vue";
 import { useSettingsStore } from "@stores";
 import { SETTING_DEFAULT_CONFIG } from "@/config/setting";

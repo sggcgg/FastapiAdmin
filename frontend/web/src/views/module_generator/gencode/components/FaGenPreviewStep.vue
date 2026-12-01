@@ -81,6 +81,8 @@
 </template>
 
 <script setup lang="ts">
+// 展示生成配置及源码预览对应的向导步骤。
+
 import "codemirror/mode/javascript/javascript.js";
 import "codemirror/mode/python/python.js";
 import "codemirror/mode/htmlmixed/htmlmixed.js";

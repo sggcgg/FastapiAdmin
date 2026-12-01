@@ -1,3 +1,5 @@
+# 通过 SELECT 1 与 Redis PING 分别探测数据库和 Redis，汇总成健康检查结果。
+
 """健康检查服务：仅探测 DB / Redis 网络连通（SELECT 1 / PING）。"""
 
 import asyncio
@@ -41,6 +43,7 @@ class HealthService:
     @classmethod
     async def collect(cls, redis: Any | None) -> ServiceInfoOut:
         """并行探活 DB / Redis，组装健康状态。"""
+        # 两个依赖独立探测。例如 Redis 探测失败时，响应仍能单独体现数据库查询是否成功。
         db_status, redis_status = await asyncio.gather(
             cls.check_database(),
             cls.check_redis(redis),

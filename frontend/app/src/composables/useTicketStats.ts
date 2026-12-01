@@ -1,3 +1,5 @@
+// 加载并缓存工单聚合统计，供工作台和个人中心显示工单数量。
+
 import { ref } from 'vue'
 import { TicketAPI } from '@/api/module_system/ticket'
 

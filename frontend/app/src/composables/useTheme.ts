@@ -1,3 +1,5 @@
+// 把小程序的主题选择、系统主题和可用主题色接到主题仓库。
+
 import type { ThemeColorOption, ThemeMode } from '@/composables/types/theme'
 import { themeColorOptions } from '@/composables/types/theme'
 import { initializeThemeOnce, subscribeSystemThemeChange } from '@/utils/systemTheme'

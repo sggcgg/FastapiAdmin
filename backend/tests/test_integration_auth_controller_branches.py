@@ -1,3 +1,5 @@
+# 验证 integration_auth_controller_branches 相关行为。可以从 test_auth_controller_success_paths 看起。
+
 """认证 controller 成功/失败返回分支。"""
 
 from __future__ import annotations

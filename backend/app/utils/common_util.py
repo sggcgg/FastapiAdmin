@@ -1,3 +1,5 @@
+# 收纳多个模块共用的协作函数，例如查询模型转换、树形组装及字段命名转换。
+
 import importlib
 import re
 import uuid
@@ -120,6 +122,7 @@ def search_to_dict(search: Any, default: Any = None) -> dict | None:
     for field_name, field_info in search.model_fields.items():
         if field_name not in d:
             continue
+        # 查询模型声明比较方式。例如 name 标为 like 时，CRUD 收到的是 ("like", 输入值)。
         q_op = (field_info.json_schema_extra or {}).get("q")
         if q_op:
             d[field_name] = (q_op, d[field_name])
@@ -150,6 +153,7 @@ def get_parent_recursion(id: int, id_map: dict[int, int], ids: list[int] | None 
     - list[int]: 所有父级 ID 列表。
     """
     ids = ids or []
+    # 沿路径记录已访问部门。例如两个部门相互设为上级时，再次遇到起点会中止递归。
     if id in ids:
         raise CustomException(msg="递归获取父级ID失败,不可以自引用")
     ids.append(id)
@@ -197,15 +201,16 @@ def get_child_recursion(id: int, id_map: dict[int, list[int]], ids: list[int] | 
 
 
 def traversal_to_tree(nodes: list[dict[str, Any]]) -> list[dict[str, Any]]:
-    """通过遍历算法构造树形结构
+    """把包含 id 和 parent_id 的平面记录组装为树。
 
-    参数:
-    - nodes (list[dict[str, Any]]): 树节点列表。
+    Args:
+        nodes: 待组装的记录。函数会原地补充或修改节点的 children。
 
-    返回:
-    - list[dict[str, Any]]: 构造后的树形结构列表。
+    Returns:
+        parent_id 为 None 的根节点列表。输入顺序决定同级节点顺序。
     """
     tree: list[dict[str, Any]] = []
+    # 先对所有 ID 建索引，子节点排在父节点前面时也能正确挂载。
     node_dict = {node["id"]: node for node in nodes}
 
     for node in nodes:

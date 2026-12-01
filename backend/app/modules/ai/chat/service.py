@@ -1,3 +1,5 @@
+# 执行业务层的AI 会话、消息和模型配置流程，协调校验、数据库操作和其他依赖。接口入口可对照同目录 controller.py。
+
 import asyncio
 import json
 import time
@@ -111,6 +113,7 @@ def _format_session_data(session: TeamSession | dict[str, Any], with_messages: b
     """
     session_dict = _session_to_dict(session)
     runs = _normalize_runs(session_dict.get("runs"))
+    # 会话列表可跳过逐条组装，详情才需要把 runs 展开成可渲染的对话消息。
     messages = _extract_messages(runs) if with_messages else []
 
     session_data = session_dict.get("session_data")
@@ -190,6 +193,7 @@ class ChatService:
             stream = agent.arun(input=message, stream=True)
             if hasattr(stream, "__aiter__"):
                 async for chunk in stream:  # type: ignore[union-attr]
+                    # 流式停止在消费分片时检查，以便 WebSocket 的停止信号和生成过程并行处理。
                     if stop_event is not None and stop_event.is_set():
                         logger.info("用户主动停止生成: session_id={}", session_id)
                         return

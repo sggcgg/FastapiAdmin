@@ -1,3 +1,5 @@
+# 验证 notice_service_edges 相关行为。可以从 test_notice_broadcast_failure、test_notice_delete_empty 看起。
+
 """公告服务广播/删除守卫。"""
 
 from __future__ import annotations

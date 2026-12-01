@@ -18,6 +18,8 @@
 </template>
 
 <script setup lang="ts">
+// 把富文本编辑器包装成表单可绑定的组件。
+
 import "@wangeditor-next/editor/dist/css/style.css";
 import { onBeforeUnmount, onMounted, onUnmounted, shallowRef, computed } from "vue";
 import { Editor, Toolbar } from "@wangeditor-next/editor-for-vue";

@@ -1,3 +1,5 @@
+# 验证 integration_user_excel_pg 相关行为。可以从 test_template_headers、test_import_success 看起。
+
 """真实 PostgreSQL + Excel 用户导入/导出集成。"""
 
 from __future__ import annotations

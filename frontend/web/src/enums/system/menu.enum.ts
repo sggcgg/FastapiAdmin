@@ -1,3 +1,5 @@
+// 声明或汇出菜单分类相关类型与取值约定，供调用方和编译器使用。
+
 // 核心枚举定义
 export enum MenuTypeEnum {
   CATALOG = 1, // 目录

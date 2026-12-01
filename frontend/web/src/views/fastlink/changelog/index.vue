@@ -33,6 +33,8 @@
 </template>
 
 <script setup lang="ts">
+// 更新日志页面入口，组织页面的数据读取、展示及用户操作。
+
 import { ref, onMounted } from "vue";
 import VersionAPI from "@/api/module_system/version";
 

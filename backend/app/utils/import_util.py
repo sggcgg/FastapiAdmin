@@ -1,3 +1,5 @@
+# 扫描并导入 ORM 模型，使 SQLAlchemy metadata 收到完整表定义；启动和 Alembic 都会用到。
+
 import importlib
 import inspect
 import os
@@ -102,6 +104,7 @@ class ImportUtil:
         model_files = []
         for root, dirs, files in os.walk(project_root):
             # 过滤排除目录
+            # 原地修改 os.walk 返回的子目录列表可以阻止向下遍历。例如不扫描 .venv 内依赖自己的 model.py。
             dirs[:] = [d for d in dirs if d not in exclude_dirs]
 
             for file in files:

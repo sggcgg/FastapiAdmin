@@ -10,6 +10,8 @@
 </template>
 
 <script setup lang="ts">
+// 组织一组系统参数的展示和分组操作。
+
 defineOptions({ name: "ParamTabPane" });
 
 interface Props {

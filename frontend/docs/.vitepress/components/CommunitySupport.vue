@@ -50,6 +50,8 @@
 </template>
 
 <script setup lang="ts">
+// 展示项目社区和支持渠道。
+
 import { computed } from 'vue'
 import { useData, withBase } from 'vitepress'
 

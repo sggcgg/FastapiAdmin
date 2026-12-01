@@ -1,3 +1,6 @@
+# 验证 monitor_services 相关行为。
+# 可以从 test_server_cpu_memory_system_and_disk、test_server_disk_skips_permission_errors 看起。
+
 """监控服务分支覆盖：server/cache。"""
 
 from __future__ import annotations

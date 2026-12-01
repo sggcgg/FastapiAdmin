@@ -1,3 +1,5 @@
+// 刷新菜单时卸载旧动态路由、重新注册新菜单，并清理已经无效的工作标签。
+
 /**
  * 路由刷新/重置工具函数
  *
@@ -29,6 +31,7 @@ export function resetRouteInitState(): void {
 export async function resetDynamicRoutesSync(): Promise<void> {
   const menuStore = useMenuStore();
   const removeRouteFns = menuStore.removeRouteFns;
+  // 逐一卸载 Vue Router 中的旧记录。例如菜单权限被撤销后，刷新时对应路由也会移除。
   removeRouteFns.forEach((fn: () => void) => fn());
   menuStore.menuList.length = 0;
   menuStore.removeRouteFns.length = 0;

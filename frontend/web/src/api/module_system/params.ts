@@ -1,3 +1,5 @@
+// 封装系统参数的接口调用，让页面复用请求路径、参数与响应类型。可以从 uploadFile 跟到统一请求层。
+
 import { request, NO_AUTH_FLAG, type ExtendedRequestConfig } from "@utils";
 
 const API_PATH = "/system/param";

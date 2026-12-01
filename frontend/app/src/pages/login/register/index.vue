@@ -1,4 +1,6 @@
 <script setup lang="ts">
+// 承载小程序账号注册表单，并对接认证接口。
+
 import type { FormSchema } from '@wot-ui/ui/components/wd-form/types'
 import { onLoad } from '@dcloudio/uni-app'
 import { reactive, ref } from 'vue'

@@ -81,6 +81,8 @@
 </template>
 
 <script setup lang="ts">
+// 协调编排画布、节点设置、保存以及运行结果面板。
+
 import { computed, onMounted, ref, watch } from "vue";
 import { ElMessage } from "element-plus";
 import { confirmAction } from "@/hooks/core/useConfirm";
@@ -273,6 +275,7 @@ function serializeGraph(): OrchestrationGraph {
   };
 }
 
+// 签名只比较保存接口关心的内容。例如选中节点不会触发未保存提示，拖动节点改变坐标则会。
 function signature() {
   return JSON.stringify({
     name: flowName.value.trim(),
@@ -719,6 +722,7 @@ async function save(): Promise<boolean> {
       graph,
       status: 0,
     };
+    // 更新发送上次读取的修订号。例如服务端已从 rev=2 更新到 rev=3 时，旧页面提交 rev=2 会被拒绝。
     const res = flowId.value
       ? await OrchestrationAPI.update(flowId.value, { ...payload, rev: rev.value })
       : await OrchestrationAPI.create(payload);
@@ -738,6 +742,7 @@ async function save(): Promise<boolean> {
 
 async function run() {
   if (!canExecute.value) return;
+  // 运行接口只接收编排 ID，使用数据库中保存的画布，所以先保存本地未提交的改动。
   if (!flowId.value || dirty.value) {
     const saved = await save();
     if (!saved || !flowId.value) return;

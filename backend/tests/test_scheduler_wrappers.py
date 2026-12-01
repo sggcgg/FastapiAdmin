@@ -1,3 +1,5 @@
+# 验证 scheduler_wrappers 相关行为。可以从 test_scheduler_basic_wrappers、test_job_id_helpers 看起。
+
 """调度器管理方法与可调度性判定（fake scheduler）。"""
 
 from __future__ import annotations

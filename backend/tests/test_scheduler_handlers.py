@@ -1,3 +1,5 @@
+# 验证 scheduler_handlers 相关行为。可以从 test_describe_and_require_schedulable、test_builtin_registry 看起。
+
 """调度器可调度性/内置处理器纯逻辑。"""
 
 from __future__ import annotations

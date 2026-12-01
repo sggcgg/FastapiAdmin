@@ -124,6 +124,8 @@
 </template>
 
 <script setup lang="ts">
+// 展示编排分页列表与节点预览，负责打开 EditorDrawer 进行编辑或运行。
+
 import { computed, onMounted, ref, watch } from "vue";
 import dayjs from "dayjs";
 import { ElMessage } from "element-plus";
@@ -216,6 +218,7 @@ function previewNodes(card: CardItem): GraphNodeLike[] {
     .slice(0, 2) as GraphNodeLike[];
 }
 
+// 例如只有三个中间节点，前两个用于预览，第三个用「+1」表示，起止节点不计数。
 function previewRest(card: CardItem) {
   const count = (card.graph?.nodes || []).filter(
     (node) => node.type !== "start" && node.type !== "end"
@@ -233,6 +236,7 @@ async function load() {
     });
     const items = res.data.data.items;
     total.value = res.data.data.total;
+    // 分页先拿卡片摘要，再并行读取各卡片的画布。比如某张卡片详情失败，其他卡片仍能展示预览。
     const graphs = await Promise.all(
       items.map(async (item) => {
         try {

@@ -18,6 +18,8 @@
 </template>
 
 <script setup lang="ts">
+// 将水印配置应用到页面内容区域。
+
 import { computed } from "vue";
 import { storeToRefs } from "pinia";
 import { defaultSettings } from "@/config/setting";

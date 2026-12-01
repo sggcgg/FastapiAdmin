@@ -1,3 +1,5 @@
+# 验证 auth_prepare_unit 相关行为。可以从 test_prepare_disabled、test_prepare_missing_after_refresh 看起。
+
 """登录前用户可用性准备。"""
 
 from __future__ import annotations

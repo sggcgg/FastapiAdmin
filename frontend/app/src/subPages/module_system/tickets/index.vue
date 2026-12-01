@@ -1,4 +1,6 @@
 <script setup lang="ts">
+// 展示小程序工单列表并处理状态筛选、翻页和提交。
+
 import type { TicketForm, TicketItem } from '@/api/module_system/ticket'
 import { onLoad, onPullDownRefresh } from '@dcloudio/uni-app'
 import { computed, reactive, ref } from 'vue'
@@ -91,6 +93,7 @@ const { list, total, loading, error, loadData, reload, refreshData, toFirst, loa
 })
 
 /** 是否存在筛选条件（用于空状态文案区分） */
+// status=0 也是有效筛选，例如「待处理」筛不到数据时应显示筛选后的空状态。
 const hasFilter = computed(() => !!searchTitle.value || !!typeFilter.value || activeStatus.value !== undefined)
 
 function handleTypeFilter(e: { value: string | number }) {
@@ -144,6 +147,7 @@ async function handleSubmit() {
       await TicketAPI.create({ ...formData })
       toast.success(t('common.createSuccess'))
       showForm.value = false
+      // 新增后清除分页缓存，从第一页重新取数。例如旧第一页的数据不会盖住刚提交的工单。
       reload()
     }
   }

@@ -128,6 +128,8 @@
 </template>
 
 <script setup lang="ts">
+// 接收聊天消息编辑与发送操作。
+
 import { ElMessage } from "element-plus";
 import {
   Promotion,

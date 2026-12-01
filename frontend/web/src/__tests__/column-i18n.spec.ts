@@ -1,3 +1,5 @@
+// 验证 column-i18n 相关行为。可以从 column label i18n、翻译已知表头 看起。
+
 import { describe, expect, it } from "vitest";
 import {
   translateColumnLabels,

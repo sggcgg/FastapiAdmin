@@ -181,6 +181,8 @@
 </template>
 
 <script setup lang="ts">
+// 维护版本号、富文本更新说明和发布状态；关联公告在后端版本服务处理。
+
 import {
   formatDateTime,
   renderTableOperationCell,
@@ -517,7 +519,7 @@ async function handleSubmit() {
   if (!form) return;
   const valid = await (form.validate as () => Promise<boolean>)().catch(() => false);
   if (!valid) return;
-  // 同步富文本编辑器内容到表单
+  // 编辑器维护独立 HTML。提交前同步到 content，例如加粗段落会按富文本内容随版本保存。
   formData.value.content = versionEditorHtml.value;
   const id = formData.value.id;
   try {

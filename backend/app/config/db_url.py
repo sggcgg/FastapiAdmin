@@ -1,3 +1,5 @@
+# 把拆开的连接参数拼成数据库和 Redis URL，凭据中的特殊字符在此编码。
+
 """数据库 / Redis 连接串构造。
 
 统一使用百分号编码，避免密码中的 ``@ ! # / :`` 等特殊字符被当作
@@ -23,6 +25,7 @@ def build_sqlalchemy_url(
     query: dict[str, str] | None = None,
 ) -> str:
     """构造完整 SQLAlchemy URL（显式保留密码，供 SQLAlchemy 解析）。"""
+    # 传入原始字段，由 URL 对象负责序列化。例如密码里的 @ 会编码，解析连接串时仍能读回原字符。
     return URL.create(
         drivername=drivername,
         username=username or None,

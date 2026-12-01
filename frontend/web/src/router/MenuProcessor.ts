@@ -1,3 +1,5 @@
+// 把后端菜单转换成可注册的路由结构，同时为侧栏合并静态入口。
+
 import type { UserInfo } from "@/api/module_system/user";
 import type { MenuTable } from "@/api/module_system/menu";
 import type { AppRouteRecord, RouteMeta } from "@/types/router";
@@ -33,6 +35,8 @@ function toComponentImportPath(componentPath: string): string {
   return t ? `/${t}` : "";
 }
 
+// 菜单目录负责分组，叶子才负责渲染页面。
+// 例如父目录 /system 与子路由 user 最终组成 /system/user。
 function mapMenuNode(item: MenuTable, depth = 0, parentAbsolutePath = ""): AppRouteRecord {
   const raw = (item.route_path ?? "").trim();
   // 直接在此计算标准化路径，消除 normalizeMenuNestedPaths + normalizeAppRouteChildPaths 两次遍历

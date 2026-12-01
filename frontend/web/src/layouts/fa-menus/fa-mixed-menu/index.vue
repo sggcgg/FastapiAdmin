@@ -56,6 +56,8 @@
 </template>
 
 <script setup lang="ts">
+// 渲染混合布局需要的菜单结构。
+
 import { ref, computed, onMounted, nextTick } from "vue";
 import { ArrowLeft, ArrowRight } from "@element-plus/icons-vue";
 import { useThrottleFn } from "@vueuse/core";

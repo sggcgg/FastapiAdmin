@@ -1,3 +1,6 @@
+# 验证 gencode_sync_preview 相关行为。
+# 可以从 test_sync_diff_added_removed_changed_unchanged、test_sync_preview_errors 看起。
+
 """代码生成器同步差异预览覆盖。"""
 
 from __future__ import annotations

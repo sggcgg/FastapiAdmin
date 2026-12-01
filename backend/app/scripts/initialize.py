@@ -1,3 +1,5 @@
+# 实现启动时的表结构准备、迁移与种子导入。应用生命周期在 Redis 缓存预热之前调用它。
+
 import asyncio
 import json
 from typing import Any
@@ -66,6 +68,7 @@ class InitializeData:
         # 以 sys_menu 作为空库哨兵（按依赖排序最先建表），它不存在即视为全新空库
         async with async_engine.connect() as conn:
             has_sentinel = await conn.run_sync(lambda sync_conn: inspect(sync_conn).has_table(MenuModel.__tablename__))
+        # 这里用菜单表作为判断依据。例如菜单表存在就走 upgrade；表内没有菜单数据时，再由种子导入补齐。
         empty_db = not has_sentinel
 
         if empty_db:
@@ -98,10 +101,8 @@ class InitializeData:
     async def __clear_unresolvable_alembic_version(alembic_cfg) -> None:
         """清掉数据库里无法被仓库迁移脚本解析的版本号（僵尸 revision）。
 
-        本仓库不提交迁移历史（versions/ 仅保留 __init__.py），库里却可能残留早前
-        dev 自动生成、随后被当作未跟踪文件清理掉的迁移版本号。此时 upgrade 会抛
-        "Can't locate revision identified by 'xxx'"，让整个后端启动失败。
-        这里只删除解析不了的版本号，保留可解析的，交由后续自动迁移按当前模型重新对齐。
+        开发数据库可能记录了后来被删除的本地迁移版本，使 Alembic 无法解析升级路径。
+        这里只修正版本表中的未知记录。现有表结构仍需通过后续迁移与模型对齐。
         """
         from alembic.script import ScriptDirectory
         from sqlalchemy import text
@@ -176,6 +177,7 @@ class InitializeData:
                 continue
 
             try:
+                # 树形种子需要特殊展开。例如菜单 JSON 把「用户管理」写在父目录的 children 里，数据库中各节点分别成行。
                 if table_name in self._RECURSIVE_TABLES:
                     objs = self.__create_objects_with_children(data, model)
                 elif table_name == "sys_dict_data":
@@ -184,6 +186,7 @@ class InitializeData:
                     objs = [model(**item) for item in data]
 
                 if objs:
+                    # 立即写入但保持外层事务，后续种子表可以查询这些数据，失败时仍可一起回滚。
                     db.add_all(objs)
                     await db.flush()
                     logger.info(f"✅️ 已向 {table_name} 写入初始化数据")

@@ -46,6 +46,8 @@
 </template>
 
 <script setup lang="ts">
+// 列出可添加到画布的节点类型和处理器。
+
 import { Search } from "@element-plus/icons-vue";
 import type { PaletteGroup, PaletteItem } from "./types";
 

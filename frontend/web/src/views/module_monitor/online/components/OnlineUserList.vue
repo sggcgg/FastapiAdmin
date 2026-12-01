@@ -53,6 +53,8 @@
 </template>
 
 <script setup lang="ts">
+// 展示在线会话列表与会话级操作，供在线监控页联动。
+
 import { onMounted, ref, watch } from "vue";
 import { formatDateTime } from "@utils";
 import OnlineAPI from "@/api/module_monitor/online";

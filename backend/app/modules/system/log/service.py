@@ -1,3 +1,5 @@
+# 查询、导出和删除登录或操作日志，并向定时任务提供按保留期清理的入口。
+
 from datetime import datetime, timedelta
 from typing import Any, cast
 
@@ -143,11 +145,13 @@ async def cleanup_expired_logs(days: int = 90) -> dict:
     if days <= 0:
         raise ValueError("日志保留天数必须大于 0")
 
+    # 同一分界时间用于两张表。例如保留 90 天时，只有早于此刻往前 90 天的日志才会物理删除。
     cutoff = datetime.now() - timedelta(days=days)
     async with async_db_session() as session:
         # DML 语句运行时返回 CursorResult（含 rowcount），静态类型是 Result，需 cast 收窄
         op_result = cast(CursorResult, await session.execute(delete(OperationLogModel).where(OperationLogModel.created_time < cutoff)))
         login_result = cast(CursorResult, await session.execute(delete(LoginLogModel).where(LoginLogModel.created_time < cutoff)))
+        # 两张表的删除在同一次提交中生效，便于日志统计对应同一轮任务。
         await session.commit()
 
     # rowcount 类型为 int | None，未命中行时驱动可能返回 None，兜底为 0

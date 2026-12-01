@@ -1,3 +1,5 @@
+# 对接微信小程序登录、手机号获取及订阅消息接口，并把微信身份接入本地账号流程。
+
 """微信小程序后端服务。
 
 提供以下能力：
@@ -306,6 +308,7 @@ async def get_wx_login_user(
     avatar: str | None = None,
 ) -> UserModel:
     """小程序登录用户准备入口：查找/注册用户 + 状态校验 + 更新最后登录时间。"""
+    # 第一次登录可建立本地账号，之后用同一 openid 查找。最终交给统一登录逻辑检查账号状态。
     user = await ensure_wx_user(db=db, openid=openid, nickname=nickname, avatar=avatar)
     return await LoginService.prepare_user_for_login(db=db, user=user)
 

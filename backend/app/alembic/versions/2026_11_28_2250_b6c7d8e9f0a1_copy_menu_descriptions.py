@@ -1,3 +1,5 @@
+# 数据库链式迁移，处理「补齐面向用户的菜单描述」。从 upgrade() 看升级操作，从 downgrade() 看脚本提供的回退路径。
+
 """replace placeholder menu descriptions with user-facing copy
 
 Revision ID: b6c7d8e9f0a1

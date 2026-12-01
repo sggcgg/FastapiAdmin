@@ -1,3 +1,5 @@
+// 封装版本发布的接口调用，让页面复用请求路径、参数与响应类型。
+
 import { http } from '@/http'
 
 const SYSTEM_BASE = '/system'

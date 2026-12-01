@@ -20,6 +20,8 @@
 </template>
 
 <script setup lang="ts">
+// 提供边框和阴影等界面盒子风格选项。
+
 import { useSettingsStore } from "@stores";
 
 defineOptions({ name: "FaBoxStyleSettings" });

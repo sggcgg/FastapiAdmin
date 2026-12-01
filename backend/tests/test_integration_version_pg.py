@@ -1,3 +1,5 @@
+# 验证 integration_version_pg 相关行为。可以从 test_version_crud 看起。
+
 """版本管理服务真实 PG 集成。"""
 
 from __future__ import annotations

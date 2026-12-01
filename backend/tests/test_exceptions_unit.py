@@ -1,3 +1,5 @@
+# 验证 exceptions_unit 相关行为。可以从 test_resolve_http_status、test_is_connection_detail 看起。
+
 """异常基类、HTTP 状态与超管装饰器。"""
 
 from __future__ import annotations

@@ -1,3 +1,5 @@
+// 集中维护编排节点使用的图标映射。
+
 import type { OrchestrationNodeData, OrchestrationNodeKind } from "@/api/module_task/orchestration";
 
 /** 固定节点类型 icon */

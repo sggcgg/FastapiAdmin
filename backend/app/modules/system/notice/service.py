@@ -1,3 +1,5 @@
+# 维护公告、计算用户已读状态并广播部分公告变更；SSE 订阅入口在 controller.py。
+
 from datetime import UTC, datetime
 
 from sqlalchemy import false, func, select
@@ -18,8 +20,8 @@ from .stream import notice_stream_manager
 async def _broadcast_notice_update() -> None:
     """公告变更后广播轻量信号（尽力而为）：客户端收到后拉取 available 以库为准。
 
-    广播发生在请求事务提交前（db_getter 请求级事务在依赖退出时 commit），
-    但变更信号与内容读取解耦，毫秒级窗口内的竞态由客户端拉取兜底。
+    广播发生在请求事务提交前。例如客户端收到新公告的通知后立即查询，
+    仍可能先读到提交前的列表。广播只表示应重新查询，列表内容以数据库为准。
     """
     try:
         await notice_stream_manager.broadcast({"type": "notice_update"})
@@ -119,13 +121,13 @@ class NoticeService:
     def _enabled_condition() -> tuple:
         """对外可见的公告：启用(0) 且未删除。
 
-        ``available_page`` 走 ``NoticeCRUD.page``，会被基座的 created_id 数据范围再过滤一层，
-        所以这里做「未读数 / 全部已读」时统一用直查，保证口径与 C 端看到的一致。
+        首页列表、未读计数和标记已读共享这组条件，确保公告停用或删除后同步退出三个入口。
         """
         return (NoticeModel.status == 0, NoticeModel.is_deleted == false())
 
     async def unread_count(self, user_id: int) -> int:
         """未读公告数 = 启用公告总数 − 我读过的（已读集合里若公告已停用则不参与相减）"""
+        # 直接从可见公告中排除个人已读记录，过去读过的停用公告不会影响未读数。
         read_ids = select(NoticeReadModel.notice_id).where(NoticeReadModel.user_id == user_id)
         stmt = select(func.count(NoticeModel.id)).where(*self._enabled_condition(), NoticeModel.id.not_in(read_ids))
         return int((await self.db.scalar(stmt)) or 0)

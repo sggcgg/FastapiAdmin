@@ -208,6 +208,8 @@
 </template>
 
 <script setup lang="ts">
+// 封装 Element Plus 表格及移动端卡片展示，统一分页、选择和列渲染事件。
+
 import {
   ref,
   computed,
@@ -534,6 +536,7 @@ function toggleMobileRow(row: Record<string, unknown>): void {
   emitMobileSelection();
 }
 
+// 移动端全选只覆盖当前展示的卡片。例如第 2 页有 10 条，只会选中这 10 条。
 function toggleMobileAll(checked: boolean | string | number): void {
   mobileSelectedRows.value = checked ? [...mobileVisibleRows.value] : [];
   emitMobileSelection();
@@ -903,6 +906,7 @@ const scrollToTop = () => {
 const handlePaginationEvent = (payload: { page: number; limit: number }) => {
   const p = props.pagination;
   if (!p) return;
+  // 每页条数变化优先交由外部更新。例如从每页 10 条改为 20 条，列表 hook 可回到第 1 页重新查询。
   if (payload.limit !== p.size) {
     emit("pagination:size-change", payload.limit);
     return;
@@ -913,7 +917,7 @@ const handlePaginationEvent = (payload: { page: number; limit: number }) => {
   }
 };
 
-// 全局序号
+// 序号跨页延续。例如每页 20 条时，第 2 页首行展示 21。
 const getGlobalIndex = (index: number) => {
   if (!props.pagination) return index + 1;
   const { current, size } = props.pagination;

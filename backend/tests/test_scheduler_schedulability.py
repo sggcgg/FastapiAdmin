@@ -1,3 +1,6 @@
+# 验证 scheduler_schedulability 相关行为。
+# 可以从 test_builtin_reference_registers_while_code_exec_disabled、test_builtin_reference_is_reported_as_schedulable 看起。
+
 """定时任务可调度性回归测试（t15）。
 
 覆盖四类情形：

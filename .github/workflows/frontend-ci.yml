@@ -1,3 +1,5 @@
+# 定义 GitHub 上前端构建或检查任务的执行顺序。
+
 name: frontend
 
 on:

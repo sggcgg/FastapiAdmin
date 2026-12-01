@@ -1,3 +1,5 @@
+# 统一打印启动与关闭信息。应用工厂的 lifespan() 用这些函数展示依赖就绪情况。
+
 from datetime import datetime
 
 from rich import box, get_console

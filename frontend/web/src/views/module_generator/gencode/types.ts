@@ -1,3 +1,5 @@
+// 声明或汇出数据库表导入、生成配置和源码生成相关类型与取值约定，供调用方和编译器使用。
+
 /** 预览文件树节点 */
 export interface TreeNode {
   label: string;

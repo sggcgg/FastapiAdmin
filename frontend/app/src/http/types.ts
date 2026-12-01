@@ -1,3 +1,5 @@
+// 约定请求选项与 uni-app 原始响应的类型，供 API 和请求适配器共同引用。
+
 /**
  * 在 uniapp 的 RequestOptions 和 UploadFileOption 基础上，添加自定义参数
  */

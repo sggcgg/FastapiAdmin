@@ -23,6 +23,8 @@
 </template>
 
 <script setup lang="ts">
+// 为业务内容提供可组合的侧栏容器。
+
 defineOptions({ name: "FaSidePanel" });
 
 withDefaults(

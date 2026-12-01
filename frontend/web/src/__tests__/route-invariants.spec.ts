@@ -1,3 +1,6 @@
+// 验证 route-invariants 相关行为。
+// 可以从 静态路由 — 中间层不挂组件（深度跳级的前提）、根 Layout 的子孙里，有 children 的记录 component 必须为 undefined 看起。
+
 /**
  * 路由不变量守卫
  *

@@ -70,6 +70,8 @@
 </template>
 
 <script setup lang="ts">
+// 展示产品流程或多端协作示例。
+
 import { computed, ref, defineAsyncComponent } from 'vue'
 import { useData } from 'vitepress'
 // 灯箱异步加载 — 用户点击图片才弹出,不占首屏

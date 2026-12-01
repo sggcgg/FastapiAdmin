@@ -1,3 +1,5 @@
+# 执行业务层的菜单树与路由配置流程，协调校验、数据库操作和其他依赖。接口入口可对照同目录 controller.py。
+
 from typing import Any
 
 from sqlalchemy.ext.asyncio import AsyncSession
@@ -30,6 +32,10 @@ class MenuService:
         self.db = db
 
     async def _validate_parent_child_type(self, parent_id: int | None, child_type: int | None) -> None:
+        """校验菜单的父子类型。
+
+        例如「用户管理」页面可挂「新增」按钮权限，按钮不能作为一级菜单单独出现。
+        """
         if parent_id is None:
             if child_type is None:
                 return
@@ -75,6 +81,10 @@ class MenuService:
         search: MenuQueryParam | None = None,
         order_by: list[dict] | None = None,
     ) -> list[dict]:
+        """筛选菜单记录并按父子关系组装。
+
+        只返回筛选结果能组成的树。例如只命中一个按钮时，缺少父菜单的按钮不会被提升到根节点。
+        """
         menu_list = await MenuCRUD(self.auth, self.db).get_list(search=search_to_dict(search), order_by=order_by)
         menu_dict_list = [MenuOutSchema.model_validate(menu).model_dump() for menu in menu_list]
         return traversal_to_tree(menu_dict_list)

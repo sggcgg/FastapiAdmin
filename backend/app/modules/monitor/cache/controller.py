@@ -1,3 +1,5 @@
+# 提供 Redis 统计、应用缓存管理与键空间浏览接口。统计逻辑在 service.py，键详情在 browser.py。
+
 from typing import Annotated
 
 from fastapi import APIRouter, Depends, Path, Query, Security

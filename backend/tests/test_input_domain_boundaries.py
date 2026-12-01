@@ -1,3 +1,5 @@
+# 验证 input_domain_boundaries 相关行为。可以从 test_user_username_boundary、test_user_fields_boundary 看起。
+
 """输入域 / 等价类 / 边界值 / 正交组合测试。
 
 只验证 Pydantic 输入契约，不依赖数据库或网络；写接口集成测试时复用这些边界值。

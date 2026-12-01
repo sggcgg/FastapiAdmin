@@ -35,6 +35,8 @@
 </template>
 
 <script setup lang="ts">
+// 展示滑块拼图并上报拖动位置，具体验证由后端登录接口完成。
+
 import { getCurrentInstance } from 'vue'
 
 defineOptions({ name: 'FaPuzzleCaptcha' })

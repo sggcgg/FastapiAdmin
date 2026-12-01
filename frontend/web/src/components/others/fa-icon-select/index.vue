@@ -80,6 +80,8 @@
 </template>
 
 <script setup lang="ts">
+// 提供图标搜索和选择控件。
+
 defineOptions({ name: "FaIconSelect" });
 import { CircleClose, ArrowDown } from "@element-plus/icons-vue";
 import {

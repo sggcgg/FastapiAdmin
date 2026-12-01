@@ -5,6 +5,8 @@
 </template>
 
 <script setup lang="ts">
+// 渲染设置分组标题。
+
 defineOptions({ name: "FaSectionTitle" });
 
 interface Props {

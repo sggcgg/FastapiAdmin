@@ -28,6 +28,8 @@
 </template>
 
 <script setup lang="ts">
+// 组合左侧筛选区与右侧列表，供部门树或字典等页面使用。
+
 import type { ColumnOption } from "@/types/component";
 
 defineOptions({ name: "FaSidebarTablePage" });

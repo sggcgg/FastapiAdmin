@@ -1,4 +1,6 @@
 #!/usr/bin/env node
+// 同步多个运行端使用的品牌文件，确保站点与应用显示同一套标识。
+
 /**
  * 品牌素材单一来源：design/assets
  * 将 logo / favicon 同步到官网、Web、小程序与后端验证码。

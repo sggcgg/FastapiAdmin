@@ -1,3 +1,5 @@
+// 提供终端展示所需的依赖入口，便于相关界面共享配置。
+
 import type { App } from "vue";
 import { createTerminal } from "vue-web-terminal";
 

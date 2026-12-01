@@ -17,6 +17,8 @@
 </template>
 
 <script setup lang="ts">
+// 提供工作台页面的通用内容容器。
+
 defineOptions({ name: "FaWorkbench" });
 
 withDefaults(

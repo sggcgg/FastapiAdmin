@@ -1,3 +1,5 @@
+# 数据库链式迁移，处理「将内嵌 Swagger 菜单换成外部文档链接」。从 upgrade() 看升级操作，从 downgrade() 看脚本提供的回退路径。
+
 """replace embedded Swagger menu with an external API docs link
 
 Revision ID: e3f4a5b6c7d8

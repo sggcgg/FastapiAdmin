@@ -4,6 +4,8 @@
 </template>
 
 <script setup lang="ts">
+// 渲染视频并向页面提供播放相关交互。
+
 import Player from "xgplayer";
 import "xgplayer/dist/index.min.css";
 

@@ -1,3 +1,5 @@
+// 小程序请求层的调用入口，接入底层适配器并供各业务 API 复用。
+
 // 导出类型
 import type { CustomRequestOptions, IResponse } from './types'
 // 导出请求适配器

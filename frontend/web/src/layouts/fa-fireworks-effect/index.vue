@@ -7,6 +7,8 @@
 </template>
 
 <script setup lang="ts">
+// 在布局中承载节日烟花效果。
+
 import { useEventListener } from "@vueuse/core";
 import { mittBus } from "@utils";
 import type { Handler } from "mitt";

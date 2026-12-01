@@ -1,4 +1,6 @@
 <script lang="ts" setup>
+// 提供小程序普通页面共用的外层布局。
+
 const { enabled: watermarkEnabled, content: watermarkContent, color: watermarkColor } = useWatermark()
 </script>
 

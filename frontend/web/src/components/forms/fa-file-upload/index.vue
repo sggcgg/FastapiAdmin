@@ -26,6 +26,8 @@
 </template>
 
 <script setup lang="ts">
+// 管理表单文件上传和当前已选文件。
+
 import { computed, ref } from "vue";
 import { CircleCloseFilled, UploadFilled } from "@element-plus/icons-vue";
 import { ElMessage } from "element-plus";

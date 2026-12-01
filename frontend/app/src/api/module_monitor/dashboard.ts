@@ -1,3 +1,5 @@
+// 封装首页统计与仪表盘的接口调用，让页面复用请求路径、参数与响应类型。
+
 import { http } from '@/http'
 
 const MONITOR_BASE = '/monitor'

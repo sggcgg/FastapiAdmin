@@ -1,3 +1,7 @@
+# 定义账号登录、令牌与身份验证的 HTTP 接口，连接请求参数、依赖注入与结果封装。
+# 具体业务逻辑从调用的服务继续读。
+# 本文件的入口可从 login_for_access_token_controller、get_new_token_controller 看起。
+
 import base64
 from typing import Annotated, Any
 
@@ -45,6 +49,7 @@ async def login_for_access_token_controller(
 
     logger.info(f"用户{login_form.username}登录成功")
 
+    # Swagger 的授权流程直接读取 access_token。普通管理端登录则从统一响应的 data 里读取令牌。
     if settings.DOCS_URL in request.headers.get("referer", ""):
         return login_result
     return SuccessResponse(data=login_result, msg="登录成功")

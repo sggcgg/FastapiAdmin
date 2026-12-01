@@ -7,6 +7,8 @@
 </template>
 
 <script setup lang="ts">
+// 显示可随主题变化的 SVG 内容。
+
 import { ref, computed, watchEffect } from "vue";
 import DOMPurify from "dompurify";
 

@@ -1,3 +1,5 @@
+# 验证 upload_util_batch 相关行为。可以从 test_filename_safety_and_extension、test_detect_file_types 看起。
+
 """上传工具纯函数与文件安全分支。"""
 
 from __future__ import annotations

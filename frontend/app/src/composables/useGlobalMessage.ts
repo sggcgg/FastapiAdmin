@@ -1,3 +1,5 @@
+// 提供调用全局消息提示的入口，实际渲染由全局消息组件完成。
+
 import { defineStore } from 'pinia'
 
 export interface GlobalMessageOptions {

@@ -1,3 +1,5 @@
+// 提供独立于组件的翻译工具，供静态配置或普通工具函数读取语言文案。
+
 import i18n from "@/locales";
 
 export function translateRouteTitle(title: unknown): string {

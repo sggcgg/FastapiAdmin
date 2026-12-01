@@ -135,6 +135,8 @@
 </template>
 
 <script setup lang="ts">
+// 管理已导入的生成器配置并组织各向导步骤，具体模板渲染由后端完成。
+
 defineOptions({
   name: "GenCode",
   inheritAttrs: false,

@@ -1,3 +1,5 @@
+# 校验并保存编排画布，调用 runner.py 执行，并把结果和最近运行状态保存到数据库。
+
 from __future__ import annotations
 
 from datetime import UTC, datetime
@@ -124,6 +126,7 @@ class OrchestrationService:
 
     async def update(self, id: int, data: OrchestrationUpdateSchema) -> OrchestrationDetailSchema:
         row = await self._get(id)
+        # 客户端提供 rev 时用它识别过期的编辑快照；未提供时仍接受保存。
         if data.rev is not None and data.rev != row.rev:
             raise CustomException(msg="编排已被其他人修改，请刷新后再保存")
         await self._ensure_name(data.name, exclude_id=id)
@@ -157,6 +160,7 @@ class OrchestrationService:
 
     # ── 运行 ────────────────────────────────────────────────────────────
     async def run(self, id: int) -> OrchestrationRunResultSchema:
+        """运行已保存的画布并将执行记录与最近运行状态写入同一事务。"""
         row = await self._get(id)
         graph = self._graph(row)
         errors = validate_graph(graph, strict=True)
@@ -178,6 +182,7 @@ class OrchestrationService:
             duration_ms=result["duration_ms"],
         )
         self.db.add(run)
+        # 先取得本次执行记录 ID，再把它关联到编排的最近一次运行。
         await self.db.flush()
         row.last_run_at = result["ended_at"]
         row.last_run_status = result["status"]

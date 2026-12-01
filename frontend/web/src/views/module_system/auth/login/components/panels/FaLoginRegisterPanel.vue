@@ -112,6 +112,8 @@
 </template>
 
 <script setup lang="ts">
+// 承载账号注册表单交互。
+
 import type { RegisterForm } from "@/api/module_system/user";
 import type { FormRules } from "element-plus";
 

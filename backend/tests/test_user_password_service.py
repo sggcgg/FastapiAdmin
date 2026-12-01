@@ -1,3 +1,5 @@
+# 验证 user_password_service 相关行为。可以从 test_change_password、test_reset_and_forget_password 看起。
+
 """用户改密/重置/忘记密码/注册分支。"""
 
 from __future__ import annotations

@@ -1,3 +1,5 @@
+# 验证 integration_permission_pg 相关行为。可以从 test_scope_all、test_scope_self 看起。
+
 """真实 PostgreSQL 数据权限条件集成。"""
 
 from __future__ import annotations

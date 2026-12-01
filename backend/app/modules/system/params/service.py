@@ -1,3 +1,5 @@
+# 更新数据库配置并刷新 Redis，提供启动预热和缓存缺失时的回源逻辑。
+
 import json
 from collections.abc import Sequence
 
@@ -34,6 +36,7 @@ class ParamsService:
         - ParamsOutSchema: 更新后的参数响应模型
         """
         exist_obj = await ParamsCRUD(self.auth, self.db).get_or_404(id=id, msg="更新失败，该数据不存在")
+        # 配置键同时被代码引用并用作 Redis 键的后缀。例如修改站点名称只改值，调用方继续读取 sys_name。
         if exist_obj.config_key != data.config_key:
             raise CustomException(msg="更新失败，系统配置key不允许修改")
 
@@ -43,6 +46,7 @@ class ParamsService:
         out = ParamsOutSchema.model_validate(new_obj)
         redis_payload = out.model_dump(mode="json")
 
+        # 缓存写入发生在请求数据库事务提交之前。写缓存抛错时向上抛出，交给请求事务回滚。
         # 同步redis
         user = self.auth.user
         if not user:
@@ -101,6 +105,7 @@ class ParamsService:
     @staticmethod
     async def get_init_cache(redis: Redis) -> list[dict]:
         """从 Redis 读取系统配置；为空时自动回源 DB。"""
+        # 先枚举配置键再批量取值，避免每个配置都单独请求 Redis。
         redis_keys = await RedisCURD(redis).get_keys(f"{RedisInitKeyConfig.SYSTEM_CONFIG.key}:*")
         redis_configs = await RedisCURD(redis).mget(redis_keys)
         configs = []
@@ -112,6 +117,7 @@ class ParamsService:
             except Exception as e:
                 logger.error(f"解析系统配置数据失败: {e}")
 
+        # 只有一条有效配置都没读到才整体回源。例如 Redis 刚清空时，首次读取会从数据库补齐。
         if not configs:
             config_obj = await ParamsService._load_all_configs_from_db()
             if config_obj:

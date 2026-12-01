@@ -1,3 +1,5 @@
+# 延迟导入协议 SDK，使调用方到首次访问 SDK 属性时才加载实际依赖。
+
 """按需导入重型 SDK 的小工具（首次属性访问时才真正 import）。
 
 为什么需要：存储适配器在 import 期就把 boto3 / botocore / qcloud_cos / obs / paramiko /

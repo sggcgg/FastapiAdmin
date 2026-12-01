@@ -1,3 +1,6 @@
+# 验证 dict_menu_service 相关行为。
+# 可以从 test_get_init_cache_cached_and_fallback、test_refresh_dict_cache 看起。
+
 """字典缓存与菜单父级规则覆盖。"""
 
 from __future__ import annotations

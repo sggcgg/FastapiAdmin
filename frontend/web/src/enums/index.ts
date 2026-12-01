@@ -1,3 +1,5 @@
+// 声明或汇出enums相关类型与取值约定，供调用方和编译器使用。
+
 export * from "./api/result.enum";
 
 export * from "./codegen/form.enum";

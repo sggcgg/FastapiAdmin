@@ -31,6 +31,8 @@
 </template>
 
 <script setup lang="ts">
+// 封装折线图卡片，让仪表盘页面传入数据后复用同一展示结构。
+
 import { computed } from "vue";
 import { graphic, type EChartsOption } from "@/plugins/echarts";
 import { getCssVar, hexToRgba } from "@utils";

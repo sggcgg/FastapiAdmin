@@ -1,3 +1,5 @@
+// 包装小程序 AI 聊天 WebSocket，在页面和底层连接间转换文本分片、结束和出错状态。
+
 import { ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useUserStore } from '@/store/userStore'
@@ -49,9 +51,11 @@ export function useAiChat() {
     })
     const task = uni.connectSocket({ url: buildChatWsUrl(), complete: () => {} })
     socketTask = task
+    // 首次发送等待 onOpen，由平台确认连接后才提交消息。
     task.onOpen(() => resolveOpen?.())
     task.onMessage((res) => {
       const text = typeof res.data === 'string' ? res.data : ''
+      // 普通文本追加到消息气泡。比如依次收到「你」「好」会显示为「你好」，控制帧只结束流式状态。
       if (text === '[DONE]' || text === '[STOPPED]') {
         isStreaming.value = false
         handlers.onDone?.()

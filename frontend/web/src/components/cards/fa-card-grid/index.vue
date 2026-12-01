@@ -1,3 +1,4 @@
+<!-- 封装卡片网格布局，让仪表盘页面传入数据后复用同一展示结构。 -->
 <!--
   FaCardGrid：ElRow/ElCol + ElCard 卡片网格 + 分页。
   - 提供 header/body/footer 三个插槽，透传 item、index。

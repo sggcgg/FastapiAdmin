@@ -1,3 +1,5 @@
+// 为首页各板块集中请求和加工数据，避免多个卡片重复请求相同数据。
+
 import { computed, reactive } from "vue";
 import dayjs from "dayjs";
 import DashboardAPI, { type DashboardStats } from "@/api/module_monitor/dashboard";
@@ -45,11 +47,13 @@ function sortByCreated<T extends { created_time?: string }>(items: T[]): T[] {
 }
 
 async function loadHomeData(force = false): Promise<void> {
+  // 首页组件共用模块级状态。例如两个卡片同时触发加载时，第二次会等待同一个 Promise。
   if (inflight) return inflight;
   if (started && !force) return;
   started = true;
   inflight = (async () => {
     state.loading = true;
+    // 首批请求独立收集结果。例如缺少工单权限时，其他成功返回的数据仍可用于更新相应卡片。
     const results = await Promise.allSettled([
       DashboardAPI.getStats(),
       UserAPI.listUser({ page_no: 1, page_size: 50 }),
@@ -102,6 +106,7 @@ function buildTrend<T extends { created_time?: string }>(items: T[]) {
       .subtract(6 - index, "day")
       .format("YYYY-MM-DD")
   );
+  // 先生成连续七天，再把返回的记录归入日期。例如某天没有记录仍展示 0，图表日期轴不会缺一格。
   const counts = new Map<string, number>(days.map((day) => [day, 0]));
   for (const item of items) {
     const day = item.created_time ? dayjs(item.created_time).format("YYYY-MM-DD") : "";
@@ -169,6 +174,7 @@ const calendarEvents = computed<
     { date: string; content: string; shortContent: string; type: "primary" | "success" | "danger" }
   >();
   for (const event of [...jobEvents, ...loginEvents]) {
+    // 日历按日期加文案合并。例如同一用户同一天多次登录，会显示为一项。
     unique.set(`${event.date}-${event.content}`, event);
   }
   return [...unique.values()].sort((a, b) => b.date.localeCompare(a.date)).slice(0, 18);

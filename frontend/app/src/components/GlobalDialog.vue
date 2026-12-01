@@ -1,4 +1,6 @@
 <script lang="ts" setup>
+// 承载小程序共享的确认及提示弹窗。
+
 import { deepClone, isFunction } from '@wot-ui/ui/common/util'
 
 const { dialogOptions, currentPage } = storeToRefs(useGlobalDialog())

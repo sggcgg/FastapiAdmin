@@ -7,6 +7,8 @@
 </template>
 
 <script setup lang="ts">
+// 承载定时任务的管理页面并协调列表刷新。计划配置继续读 node/index.vue。
+
 import SchedulerBar from "./components/SchedulerBar.vue";
 import NodePanel from "./node/index.vue";
 

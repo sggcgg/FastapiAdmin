@@ -1,3 +1,5 @@
+# 验证 string_util 相关行为。可以从 test_blank_and_empty、test_http_and_case_helpers 看起。
+
 """StringUtil 全分支测试。"""
 
 from app.utils.string_util import StringUtil

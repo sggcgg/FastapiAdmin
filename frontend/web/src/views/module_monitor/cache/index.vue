@@ -560,6 +560,8 @@
 </template>
 
 <script lang="ts" setup>
+// 显示 Redis 统计、缓存命名空间和键空间浏览，处理扫描游标与值预览。
+
 import { ElMessageBox } from "element-plus";
 import { Refresh, RefreshRight, Delete, DocumentCopy } from "@element-plus/icons-vue";
 import CacheAPI, {
@@ -651,6 +653,7 @@ async function scanRedisKeys(reset: boolean) {
     });
     const page = res.data.data;
     const incoming = page?.keys || [];
+    // 换库或重新搜索时替换列表，继续扫描时追加。接口返回的 cursor 为 0 时表示本轮扫描结束。
     redisKeys.value = reset ? incoming : [...redisKeys.value, ...incoming];
     redisCursor.value = page?.cursor ?? 0;
   } finally {
@@ -824,6 +827,7 @@ function normalizeCacheValue(value: unknown): NormalizedCacheValue {
   if (!trimmed) return { kind: "empty", parsed: null, pretty: "" };
   try {
     const parsed: unknown = JSON.parse(trimmed);
+    // 对象和数组进入结构化视图。例如缓存文本 "123" 虽然能解析成 JSON 数字，仍按原始文本展示。
     if (parsed && typeof parsed === "object") {
       return {
         kind: "json",
@@ -997,6 +1001,7 @@ function startRefreshTimer() {
   stopRefreshTimer();
   if (!autoRefresh.value) return;
   refreshTimer = window.setInterval(() => {
+    // 只有浏览器标签可见且停在概览时才定时刷新，浏览键空间时不会触发概览请求。
     if (document.visibilityState === "visible" && activeTab.value === "0") {
       void getInfo(true);
     }

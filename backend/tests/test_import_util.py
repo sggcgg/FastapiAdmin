@@ -1,3 +1,6 @@
+# 验证 import_util 相关行为。
+# 可以从 test_find_root_and_valid_models、test_find_models_contains_real_models 看起。
+
 """模型扫描工具覆盖。"""
 
 from __future__ import annotations

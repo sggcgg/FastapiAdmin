@@ -204,6 +204,8 @@
 </template>
 
 <script setup lang="ts">
+// 根据布局展示 Web 顶栏、工具和账号入口。
+
 import { LanguageEnum, MenuTypeEnum } from "@/enums/appEnum";
 import { useI18n } from "vue-i18n";
 import { useRouter } from "vue-router";

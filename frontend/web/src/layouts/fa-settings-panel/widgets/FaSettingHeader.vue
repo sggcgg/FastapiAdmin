@@ -13,6 +13,8 @@
 </template>
 
 <script setup lang="ts">
+// 渲染设置区域顶部标题和操作入口。
+
 import { useI18n } from "vue-i18n";
 defineOptions({ name: "FaSettingHeader" });
 

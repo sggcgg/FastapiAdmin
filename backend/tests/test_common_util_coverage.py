@@ -1,3 +1,5 @@
+# 验证 common_util_coverage 相关行为。可以从 test_ids_random_and_uuid、test_search_to_dict 看起。
+
 """common_util 常用树/字节/查询转换分支测试。"""
 
 from types import SimpleNamespace

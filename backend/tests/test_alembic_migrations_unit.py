@@ -1,3 +1,5 @@
+# 验证 alembic_migrations_unit 相关行为。可以从 test_initial_migration_upgrade_downgrade 看起。
+
 """历史自动迁移脚本的 Python 逻辑（op 以记录器替代，不触库）。"""
 
 from __future__ import annotations

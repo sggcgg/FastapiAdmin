@@ -1,4 +1,6 @@
 <script setup lang="ts">
+// 管理小程序语言、主题、水印和本地缓存等用户偏好。
+
 import { useI18n } from 'vue-i18n'
 import { formatMessage } from '@/locales/format'
 import { useGlobalDialog } from '@/composables/useGlobalDialog'
@@ -76,7 +78,7 @@ function navigateToAbout() {
   router.push({ name: 'about' })
 }
 
-/** 当前缓存占用大小，进入页面时刷新（清除后归零） */
+/** 每次进入页面时重读存储占用。清理部分缓存后，保留的偏好仍会占用空间。 */
 const cacheSize = ref('')
 onShow(() => {
   cacheSize.value = Storage.getSize()
@@ -84,6 +86,7 @@ onShow(() => {
 
 /** 清除本地缓存：清认证与数据缓存（保留主题、水印偏好），清除后回到登录页 */
 function clearLocalCache() {
+  // 按指定键清理。例如移除登录状态和字典缓存，主题色及水印开关仍可保留。
   ;[ACCESS_TOKEN_KEY, REFRESH_TOKEN_KEY, REMEMBER_ME_KEY, DICT_CACHE_KEY, 'appUserInfo', 'appConfig']
     .forEach(key => Storage.remove(key))
   cacheSize.value = Storage.getSize()

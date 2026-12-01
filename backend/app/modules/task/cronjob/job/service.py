@@ -1,3 +1,5 @@
+# 一侧查询数据库中的执行历史，另一侧调用调度器查看和操作当前运行任务。
+
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.config.setting import settings
@@ -156,6 +158,7 @@ class JobService:
     @staticmethod
     def modify_job(job_id: str, data: SchedulerJobModifySchema) -> None:
         JobService._ensure_job_exists(job_id=job_id)
+        # 这里修改的是调度器中的运行任务；节点定义仍由节点管理接口保存。
         changes = data.to_changes()
         if not changes:
             raise CustomException(msg="没有需要修改的任务属性")

@@ -1,3 +1,5 @@
+// 集中安装 Vue 自定义指令，使组件模板可以直接使用这些能力。
+
 import type { App } from "vue";
 import { setupHighlightDirective, type HighlightDirective } from "./business/highlight";
 import { setupRippleDirective, type RippleDirective } from "./business/ripple";

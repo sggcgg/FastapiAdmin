@@ -1,3 +1,5 @@
+# 为使用 OperationLogRoute 的接口采集操作日志并安排写入，连接路由执行与审计存储。
+
 import json
 import time
 from collections.abc import Callable, Coroutine
@@ -105,6 +107,7 @@ class OperationLogRoute(APIRoute):
                 if len(log_payload) > 2000:
                     log_payload = "请求参数过长"
 
+                # 审计只提取 JSON 响应体，文件和响应流交给客户端正常消费。
                 is_json = "application/json" in response.headers.get("Content-Type", "")
                 if is_json:
                     # 响应体同样脱敏：登录/刷新响应含 access_token，明文入库等于 token 泄露
@@ -126,6 +129,7 @@ class OperationLogRoute(APIRoute):
                     "description": (route.summary or "") if route else "",
                     "request_ip": get_client_ip(request),
                 }
+                # 日志写入使用独立数据库事务，避免延长当前业务事务。
                 response.background = BackgroundTask(_write_operation_log_async, log_data)
             except Exception:
                 logger.warning("操作日志采集异常: {}", request.url.path, exc_info=True)

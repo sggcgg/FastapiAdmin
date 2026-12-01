@@ -1,3 +1,5 @@
+# 验证 redis_crud 相关行为。可以从 test_basic_get_set_delete、test_clear_and_pattern_and_hash 看起。
+
 """RedisCURD 基础读写/锁/哈希/清空。"""
 
 from __future__ import annotations

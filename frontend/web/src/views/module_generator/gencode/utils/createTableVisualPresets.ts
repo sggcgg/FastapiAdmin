@@ -1,3 +1,5 @@
+// 给可视化建表表单提供预设列与类型配置。
+
 import type { ColDef, SqlDialect, VisualBuildState } from "./buildCreateTableSql";
 
 /** 与代码生成第三步「基本信息」联动时的输入（主表名、子表名、外键列名） */

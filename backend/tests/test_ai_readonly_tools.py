@@ -1,3 +1,6 @@
+# 验证 ai_readonly_tools 相关行为。
+# 可以从 test_tool_list_is_readonly_and_has_no_injected_params、test_redis_keys_returns_names_only 看起。
+
 """AI 只读工具回归测试。
 
 固化：

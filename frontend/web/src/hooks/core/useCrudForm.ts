@@ -1,3 +1,5 @@
+// 串起表单打开、详情回填、校验、保存与重置，业务页面传入具体 API。
+
 import { onMounted, onUnmounted, ref, type Ref } from "vue";
 import type { CrudDialogState, DialogType } from "./useCrudDialog";
 
@@ -161,7 +163,9 @@ export function useCrudForm<T extends object>(options: {
     }
   }
 
-  /** 提交表单并继续添加（提交后重置表单但不关闭弹窗，用于底部按钮方式） */
+  /** 保存后继续新增，保留弹窗但重置表单。
+   * 例如连续添加字典值时，可直接录入下一条。通用提交回调收到的是重置后的表单值。
+   */
   async function handleSubmitAndContinue() {
     const form = dataFormRef.value;
     if (!form) return;

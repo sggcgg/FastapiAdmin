@@ -1,3 +1,5 @@
+# 声明AI 对话与工具模块的名称与版本等元数据，便于识别模块职责。
+
 # 见 docs/PLUGIN_ARCHITECTURE.md
 
 name = "ai"

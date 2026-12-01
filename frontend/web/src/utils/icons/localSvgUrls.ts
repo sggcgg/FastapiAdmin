@@ -1,3 +1,5 @@
+// 建立本地 SVG 资源的 URL 映射，供图标选择与显示使用。
+
 /**
  * 加载 `src/assets/images/svg/*.svg` 为 Vite 静态 URL。
  *

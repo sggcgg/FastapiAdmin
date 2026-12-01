@@ -1,3 +1,5 @@
+# 验证 integration_ai_deepseek 相关行为。可以从 test_real_ai_non_stream、test_real_ai_stream 看起。
+
 """真实 OpenAI 兼容 AI 端点（凭据来自 env/.env.dev，不落仓库）。"""
 
 from __future__ import annotations

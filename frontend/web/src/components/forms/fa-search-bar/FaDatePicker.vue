@@ -17,6 +17,8 @@
 </template>
 
 <script setup lang="ts">
+// 提供搜索表单中的日期选择控件。
+
 import { computed } from "vue";
 
 type DatePickerType =

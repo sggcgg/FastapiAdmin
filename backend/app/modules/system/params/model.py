@@ -1,3 +1,5 @@
+# 定义系统参数的 SQLAlchemy 存储结构，包括表字段、关系和约束。对外请求与响应字段看 schema.py。本文件的入口可从 ParamsModel 看起。
+
 from sqlalchemy import Boolean, Integer, String, Text
 from sqlalchemy.orm import Mapped, mapped_column
 

@@ -1,3 +1,5 @@
+// 声明或汇出小程序富文本组件相关类型与取值约定，供调用方和编译器使用。
+
 /**
  * mp-html 富文本组件类型声明（uni_modules easycom 自动注册，需手动补充 GlobalComponents）
  * 仅声明本项目实际用到的属性，完整列表见 uni_modules/mp-html/components/mp-html/mp-html.vue

@@ -24,6 +24,8 @@
 </template>
 
 <script setup lang="ts">
+// 渲染横向布局中的主导航。
+
 import { useSettingsStore } from "@stores";
 import type { AppRouteRecord } from "@/types/router";
 

@@ -1,3 +1,5 @@
+# 从数据库表名、列名与类型推导生成器配置的默认值，例如控件类型和查询方式。
+
 import re
 
 from app.common.constant import GenConstant
@@ -87,7 +89,7 @@ class GenUtils:
             elif settings.DATABASE_TYPE == "postgres":
                 column.python_type = "list"
         else:
-            # 只有当python_type为None时才设置默认类型
+            # 通用字段从数据库类型重新推导 Python 类型。例如 varchar 按类型表映射。
             column.python_type = StringUtil.get_mapping_value_by_key_ignore_case(GenConstant.DB_TO_PYTHON, data_type)
 
         if column.column_length is None:
@@ -99,6 +101,7 @@ class GenUtils:
         if column.html_type is None:
             # 先按"字段名语义"推断（优先级高于通用字符串规则）
             lower_name = column_name.lower()
+            # 字段名规则优先。例如 order_status 即使是整数，也先推成单选组件。
             if lower_name.endswith("status"):
                 column.html_type = GenConstant.HTML_RADIO
             elif lower_name.endswith("type") or lower_name.endswith("sex"):
@@ -141,6 +144,7 @@ class GenUtils:
         # 查询类型：仅当开启查询且 query_type 未显式配置时推断
         if column.is_query:
             if column.query_type is None:
+                # 文本字段默认用模糊搜索。例如 name 支持按部分名称查找；其他类型默认等值。
                 if column_name.lower().endswith("name") or data_type in ["varchar", "char", "text"]:
                     column.query_type = GenConstant.QUERY_LIKE
                 else:

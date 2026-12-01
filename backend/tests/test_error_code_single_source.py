@@ -1,3 +1,6 @@
+# 验证 error_code_single_source 相关行为。
+# 可以从 test_no_explicit_status_code_in_business_code、test_no_custom_exception_passes_status_code 看起。
+
 """错误码单一事实来源（t16）回归测试。
 
 设计约定：

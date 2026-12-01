@@ -1,3 +1,7 @@
+# 定义用户资料、账号与角色岗位关联的 SQLAlchemy 存储结构，包括表字段、关系和约束。
+# 对外请求与响应字段看 schema.py。
+# 本文件的入口可从 UserRolesModel、UserPositionsModel 看起。
+
 from datetime import datetime
 from typing import TYPE_CHECKING
 

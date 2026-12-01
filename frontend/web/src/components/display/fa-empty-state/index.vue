@@ -11,6 +11,8 @@
 </template>
 
 <script lang="ts" setup>
+// 统一列表为空或无数据时的占位表现。
+
 defineOptions({
   name: "FaEmptyState",
   inheritAttrs: false,

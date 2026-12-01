@@ -1,3 +1,5 @@
+// 把表格列标题转换成当前语言显示的文本，供公共表格与列配置复用。
+
 import type { ColumnOption } from "@/types/component";
 
 /** 常见表头中文 → i18n key；未命中时保留原文 */

@@ -1,3 +1,5 @@
+# 验证 router_class_asgi 相关行为。可以从 test_router_asgi_paths 看起。
+
 """操作日志路由的 ASGI 采集分支。"""
 
 from __future__ import annotations

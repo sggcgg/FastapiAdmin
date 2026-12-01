@@ -1,3 +1,5 @@
+# 验证 integration_ticket_pg 相关行为。可以从 test_ticket_roundtrip、test_ticket_invalid_transition 看起。
+
 """真实 PostgreSQL 工单/评论服务集成。"""
 
 from __future__ import annotations

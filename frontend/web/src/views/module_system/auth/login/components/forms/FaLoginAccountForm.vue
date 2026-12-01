@@ -147,6 +147,8 @@
 </template>
 
 <script setup lang="ts">
+// 渲染账号登录表单，将输入和提交事件交回登录页。
+
 import type { CaptchaInfo, LoginFormData } from "@/api/module_system/auth";
 import type { FormRules } from "element-plus";
 import type { Account, AccountKey } from "@views/module_system/auth/login/types";

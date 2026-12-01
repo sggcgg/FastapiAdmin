@@ -1,3 +1,5 @@
+# 验证 sse_manager 相关行为。可以从 test_connect_disconnect、test_send_to_user 看起。
+
 """SSE 连接管理器本地推送语义。"""
 
 from __future__ import annotations

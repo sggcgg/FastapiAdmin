@@ -1,3 +1,5 @@
+# 集中定义跨模块共享的常量，例如日期时间展示格式；响应编码和字段序列化从这里取格式。
+
 from app.config.setting import settings
 
 

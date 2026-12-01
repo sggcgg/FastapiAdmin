@@ -105,6 +105,8 @@
 </template>
 
 <script setup lang="ts">
+// 根据远程查询、当前页或选中行生成并保存导出文件。
+
 import ExcelJS from "exceljs";
 import type { IContentConfig, IObject } from "@/components/modal/types";
 import { useThrottleFn } from "@vueuse/core";
@@ -296,6 +298,7 @@ async function handleExports(): Promise<{ count: number }> {
 
   if (exportsFormData.origin === ExportsOriginEnum.REMOTE) {
     const lastFormData = props.queryParams ?? {};
+    // 如果服务端直接提供文件，浏览器保存这个 Blob。只有返回行数据的导出才由浏览器选列并组装工作簿。
     if (props.contentConfig.exportsBlobAction) {
       const blob = await props.contentConfig.exportsBlobAction(lastFormData);
       saveBlobDownload(blob, filename as string, exportsFormData.format);
@@ -318,6 +321,7 @@ async function handleExports(): Promise<{ count: number }> {
       throw new Error("未配置导出接口操作");
     }
   } else if (exportsFormData.origin === ExportsOriginEnum.SELECTED) {
+    // 「选中」和「当前页」范围不同。例如此页有 20 条、选了 2 条时，选中导出只取这两条。
     const rows = props.selectionData ?? [];
     exportCount = rows.length;
     worksheet.addRows(rows);

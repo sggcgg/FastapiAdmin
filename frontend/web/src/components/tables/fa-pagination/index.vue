@@ -20,6 +20,8 @@
 </template>
 
 <script setup lang="ts">
+// 提供稳定的页码、每页数量与翻页事件接口。
+
 import { watch } from "vue";
 
 defineOptions({ name: "FaPagination" });

@@ -1,3 +1,5 @@
+# 封装定时任务节点的持久化操作。业务流程从 service.py 进入，通用查询和写入规则看 core/base_crud.py。
+
 from collections.abc import Sequence
 from typing import Any
 

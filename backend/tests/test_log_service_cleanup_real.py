@@ -1,3 +1,5 @@
+# 验证 log_service_cleanup_real 相关行为。可以从 test_service_cleanup 看起。
+
 """日志服务清理（注入当前事件循环会话，避免全局引擎关闭）。"""
 
 from __future__ import annotations

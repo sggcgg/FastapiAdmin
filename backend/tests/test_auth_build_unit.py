@@ -1,3 +1,5 @@
+# 验证 auth_build_unit 相关行为。可以从 test_build_login_out_with_mobile、test_build_session_dict 看起。
+
 """登录响应/会话字典组装。"""
 
 from __future__ import annotations

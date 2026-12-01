@@ -48,6 +48,8 @@
 </template>
 
 <script setup lang="ts">
+// 提供文档站快速上手入口。
+
 import { computed, ref } from 'vue'
 import { useData } from 'vitepress'
 

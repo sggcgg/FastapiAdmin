@@ -45,6 +45,8 @@
 </template>
 
 <script setup lang="ts">
+// 展示生成器的填写规则和使用说明。
+
 import type { ColumnOption } from "@/types/component";
 
 defineOptions({ name: "GencodeHelpPanel" });

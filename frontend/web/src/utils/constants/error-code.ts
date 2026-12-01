@@ -1,3 +1,5 @@
+// 维护错误码到可读提示的映射，供请求与下载错误处理使用。
+
 /** Error code map (flattened). */
 
 const errorCode: Record<string, string> = {

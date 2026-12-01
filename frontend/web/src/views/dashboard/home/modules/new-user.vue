@@ -71,6 +71,8 @@
 </template>
 
 <script setup lang="ts">
+// 展示首页近期新增用户信息。
+
 import { computed } from "vue";
 import { useRouter } from "vue-router";
 import { formatDateTime } from "@utils";

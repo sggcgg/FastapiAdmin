@@ -3,6 +3,8 @@
 </template>
 
 <script setup lang="ts">
+// 根据设备类型显示对应图标。
+
 defineOptions({ name: "FaDeviceIcon" });
 
 const props = withDefaults(

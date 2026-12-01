@@ -23,6 +23,8 @@
 </template>
 
 <script setup lang="ts">
+// 根据路由配置渲染菜单图标。
+
 import { computed } from "vue";
 import {
   elementMenuIconToEpIconify,

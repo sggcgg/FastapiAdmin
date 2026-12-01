@@ -1,3 +1,5 @@
+# 数据库链式迁移，处理「清理旧工作流和存储表及菜单」。从 upgrade() 看升级操作，从 downgrade() 看脚本提供的回退路径。
+
 """drop legacy workflow/storage tables and pages
 
 Revision ID: a6b7c8d9e0f1

@@ -58,6 +58,8 @@
 </template>
 
 <script setup lang="ts">
+// 为侧边弹层统一内容挂载和打开关闭交互。
+
 import type { DrawerProps } from "element-plus";
 import { computed, useAttrs, onMounted, onUnmounted } from "vue";
 import FaIconButton from "@/components/actions/fa-icon-button/index.vue";

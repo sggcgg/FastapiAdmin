@@ -1,3 +1,5 @@
+// 创建路由器并接入导航逻辑。业务页面如何匹配、何时做登录检查，从这里沿守卫继续读。
+
 import type { App } from "vue";
 import { createRouter, createWebHashHistory } from "vue-router";
 import { HOME_ROUTE_NAME, ROOT_LAYOUT_ROUTE_NAME, staticRoutes } from "./routes";

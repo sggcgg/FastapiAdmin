@@ -1,3 +1,5 @@
+// 声明或汇出应用配置相关类型与取值约定，供调用方和编译器使用。
+
 import type { SystemThemeEnum, MenuTypeEnum } from "@/enums/appEnum";
 import type { MenuThemeType } from "@/types/store";
 

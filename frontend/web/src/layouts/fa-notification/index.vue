@@ -54,6 +54,8 @@
 </template>
 
 <script setup lang="ts">
+// 显示顶栏公告面板并协调详情入口或已读状态。
+
 import { ref, watch, onMounted } from "vue";
 import { useRouter } from "vue-router";
 
@@ -126,6 +128,7 @@ const handleMarkAsRead = (index: number) => {
   }
 };
 
+// visible 控制容器是否挂载，show 控制过渡。例如关闭时先播放退场动画，延时后才隐藏容器。
 const showNotice = (open: boolean) => {
   if (open) {
     visible.value = true;

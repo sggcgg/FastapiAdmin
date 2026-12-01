@@ -1,4 +1,6 @@
 <script setup lang="ts">
+// 小程序工作台，汇集工单等业务功能入口和关键数据。
+
 import { computed, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useI18nNavTitle } from '@/composables/useI18nNavTitle'

@@ -1,3 +1,6 @@
+# 验证 zz_scheduler_lifecycle 相关行为。
+# 可以从 test_local_scheduler_start_stop、test_redis_scheduler_start_stop 看起。
+
 """调度器本地生命周期（放在最后执行，避免全局 scheduler 状态影响其它用例）。"""
 
 from __future__ import annotations

@@ -1,3 +1,5 @@
+# 验证 sse_manager_edges 相关行为。可以从 test_connect_relay_listener、test_listener_guards 看起。
+
 """SSE 管理器连接/订阅/广播边缘。"""
 
 from __future__ import annotations

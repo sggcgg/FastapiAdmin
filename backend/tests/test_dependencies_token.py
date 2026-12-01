@@ -1,3 +1,5 @@
+# 验证 dependencies_token 相关行为。可以从 test_token_from_subprotocol、test_token_from_query 看起。
+
 """WebSocket 握手令牌解析。"""
 
 from __future__ import annotations

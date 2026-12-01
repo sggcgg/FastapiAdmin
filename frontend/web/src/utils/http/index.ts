@@ -1,3 +1,5 @@
+// 创建 Web axios 实例并配置请求、鉴权、续期及返回值处理，所有业务 API 可复用这套逻辑。
+
 /**
  * HTTP：Axios 实例、约定常量、错误类型与拦截器（单文件聚合）
  */
@@ -226,6 +228,7 @@ let pendingRequests: Array<{
   reject: (reason?: Error) => void;
 }> = [];
 
+// 先取走旧队列再重放，新一轮续期产生的等待请求会进入新队列。
 function onRefreshed(newToken: string) {
   const list = pendingRequests;
   pendingRequests = [];
@@ -246,6 +249,7 @@ export const request: AxiosInstance = axios.create({
   baseURL: import.meta.env.VITE_APP_BASE_API,
   timeout: Number(import.meta.env.VITE_API_TIMEOUT) || 15000,
   headers: { "Content-Type": "application/json;charset=utf-8" },
+  // 数组使用重复的参数名。例如 ids: [1, 2] 会序列化为 ids=1&ids=2，便于 FastAPI 按列表接收。
   paramsSerializer: (params) => qs.stringify(params, { indices: false }),
 });
 

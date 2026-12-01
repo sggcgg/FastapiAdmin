@@ -1,3 +1,5 @@
+// 保存顶栏公告列表和本地已读状态。
+
 /**
  * 通知状态管理模块
  *
@@ -55,6 +57,7 @@ export const useNoticeStore = defineStore(
       applyNoticeItems(items);
     }
 
+    // 这里的 total 表示当前可展示的未读条数。例如接口返回 5 条、本地已读 2 条时，total 为 3。
     function applyNoticeItems(items: NoticeTable[]) {
       const readSet = new Set(readIds.value);
       const filtered = items.filter(

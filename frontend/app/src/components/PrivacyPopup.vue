@@ -1,4 +1,6 @@
 <script lang="ts" setup>
+// 显示隐私相关提示与选择入口。
+
 import { computed, onBeforeMount, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 

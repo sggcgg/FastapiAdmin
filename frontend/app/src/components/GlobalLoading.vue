@@ -1,4 +1,6 @@
 <script lang="ts" setup>
+// 承载小程序共享的加载遮罩或提示。
+
 const { loadingOptions, currentPage } = storeToRefs(useGlobalLoading())
 
 const { close: closeGlobalLoading } = useGlobalLoading()

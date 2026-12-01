@@ -1,3 +1,5 @@
+# 验证 online_service 相关行为。可以从 test_online_list_and_filters、test_online_invalid_token_cleanup 看起。
+
 """在线用户服务分支测试（fake Redis/DB）。"""
 
 from __future__ import annotations

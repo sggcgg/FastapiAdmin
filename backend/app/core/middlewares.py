@@ -1,3 +1,5 @@
+# 定义请求进入控制器前后的通用处理，包括跨域、演示模式控制和请求链路上下文。
+
 import json
 import uuid
 from typing import Any
@@ -34,7 +36,11 @@ class CustomCORSMiddleware(CORSMiddleware):
 
 
 class RequestLogMiddleware(BaseHTTPMiddleware):
-    """演示模式 & IP黑名单拦截"""
+    """在路由执行前检查 IP 黑名单与演示模式限制。
+
+    例如演示模式下，列表 GET 可通过这一层检查，普通新增 POST 会被拦截，
+    除非请求命中演示模式的 IP 或路径白名单。
+    """
 
     def __init__(self, app: ASGIApp) -> None:
         super().__init__(app)

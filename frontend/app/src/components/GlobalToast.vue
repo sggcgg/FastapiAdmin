@@ -1,4 +1,6 @@
 <script lang="ts" setup>
+// 承载小程序共享的 Toast 提示。
+
 const { toastOptions, currentPage } = storeToRefs(useGlobalToast())
 
 const { close: closeGlobalToast } = useGlobalToast()

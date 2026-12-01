@@ -1,3 +1,5 @@
+# 验证 validator_edges 相关行为。可以从 test_datetime_converters、test_password_and_code_validators 看起。
+
 """日期/口令/编码/菜单验证器边缘。"""
 
 from __future__ import annotations

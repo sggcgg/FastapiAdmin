@@ -1,3 +1,5 @@
+# 协调表结构导入、生成配置保存、代码预览与输出，读取模板及数据层能力。
+
 import io
 import os
 import uuid
@@ -574,14 +576,14 @@ class GenTableService:
 
     @handle_service_exception
     async def preview_code(self, table_id: int) -> dict[str, Any]:
-        """预览代码（根据模板渲染内存结果）。
+        """在内存中渲染生成器模板，供页面逐个查看文件。
 
-        参数:
-        - auth (AuthSchema): 认证信息。
-        - table_id (int): 业务表ID。
+        Args:
+            table_id: 已导入生成器的配置 ID。
 
-        返回:
-        - dict[str, Any]: 文件名到渲染内容的映射。
+        Returns:
+            文件路径到内容的映射。比如一个模板渲染失败时，该路径返回错误文本，
+            其余模板的预览仍可查看。
         """
         raw = await GenTableCRUD(self.auth, self.db).get_gen_table_by_id(table_id, preload=["columns"])
         if not raw:
@@ -964,14 +966,14 @@ class GenTableService:
 
     @handle_service_exception
     async def sync_db(self, table_name: str, _sync_sub: bool = True) -> None:
-        """同步数据库表结构到业务表。
+        """把实际表结构同步到生成器配置。
 
-        参数:
-        - auth (AuthSchema): 认证信息。
-        - table_name (str): 业务表名。
+        例如数据库新增一列时生成默认字段配置，已有列的字典和查询方式尽量沿用。
+        此操作更新生成器元数据，业务表结构由数据库决定。
 
-        返回:
-        - None
+        Args:
+            table_name: 已导入生成器的业务表名。
+            _sync_sub: 是否同步已经导入的子表配置，递归调用时关闭。
         """
         # 验证表名非空
         if not table_name or not table_name.strip():
@@ -1171,6 +1173,10 @@ class GenTableService:
         current_cols: list[GenTableColumnOutSchema],
         db_cols: list[GenTableColumnOutSchema],
     ) -> tuple[list[str], list[str], list[GenSyncColumnChange], int]:
+        """按列名对比生成器配置和数据库反射结果。
+
+        例如 status 从可空变为非空会列为同名字段变更。重命名会表现为删除旧列并新增一列。
+        """
         cur_map = {c.column_name: c for c in (current_cols or []) if c and c.column_name}
         db_map = {c.column_name: c for c in (db_cols or []) if c and c.column_name}
 
@@ -1192,6 +1198,7 @@ class GenTableService:
             "is_nullable",
             "is_unique",
         ]
+        # 只比较实际表结构字段。例如界面使用的字典或表单控件类型属于生成器配置，不计入表结构变化。
         for name in sorted(cur_names & db_names):
             before = cur_map[name]
             after = db_map[name]

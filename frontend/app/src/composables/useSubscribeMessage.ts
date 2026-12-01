@@ -1,3 +1,5 @@
+// 封装小程序订阅消息授权，把模板 ID 和微信返回的用户选择转换成业务可用的结果。
+
 import { useI18n } from 'vue-i18n'
 
 /**
@@ -77,6 +79,7 @@ export function useSubscribeMessage() {
       }) as unknown as Record<string, string>
 
       // 微信返回格式： { [templateId]: 'accept' | 'reject' | 'ban' | 'filter' }
+      // 按模板读取用户选择。例如同一次授权可以接受工单受理提醒，同时拒绝工单关闭提醒。
       const results: SubscribeResult[] = ids.map(templateId => ({
         templateId,
         status: res[templateId] as SubscribeResult['status'],

@@ -1,3 +1,5 @@
+# 为已经读入内存的数据源补齐统一分页结构。数据库业务查询的分页可对照 core/base_crud.py。
+
 from typing import Any
 
 from app.common.enums import RET
@@ -40,11 +42,11 @@ class PaginationService:
         if page_no < 1 or page_size < 1:
             raise CustomException(code=RET.ERROR.code, msg="分页参数不合法")
 
-        # 计算起始索引和结束索引
+        # 接口页码从 1 开始，切片索引从 0 开始。例如每页 10 条时，第 2 页从索引 10 取起。
         start = (page_no - 1) * page_size
         end = min(start + page_size, total)
 
-        # 根据计算得到的起始索引和结束索引对数据列表进行切片
+        # 请求超出范围时切片返回空列表，total 仍反映完整结果数。
         paginated_data = data_list[start:end]
 
         # 判断是否有下一页

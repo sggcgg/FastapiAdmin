@@ -1,3 +1,5 @@
+// 组织设置面板各项可选值和展示配置。
+
 import { computed } from "vue";
 import { useI18n } from "vue-i18n";
 import AppConfig from "@/config";

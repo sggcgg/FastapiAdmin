@@ -1,3 +1,5 @@
+# 封装角色授权的持久化操作。业务流程从 service.py 进入，通用查询和写入规则看 core/base_crud.py。
+
 from collections.abc import Sequence
 from typing import Any
 
@@ -23,6 +25,7 @@ class RoleCRUD(CRUDBase[RoleModel, RoleCreateSchema, RoleUpdateSchema]):
         - role_objs (Sequence[RoleModel]): 待更新角色（需预加载 menus）
         - menu_objs (Sequence[Any]): 目标菜单对象列表
         """
+        # 调用方先预加载现有集合，异步会话里清空时就无需临时查询。空目标列表会撤下该角色现有菜单。
         for obj in role_objs:
             obj.menus.clear()
             obj.menus.extend(menu_objs)

@@ -19,6 +19,8 @@
 </template>
 
 <script setup lang="ts">
+// 展示单次任务执行日志及结果详情。
+
 import type { JobLogTable } from "@/api/module_task/cronjob/job";
 
 defineOptions({ name: "ExecutionLogDetail" });

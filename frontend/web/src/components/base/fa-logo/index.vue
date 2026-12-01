@@ -12,6 +12,8 @@
 </template>
 
 <script setup lang="ts">
+// 从站点配置读取并展示应用标识。
+
 import defaultLogoUrl from "@fa_imgs/logo.svg";
 
 defineOptions({ name: "FaLogo" });

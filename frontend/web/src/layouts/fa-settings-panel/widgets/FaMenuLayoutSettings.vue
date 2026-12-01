@@ -18,6 +18,8 @@
 </template>
 
 <script setup lang="ts">
+// 切换侧栏、横向等菜单布局。
+
 import { useSettingsStore } from "@stores";
 
 defineOptions({ name: "FaMenuLayoutSettings" });

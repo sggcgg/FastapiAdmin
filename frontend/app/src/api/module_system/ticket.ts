@@ -1,3 +1,5 @@
+// 封装工单与评论的接口调用，让页面复用请求路径、参数与响应类型。可以从 getPage 跟到统一请求层。
+
 import { http } from '@/http'
 
 const SYSTEM_BASE = '/system'

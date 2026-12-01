@@ -1,3 +1,5 @@
+# 按系统、监控、任务等业务域聚合内置路由。应用工厂在 register_routers() 中挂载这里的 api_v1。
+
 """v1 路由总表"""
 
 from fastapi import APIRouter
@@ -57,7 +59,10 @@ DOMAIN_CONTROLLERS: dict[str, list[APIRouter]] = {
     "/common": [FileRouter],
 }
 
+# 业务域前缀在这里统一拼接，具体资源路径由各 controller 的路由定义补齐。
 api_v1 = APIRouter()
+# 这里只拼业务域。比如 /system + 字典路由的 /dict + /type/list，
+# 对外请求可再带配置的部署前缀 /api/v1。
 for prefix, controllers in DOMAIN_CONTROLLERS.items():
     router = APIRouter(prefix=prefix)
     for controller in controllers:

@@ -36,6 +36,8 @@
 </template>
 
 <script setup lang="ts">
+// 展示随滚动保留的文档操作入口。
+
 import { computed, ref, watch, nextTick, onUnmounted } from 'vue'
 import { useData } from 'vitepress'
 import { useStickyCtaVisibility } from '../composables/useStickyCtaVisibility'

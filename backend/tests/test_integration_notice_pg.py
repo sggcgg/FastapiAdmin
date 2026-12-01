@@ -1,3 +1,5 @@
+# 验证 integration_notice_pg 相关行为。可以从 test_notice_read_state、test_notice_crud 看起。
+
 """真实 PostgreSQL 公告与已读状态集成。"""
 
 from __future__ import annotations

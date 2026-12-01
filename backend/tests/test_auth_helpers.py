@@ -1,3 +1,5 @@
+# 验证 auth_helpers 相关行为。可以从 test_collect_permissions、test_login_rate_limit 看起。
+
 """登录/验证码服务纯函数与状态分支。"""
 
 from __future__ import annotations

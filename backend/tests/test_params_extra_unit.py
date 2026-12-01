@@ -1,3 +1,5 @@
+# 验证 params_extra_unit 相关行为。可以从 test_update_requires_login、test_sync_configs_success 看起。
+
 """系统参数未登录/缓存同步边界。"""
 
 from __future__ import annotations

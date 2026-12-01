@@ -113,6 +113,8 @@
 </template>
 
 <script setup lang="ts">
+// 承载登录、注册等认证页面共用的顶部工具。
+
 import { LanguageEnum } from "@/enums/appEnum";
 import { storeToRefs } from "pinia";
 import { useI18n } from "vue-i18n";

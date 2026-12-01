@@ -1,6 +1,8 @@
+# 以 backend 的位置推导日志、种子数据、迁移和模板目录，供启动、迁移及代码生成流程复用。
+
 from pathlib import Path
 
-# 项目根目录
+# 后端根目录 backend/，用文件位置定位。例如从不同目录启动，种子数据仍读 backend/sql/。
 BASE_DIR = Path(__file__).parent.parent.parent
 
 # alembic 迁移文件存放路径
@@ -21,7 +23,7 @@ SCRIPT_DIR: Path = BASE_DIR / "sql"
 # 模版文件配置（统一管理代码生成模板 + HTML 模板）
 TEMPLATE_DIR: Path = BASE_DIR / "templates"
 
-# 前端构建输出目录
+# 后端内置静态托管使用的构建目录。开发时由 Vite 提供页面，可独立于此目录。
 FRONTEND_DIST_DIR: Path = BASE_DIR / "dist"
 
 # banner.txt 文件路径

@@ -1,3 +1,5 @@
+# 数据库链式迁移，处理「调整接口文档菜单为官网入口」。从 upgrade() 看升级操作，从 downgrade() 看脚本提供的回退路径。
+
 """rename api docs menu to official site
 
 Revision ID: d8e9f0a1b2c3

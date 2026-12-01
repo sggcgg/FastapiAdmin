@@ -1,3 +1,5 @@
+# 验证 wx_mini_service 相关行为。可以从 test_credentials_and_username、test_check_wx_error 看起。
+
 """微信小程序辅助逻辑/错误映射。"""
 
 from __future__ import annotations

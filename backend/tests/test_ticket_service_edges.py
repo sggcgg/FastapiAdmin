@@ -1,3 +1,5 @@
+# 验证 ticket_service_edges 相关行为。可以从 test_ticket_create_none、test_ticket_update_none 看起。
+
 """工单服务错误/查询分支。"""
 
 from __future__ import annotations

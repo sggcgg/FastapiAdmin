@@ -29,6 +29,8 @@
 </template>
 
 <script setup lang="ts">
+// 展示第三方登录选项并上报选择。
+
 import type { OAuthProvider } from "@/api/module_system/auth";
 
 defineOptions({ name: "FaLoginThirdPartySection" });

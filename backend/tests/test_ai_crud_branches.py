@@ -1,3 +1,5 @@
+# 验证 ai_crud_branches 相关行为。可以从 test_row_session_name、test_init_tables_error 看起。
+
 """AI 会话 CRUD 错误/分支。"""
 
 from __future__ import annotations

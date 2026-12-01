@@ -1,3 +1,5 @@
+// 声明或汇出组件相关类型与取值约定，供调用方和编译器使用。
+
 /** 搜索组件类型 */
 export type SearchComponentType =
   | "input"

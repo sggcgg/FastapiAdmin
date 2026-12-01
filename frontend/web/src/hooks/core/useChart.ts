@@ -1,3 +1,5 @@
+// 管理 ECharts 实例、容器尺寸变化与资源释放。
+
 /**
  * useChart - ECharts 图表管理
  *

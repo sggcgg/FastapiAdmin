@@ -1,4 +1,6 @@
 <script lang="ts" setup>
+// 承载小程序共享的消息横幅。
+
 import type { GlobalMessageOptions } from '@/composables/useGlobalMessage'
 import { useI18n } from 'vue-i18n'
 import { useGlobalMessage } from '@/composables/useGlobalMessage'

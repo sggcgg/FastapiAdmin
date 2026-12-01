@@ -131,8 +131,12 @@ cp frontend/web/.env.development.example frontend/web/.env.development
 # 3. 启动后端（首次自动建表 + 初始化数据）
 cd backend && uv sync && uv run main.py run --env=dev
 
+cd backend
+uv sync --extra mysql
+uv run --extra mysql main.py run --env=dev
+
 # 4. 启动前端
-cd ../frontend/web && pnpm install && pnpm run dev
+cd /Users/sheguoxiang/PycharmProjects/learning-workspace/FastapiAdmin/frontend/web && pnpm install && pnpm run dev
 
 # ✅ 浏览器打开 http://127.0.0.1:5173，用 admin/123456 登录
 ```
@@ -166,6 +170,39 @@ FastapiAdmin/            # Monorepo 全栈工程
 ├─ deploy.sh             # 一键部署脚本
 └─ LICENSE               # MIT 开源协议
 ```
+
+### 阅读源码与数据文件
+
+后端从 [main.py](backend/main.py) 的启动导读进入，Web 和小程序从各自的 [Web 入口](frontend/web/src/main.ts) 与 [小程序入口](frontend/app/src/main.ts) 进入。打开具体源码后，先看文件开头或 Vue 的 `<script>` 开头，了解文件职责与后续调用。
+
+JSON 配置与数据文件可从下表查用途和读取入口。
+
+| 文件 | 用途 |
+| --- | --- |
+| [sys_dept.json](backend/sql/sys_dept.json) | 初始部门树。启动导入会沿 `children` 建立上下级关系。 |
+| [sys_dict_type.json](backend/sql/sys_dict_type.json) | 字典分类种子，例如供界面按类型请求选项。 |
+| [sys_dict_data.json](backend/sql/sys_dict_data.json) | 各分类的选项、值和展示顺序。导入时用字典类型查找所属分类。 |
+| [sys_menu.json](backend/sql/sys_menu.json) | 初始菜单、前端路由和按钮权限。可对照后端菜单模型与 Web 的菜单转换器。 |
+| [sys_param.json](backend/sql/sys_param.json) | 系统参数的初始值，导入后由参数服务写入 Redis 缓存。 |
+| [sys_role.json](backend/sql/sys_role.json) | 初始角色配置。 |
+| [sys_user.json](backend/sql/sys_user.json) | 初始账号与用户资料。 |
+| [sys_user_roles.json](backend/sql/sys_user_roles.json) | 初始账号与角色的关联，在账号和角色之后导入。 |
+| [sys_version.json](backend/sql/sys_version.json) | 版本管理的初始记录。 |
+| [task_cornjob_node.json](backend/sql/task_cornjob_node.json) | 初始定时任务节点配置，文件名沿用对应表名。 |
+| [task_storage_node.json](backend/sql/task_storage_node.json) | 旧存储节点的种子文件。当前启动导入清单中没有这张表。 |
+| [tokens.json](design/tokens.json) | 共享设计变量来源。生成脚本将其转换成 Web、小程序和文档站的样式文件。 |
+| [pages.json](frontend/app/src/pages.json) | uni-app 页面、分包和标签栏配置，供构建插件与小程序路由使用。 |
+| [manifest.json](frontend/app/src/manifest.json) | uni-app 的应用清单，供构建时读取各平台参数。 |
+| [theme.json](frontend/app/src/theme.json) | uni-app 平台使用的主题值，供页面与原生界面使用。 |
+| [小程序项目配置](frontend/app/project.config.json) · [私有覆盖](frontend/app/project.private.config.json) · [平台配置](frontend/app/src/mini.project.json) | 平台开发工具与编译参数。私有配置用于覆盖本地开发设置。 |
+| [Web 中文](frontend/web/src/locales/langs/zh.json) · [Web 英文](frontend/web/src/locales/langs/en.json) | Web 页面翻译词条，由 Web 的 `locales/index.ts` 载入。 |
+| [小程序中文](frontend/app/src/locales/langs/zh.json) · [小程序英文](frontend/app/src/locales/langs/en.json) | 小程序翻译词条，由小程序的 `locales/index.ts` 载入。 |
+| [世界地图](frontend/web/src/assets/map/world.json) · [中国地图](frontend/web/src/mock/json/chinaMap.json) | 前端地图图表使用的地理边界数据。 |
+| [Web 包配置](frontend/web/package.json) · [小程序包配置](frontend/app/package.json) · [文档站包配置](frontend/docs/package.json) | 各运行端的依赖和命令入口。启动、构建和检查命令从相应文件的 `scripts` 查看。 |
+| [后端类型检查](backend/pyrightconfig.json) · [Web TypeScript](frontend/web/tsconfig.json) · [小程序 TypeScript](frontend/app/tsconfig.json) · [小程序基础配置](frontend/app/tsconfig.base.json) | 声明检查范围、类型解析和编译选项。 |
+| [小程序提交类型](frontend/app/.git-cz.json) | 配置小程序子项目的交互式提交类型和文案。 |
+| [依赖更新](frontend/app/renovate.json) | 配置 Renovate 为小程序依赖发起更新。 |
+| [文档 Markdown 检查](frontend/docs/.markdownlint.json) | 配置文档站 Markdown 格式检查。 |
 
 ## 🧱 技术栈
 

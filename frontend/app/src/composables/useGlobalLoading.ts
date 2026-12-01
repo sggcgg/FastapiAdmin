@@ -1,3 +1,5 @@
+// 统一控制小程序全局加载提示，供跨页面异步操作显示或关闭忙碌状态。
+
 import type { ToastOptions } from '@wot-ui/ui/components/wd-toast/types'
 import { defineStore } from 'pinia'
 

@@ -1,4 +1,6 @@
 #!/usr/bin/env node
+// 检查品牌资源与样式引用是否一致，供维护和 CI 使用。
+
 /**
  * 品牌一致性检查：Logo 哈希一致、无旧色值、无旧间距类。
  * 用法：node scripts/check-brand-consistency.mjs

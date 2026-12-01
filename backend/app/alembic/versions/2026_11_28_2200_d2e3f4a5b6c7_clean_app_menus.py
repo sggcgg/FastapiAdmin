@@ -1,3 +1,5 @@
+# 数据库链式迁移，处理「对齐小程序菜单与当前标签页」。从 upgrade() 看升级操作，从 downgrade() 看脚本提供的回退路径。
+
 """align app-scope menu seed with actual mobile tabs
 
 Revision ID: d2e3f4a5b6c7

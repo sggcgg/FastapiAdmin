@@ -164,6 +164,8 @@
 </template>
 
 <script setup lang="ts">
+// FA 聊天页面入口，组织页面的数据读取、展示及用户操作。
+
 import { Picture, Paperclip, ArrowDown } from "@element-plus/icons-vue";
 
 import meAvatar from "@imgs/avatar/avatar5.webp";

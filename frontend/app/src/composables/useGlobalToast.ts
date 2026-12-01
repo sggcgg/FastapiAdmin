@@ -1,3 +1,5 @@
+// 让页面和请求层共用 Toast 提示，避免调用方各自挂载提示组件。
+
 import type { ToastOptions } from '@wot-ui/ui/components/wd-toast/types'
 import { defineStore } from 'pinia'
 

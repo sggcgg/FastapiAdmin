@@ -53,6 +53,8 @@
 </template>
 
 <script setup lang="ts">
+// 渲染编排画布并传递节点、连线交互。
+
 import { markRaw } from "vue";
 import { Background } from "@vue-flow/background";
 import { Controls } from "@vue-flow/controls";

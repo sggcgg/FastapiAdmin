@@ -1,3 +1,7 @@
+# 定义在线会话与仪表盘统计的 HTTP 接口，连接请求参数、依赖注入与结果封装。
+# 具体业务逻辑从调用的服务继续读。
+# 本文件的入口可从 get_online_list_controller、get_current_online_controller 看起。
+
 from typing import Annotated, Any
 
 from fastapi import APIRouter, Body, Depends, Query, Security

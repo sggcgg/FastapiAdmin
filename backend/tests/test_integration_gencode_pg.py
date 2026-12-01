@@ -1,3 +1,6 @@
+# 验证 integration_gencode_pg 相关行为。
+# 可以从 test_sync_db_creates_columns、test_sync_db_is_idempotent_and_removes_stale 看起。
+
 """真实 PostgreSQL 代码生成同步集成：物理表 -> gen_table_column。"""
 
 from __future__ import annotations

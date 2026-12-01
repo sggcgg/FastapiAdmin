@@ -1,4 +1,6 @@
 <script setup lang="ts">
+// 关于页面页面入口，组织页面的数据读取、展示及用户操作。
+
 import { useI18n } from 'vue-i18n'
 import { formatMessage } from '@/locales/format'
 import { useI18nNavTitle } from '@/composables/useI18nNavTitle'

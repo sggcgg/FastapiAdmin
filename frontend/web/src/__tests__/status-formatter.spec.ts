@@ -1,3 +1,5 @@
+// 验证 status-formatter 相关行为。可以从 status formatter、valueGetter 命中 看起。
+
 import { describe, expect, it, vi } from "vitest";
 vi.mock("@/components/display/fa-status-tag/index.vue", () => ({ default: { name: "StatusTag" } }));
 

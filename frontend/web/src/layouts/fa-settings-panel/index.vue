@@ -25,6 +25,8 @@
 </template>
 
 <script setup lang="ts">
+// 承载 Web 偏好设置面板，并组织各类设置组件。
+
 import { useSettingsPanel } from "./composables/useSettingsPanel";
 
 defineOptions({ name: "FaSettingsPanel" });

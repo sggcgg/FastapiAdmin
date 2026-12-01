@@ -1,3 +1,5 @@
+// 提供建表表单可参考或填入的 SQL 示例。
+
 import { buildSqlFromVisual } from "./buildCreateTableSql";
 import {
   applySubColumns,

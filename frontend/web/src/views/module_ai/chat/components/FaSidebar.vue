@@ -122,6 +122,8 @@
 </template>
 
 <script setup lang="ts">
+// 展示 AI 聊天会话列表，并提供切换会话等操作。
+
 import { useRouter } from "vue-router";
 import { ElMessage } from "element-plus";
 import { ChatDotRound, ChatLineRound, Setting, Search, ArrowDown } from "@element-plus/icons-vue";

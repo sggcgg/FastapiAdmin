@@ -1,3 +1,5 @@
+// 封装用户资料、账号与角色岗位关联的接口调用，让页面复用请求路径、参数与响应类型。可以从 getCurrentUserInfo 跟到统一请求层。
+
 import { request } from "@utils";
 import { type MenuTable, type MenuForm } from "@/api/module_system/menu";
 

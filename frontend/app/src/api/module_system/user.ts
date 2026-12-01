@@ -1,3 +1,5 @@
+// 封装用户资料、账号与角色岗位关联的接口调用，让页面复用请求路径、参数与响应类型。
+
 import { http } from '@/http'
 
 const USER_BASE_URL = '/system/user'

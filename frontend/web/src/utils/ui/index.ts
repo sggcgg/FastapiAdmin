@@ -1,3 +1,5 @@
+// 集中导出界面层通用工具，供导航、加载状态及页面交互调用。
+
 /** UI helpers (flattened). */
 
 import NProgress from "nprogress";

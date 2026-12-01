@@ -1,3 +1,5 @@
+// 聚合新增、编辑和详情弹窗的状态切换。
+
 export type DialogType = "create" | "update" | "detail";
 
 export interface CrudDialogState {

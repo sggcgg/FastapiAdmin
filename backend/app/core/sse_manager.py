@@ -1,3 +1,5 @@
+# 维护当前进程的 SSE 连接，通过 Redis 发布订阅将推送分发到其他进程中的客户端。
+
 """SSE 连接管理（进程内连接表 + Redis pub/sub 跨进程广播）。
 
 每个 SSE 连接对应一个有界 asyncio.Queue：业务方推送即入队，端点生成器消费队列
@@ -173,6 +175,7 @@ class SSEConnectionManager:
 
     async def _send(self, user_id: int | None, queue: asyncio.Queue, data: dict[str, Any]) -> None:
         try:
+            # 投递不等待单条连接消费，某个客户端积压时其余客户端仍可收到消息。
             queue.put_nowait(data)
         except asyncio.QueueFull:
             logger.warning("{} 通道推送失败，连接队列已满，已剔除慢消费者: user={}", self._channel, user_id)

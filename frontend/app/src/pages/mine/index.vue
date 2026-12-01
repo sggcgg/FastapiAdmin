@@ -1,4 +1,6 @@
 <script lang="ts" setup>
+// 小程序个人中心，显示登录状态及个人操作入口。
+
 import type { PasswordChangeForm } from '@/api/module_system/user'
 import { useI18n } from 'vue-i18n'
 import { formatMessage } from '@/locales/format'

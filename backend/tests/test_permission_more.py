@@ -1,3 +1,5 @@
+# 验证 permission_more 相关行为。可以从 test_permission_conditions 看起。
+
 """数据权限过滤分支。"""
 
 from __future__ import annotations

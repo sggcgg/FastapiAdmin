@@ -1,3 +1,5 @@
+# 验证 menu_permission_schema_edges 相关行为。可以从 test_permission_branches、test_permission_fallbacks 看起。
+
 """菜单 schema 归一化 / 数据权限分支。"""
 
 from __future__ import annotations

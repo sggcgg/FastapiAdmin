@@ -164,6 +164,8 @@
 </template>
 
 <script setup lang="ts">
+// 展示和筛选部门树，维护部门层级及启停状态；后端对应系统部门模块。
+
 import DeptAPI, {
   type DeptForm,
   type DeptPageQuery,
@@ -323,6 +325,7 @@ async function loadDeptData() {
     const res = await DeptAPI.listDept(buildDeptQuery(searchForm.value));
     const tree = res.data.data || [];
     tableData.value = tree;
+    // 同一份查询树既填表格，也转换成上级部门选择项。例如当前结果只含销售部门分支时，选择项由该分支构成。
     deptOptions.value = formatTree(tree);
   } catch (e: unknown) {
     if (import.meta.env.DEV) console.error(e);

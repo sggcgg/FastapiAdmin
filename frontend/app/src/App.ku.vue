@@ -1,4 +1,6 @@
 <script setup lang="ts">
+// 小程序的全局组件挂载层，为页面提供共享的 Toast、对话框、消息和加载提示。
+
 const { themeVars, theme, currentThemeColor } = useTheme()
 
 /** 根节点类名：page-wraper + 主题模式 + 主题色（供全局水滴渐变按主题色换肤，如 theme-blue） */

@@ -1,3 +1,5 @@
+# 验证 integration_ai_sessions_pg 相关行为。可以从 test_ai_session_roundtrip、test_ai_session_missing 看起。
+
 """真实 PostgreSQL 上的 AI 会话 CRUD（agno 表）。"""
 
 from __future__ import annotations

@@ -121,6 +121,8 @@
 </template>
 
 <script setup lang="ts">
+// 渲染顶栏快捷入口，便于跳到常用页面。
+
 import { useFastEnter } from "@/hooks/core/useFastEnter";
 import type { FastEnterApplication, FastEnterQuickLink } from "@/types/config";
 

@@ -12,6 +12,8 @@
 </template>
 
 <script setup lang="ts">
+// 展示设置面板中的基础功能开关。
+
 import { useSettingsStore } from "@stores";
 
 defineOptions({ name: "FaBasicSettings" });

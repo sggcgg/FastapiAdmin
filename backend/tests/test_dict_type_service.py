@@ -1,3 +1,5 @@
+# 验证 dict_type_service 相关行为。可以从 test_create_dict_type、test_update_dict_type 看起。
+
 """字典类型服务 CRUD/缓存联动。"""
 
 from __future__ import annotations

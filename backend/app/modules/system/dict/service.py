@@ -1,3 +1,5 @@
+# 维护字典类型与字典项，处理数据库查询和 Redis 缓存同步，为表单选项提供数据。
+
 import json
 from typing import Any
 
@@ -363,6 +365,7 @@ class DictDataService:
             obj_list_dict = await RedisCURD(redis).get(redis_key)
 
             result = _parse(obj_list_dict)
+            # 区分空字典和缺缓存。例如缓存值为 [] 代表这个类型当前没有选项，可以直接返回。
             if result is not None:
                 return result
 

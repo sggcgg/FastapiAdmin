@@ -1,3 +1,5 @@
+// 将指定 Pinia 状态与 uni-app 存储同步，在初始化时恢复需要持久化的数据。
+
 import type { PiniaPluginContext } from 'pinia'
 
 function persist({ store }: PiniaPluginContext, excludedIds: string[]) {

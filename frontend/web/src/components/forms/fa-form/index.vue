@@ -191,6 +191,8 @@
 </template>
 
 <script setup lang="ts">
+// 根据字段配置生成编辑表单，处理值读写、重置和提交输出。
+
 /**
  * FaForm —— 动态表单组件。
  *
@@ -418,6 +420,7 @@ const setFieldValue = (path: string, value: unknown) => {
     }
 
     const nextSegment = segments[index + 1];
+    // 容器形状由下一段决定。例如写入 contacts.0.phone 时，先补 contacts 数组，再补第 0 项对象。
     const nextContainer = typeof nextSegment === "number" ? [] : {};
 
     if (
@@ -432,6 +435,7 @@ const setFieldValue = (path: string, value: unknown) => {
   });
 };
 
+// 对副本做递归清洗，输入框仍绑定原模型。例如清理提交载荷中的空节点不会抹掉当前表单结构。
 const getSanitizedOutput = () => {
   return (sanitizeOutputValueShared(
     cloneModelValueShared(modelValue.value),

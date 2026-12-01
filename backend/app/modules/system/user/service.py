@@ -1,3 +1,5 @@
+# 实现用户资料和账号维护、角色岗位替换以及 Excel 导入导出。持久化方法在 crud.py。
+
 from collections.abc import Sequence
 from typing import Any
 
@@ -137,6 +139,7 @@ class UserService:
 
         update_data = data.model_dump(exclude_unset=True, exclude_none=True, exclude={"role_ids", "position_ids"})
         await UserCRUD(self.auth, self.db).update(id=id, data=update_data)
+        # 更新接口按整组替换关联，未提供角色或岗位列表也会被当作空列表处理。
         await self._set_user_roles(user_ids=[id], role_ids=data.role_ids or [], clear_when_empty=True)
         await self._set_user_positions(user_ids=[id], position_ids=data.position_ids or [], clear_when_empty=True)
 
@@ -342,6 +345,15 @@ class UserService:
 
 
     async def batch_import(self, file: UploadFile, update_support: bool = False) -> str:
+        """读取用户导入模板，并汇总逐行处理结果。
+
+        Args:
+            file: 首行使用模板中文表头的 Excel 文件。
+            update_support: 允许对同名普通用户执行更新。
+
+        Returns:
+            成功条数及可供修正的行错误列表。
+        """
         header_dict = {
             "部门编号": "dept_id",
             "账号": "username",
@@ -387,6 +399,7 @@ class UserService:
             success_count = 0
             error_msgs = []
 
+            # 从表头之后开始编号。解析器已过滤整行为空的记录，因此编号按有效数据连续计算。
             for i, row in enumerate(mapped_rows, start=2):
                 count_delta, err = await self._process_import_row(i, row, update_support)
                 if err:

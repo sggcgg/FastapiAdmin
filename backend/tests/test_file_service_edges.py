@@ -1,3 +1,5 @@
+# 验证 file_service_edges 相关行为。可以从 test_upload_service、test_download_guards 看起。
+
 """通用文件上传/下载服务边界。"""
 
 from __future__ import annotations

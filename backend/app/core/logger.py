@@ -1,3 +1,5 @@
+# 配置 Loguru 输出并接管标准库日志，结合请求链路 ID 将一条请求里的日志关联起来。
+
 import logging
 import sys
 from contextvars import ContextVar, Token
@@ -26,6 +28,7 @@ def reset_correlation_id(token: Token) -> None:
 
 def _context_patcher(record):
     cid = get_correlation_id()
+    # 有请求上下文时附上 ID 前八位，便于在日志里找回同一请求。启动日志一般还没有请求 ID。
     record["extra"]["ctx"] = f" | cid={cid[:8]}" if cid else ""
 
 
@@ -68,6 +71,7 @@ def setup_logger() -> None:
         encoding="utf-8",
     )
 
+    # 标准库日志也交给 Loguru。例如 Uvicorn 打出的访问日志可以和应用日志使用同一种格式。
     logging.basicConfig(handlers=[InterceptHandler()], level=settings.LOGGER_LEVEL, force=True)
     for name in [k for k in logging.root.manager.loggerDict if isinstance(k, str)] + ["uvicorn", "uvicorn.error", "uvicorn.access"]:
         std = logging.getLogger(name)

@@ -1,3 +1,5 @@
+// 封装首页统计与仪表盘的接口调用，让页面复用请求路径、参数与响应类型。可以从 getStats 跟到统一请求层。
+
 import { request } from "@utils";
 import { createSSEClient, httpEndpoint, type SSEClient } from "@utils/sse";
 import type { HealthItem } from "@/mock/dashboard";

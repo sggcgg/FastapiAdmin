@@ -1,3 +1,6 @@
+# 验证 initialize_data_unit 相关行为。
+# 可以从 test_init_data_skips_empty_and_existing、test_init_data_existing_rows_skipped 看起。
+
 """初始化种子数据逻辑（DB 以轻量 fake 替代）。"""
 
 from __future__ import annotations

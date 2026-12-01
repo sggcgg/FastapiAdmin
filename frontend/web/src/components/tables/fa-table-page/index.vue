@@ -50,6 +50,8 @@
 </template>
 
 <script setup lang="ts">
+// 提供包含搜索、工具栏和列表的页面骨架。
+
 import type { ColumnOption } from "@/types/component";
 
 defineOptions({ name: "FaTablePage" });

@@ -1,3 +1,5 @@
+# 验证 dict_data_service 相关行为。可以从 test_dict_data_create、test_dict_data_update 看起。
+
 """字典数据服务 CRUD/缓存刷新分支。"""
 
 from __future__ import annotations

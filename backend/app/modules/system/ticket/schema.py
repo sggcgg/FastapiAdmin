@@ -1,3 +1,5 @@
+# 定义工单与评论的请求、校验或响应结构。控制器用于解析参数和声明响应，服务用于转换数据。本文件的入口可从 TicketCreateSchema、TicketUpdateSchema 看起。
+
 from pydantic import BaseModel, ConfigDict, Field, field_validator
 
 from app.common.enums import TicketTypeEnum

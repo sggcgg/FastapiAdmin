@@ -1,3 +1,6 @@
+# 验证 datetime_display_timezone 相关行为。
+# 可以从 test_aware_utc_datetime_is_rendered_in_server_timezone、test_naive_utc_datetime_is_rendered_in_server_timezone 看起。
+
 """时间字段对外展示：数据库 UTC 时间统一按服务器展示时区输出。"""
 
 from datetime import UTC, datetime

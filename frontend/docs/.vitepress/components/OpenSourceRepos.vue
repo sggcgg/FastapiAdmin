@@ -58,6 +58,8 @@
 </template>
 
 <script setup lang="ts">
+// 展示项目开源仓库及入口。
+
 import { computed } from 'vue'
 import { useData } from 'vitepress'
 

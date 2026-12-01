@@ -1,3 +1,5 @@
+# 提供通用 SQLAlchemy 查询与写入操作。业务数据层复用其分页、预加载、数据范围、审计和软删除逻辑。
+
 from collections.abc import Sequence
 from datetime import UTC, datetime, timedelta
 from typing import Any, TypeVar, cast
@@ -33,10 +35,11 @@ _OPERATOR_MAP: dict[str, str] = {
 
 
 class CRUDBase[ModelType: ModelMixin, CreateSchemaType, UpdateSchemaType]:
-    """事务边界在 HTTP 层（db_getter 有 session.begin()），CRUD 只 flush 不 commit。
+    """复用查询条件、关系预加载、审计字段和软删除操作。
 
-    CRUD 层只自动填充 created_id/updated_id，不按这些字段过滤数据。
-    数据权限由 Service 层负责 —— Service 层忘记过滤 = 越权风险。
+    查询经 _build_conditions 合并数据权限，例如列表与总数使用同一可见范围。
+    按主键批量写入的 delete 和 set 有独立 SQL，调用方负责确认目标记录可操作。
+    CRUD 只 flush，由请求依赖或调用方决定事务何时提交。
     """
 
     def __init__(self, model: type[ModelType], auth: AuthSchema, db: AsyncSession) -> None:
@@ -206,6 +209,7 @@ class CRUDBase[ModelType: ModelMixin, CreateSchemaType, UpdateSchemaType]:
                 if hasattr(obj, "updated_id"):
                     setattr(obj, "updated_id", user.id)
 
+            # flush 把 INSERT 发给数据库以取得主键，事务仍可由外层统一提交或回滚。
             self.db.add(obj)
             await self.db.flush()
             await self.db.refresh(obj)
@@ -228,7 +232,10 @@ class CRUDBase[ModelType: ModelMixin, CreateSchemaType, UpdateSchemaType]:
             raise
 
     async def update(self, id: int, data: UpdateSchemaType | dict[str, Any]) -> ModelType:
-        """更新记录。exclude_unset 只排除未提交字段，显式 null 必须保留以清空字段。"""
+        """更新已提交的字段，并保留有意传入的空值。
+
+        例如省略备注时原值保留，传入 ``{"remark": None}`` 时会尝试清空可空备注列。
+        """
         try:
             obj_dict = data.model_dump(exclude_unset=True, exclude={"id"}) if isinstance(data, BaseModel) else cast("dict[str, Any]", data)
             obj = await self.get(id=id)
@@ -284,7 +291,11 @@ class CRUDBase[ModelType: ModelMixin, CreateSchemaType, UpdateSchemaType]:
             raise
 
     async def clear(self) -> None:
-        """清空整表。软删除模式下相当于"回收站清空"，只清理已删标记的记录。"""
+        """按模型支持的删除方式清理记录。
+
+        支持软删除时只更新已删除记录的审计字段，例如再次记录清理时间。
+        其余模型执行整表物理删除。
+        """
         try:
             if self._supports_soft_delete:
                 sql = update(self.model).where(
@@ -334,6 +345,7 @@ class CRUDBase[ModelType: ModelMixin, CreateSchemaType, UpdateSchemaType]:
 
         from app.core.permission import Permission
 
+        # 搜索条件、软删除条件和数据权限条件最终一起进入 WHERE，列表与计数共用。
         permission_condition = await Permission(self.model, self.auth, self.db)._permission_condition()
         if permission_condition is not None:
             conditions.append(permission_condition)
@@ -370,6 +382,8 @@ class CRUDBase[ModelType: ModelMixin, CreateSchemaType, UpdateSchemaType]:
         if val is None:
             return []
 
+        # 用左闭右开的区间查询时间列，覆盖当天全部精度并避免与次日边界重叠。
+        # 例如查询 12 月 1 日，包含 23:59:59.999，排除 12 月 2 日零点。
         if seq == "date":
             dt = datetime.strptime(val, "%Y-%m-%d")
             return [attr >= dt, attr < dt + timedelta(days=1)]

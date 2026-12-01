@@ -1,3 +1,5 @@
+# 验证 ai_tools 相关行为。可以从 test_build_tools_names_and_signatures、test_injected_param_guard 看起。
+
 """AI 只读工具注册与签名守卫。"""
 
 from __future__ import annotations

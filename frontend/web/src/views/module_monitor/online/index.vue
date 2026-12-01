@@ -44,6 +44,8 @@
 </template>
 
 <script setup lang="ts">
+// 在在线会话列表和定位地图间共享所选会话，协调强制下线后的刷新。
+
 defineOptions({ name: "MonitorOnline", inheritAttrs: false });
 
 import OnlineAPI from "@/api/module_monitor/online";
@@ -62,6 +64,7 @@ function selectSession(sessionId: string) {
 }
 
 function handleKicked(sessionId: string) {
+  // 只有正在查看的会话被踢下线才清除选择，同时让子列表重新拉取数据。
   if (selectedSessionId.value === sessionId) selectedSessionId.value = null;
   refreshKey.value += 1;
 }

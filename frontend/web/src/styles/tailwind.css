@@ -1,3 +1,5 @@
+/* 为项目接入 Tailwind CSS 及公共样式。 */
+
 @import "tailwindcss";
 
 @custom-variant dark (&:where(.dark, .dark *));

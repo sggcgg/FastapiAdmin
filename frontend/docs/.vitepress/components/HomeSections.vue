@@ -32,6 +32,8 @@
 </template>
 
 <script setup lang="ts">
+// 组合文档站首页各内容区块。
+
 import { defineAsyncComponent, ref } from 'vue'
 import { useRevealOnScroll } from '../composables/useRevealOnScroll'
 import EndToEndShowcase from './EndToEndShowcase.vue'

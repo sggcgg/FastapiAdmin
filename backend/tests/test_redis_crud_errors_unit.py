@@ -1,3 +1,6 @@
+# 验证 redis_crud_errors_unit 相关行为。
+# 可以从 test_redis_connect_success_and_close、test_redis_connect_failure 看起。
+
 """Redis 连接与锁/发布的异常降级。"""
 
 from __future__ import annotations

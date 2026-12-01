@@ -1,3 +1,6 @@
+# 验证 integration_auth_pg_redis 相关行为。
+# 可以从 test_create_token_writes_session、test_refresh_rotates_and_replay_revokes 看起。
+
 """真实 PostgreSQL + Redis 认证会话集成：登录令牌、刷新轮换、退出。"""
 
 from __future__ import annotations

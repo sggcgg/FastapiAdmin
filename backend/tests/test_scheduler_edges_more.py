@@ -1,3 +1,5 @@
+# 验证 scheduler_edges_more 相关行为。可以从 test_maintain_lock_lost、test_maintain_exception 看起。
+
 """调度器锁丢失/停止/触发类型边缘。"""
 
 from __future__ import annotations

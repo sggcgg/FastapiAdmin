@@ -162,6 +162,8 @@
 </template>
 
 <script setup lang="ts">
+// 编辑选中编排节点的处理器参数或条件。
+
 import { computed } from "vue";
 import { Close, Delete } from "@element-plus/icons-vue";
 import type { ConditionConfig, HandlerSpec } from "@/api/module_task/orchestration";

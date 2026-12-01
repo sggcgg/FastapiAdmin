@@ -1,3 +1,5 @@
+# 准备代码生成的模板环境和渲染上下文，并计算不同文件的输出位置。
+
 import copy
 import re
 from datetime import datetime

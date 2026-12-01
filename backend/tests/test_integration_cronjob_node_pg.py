@@ -1,3 +1,5 @@
+# 验证 integration_cronjob_node_pg 相关行为。可以从 test_node_crud、test_node_clear 看起。
+
 """真实 PostgreSQL 调度节点定义 CRUD 集成。"""
 
 from __future__ import annotations

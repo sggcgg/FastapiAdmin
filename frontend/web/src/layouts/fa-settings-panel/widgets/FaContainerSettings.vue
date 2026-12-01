@@ -20,6 +20,8 @@
 </template>
 
 <script setup lang="ts">
+// 提供内容区宽度等容器设置。
+
 import { useSettingsStore } from "@stores";
 
 defineOptions({ name: "FaContainerSettings" });

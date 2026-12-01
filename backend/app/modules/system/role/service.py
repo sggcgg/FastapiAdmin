@@ -1,3 +1,5 @@
+# 维护角色，并将菜单关联和数据范围作为角色授权写入；数据过滤在 core/permission.py。
+
 from collections.abc import Sequence
 from typing import Any
 
@@ -160,6 +162,7 @@ class RoleService:
         await self._set_role_menus(role_ids=data.role_ids, menu_ids=data.menu_ids)
 
         # 设置数据权限范围（自定义部门关联已废弃，直接清空）
+        # 菜单决定可用功能，data_scope 决定查询能读到哪些记录。两者都要随角色一起保存。
         await RoleCRUD(self.auth, self.db).set(ids=data.role_ids, data_scope=data.data_scope)
 
     async def _load_roles(self, role_ids: list[int], preload: list[str]) -> Sequence[RoleModel]:

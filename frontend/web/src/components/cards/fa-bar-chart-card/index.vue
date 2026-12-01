@@ -28,6 +28,8 @@
 </template>
 
 <script setup lang="ts">
+// 封装柱状图卡片，让仪表盘页面传入数据后复用同一展示结构。
+
 import { computed } from "vue";
 import { useChartOps, useChartComponent } from "@/hooks/core/useChart";
 import { type EChartsOption } from "@/plugins/echarts";

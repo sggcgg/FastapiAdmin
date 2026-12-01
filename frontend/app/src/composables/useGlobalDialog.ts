@@ -1,3 +1,5 @@
+// 提供页面调用全局确认框和提示框的入口，实际挂载组件在 App.ku.vue 一侧。
+
 import type { DialogOptions, DialogResult } from '@wot-ui/ui/components/wd-dialog/types'
 import { defineStore } from 'pinia'
 

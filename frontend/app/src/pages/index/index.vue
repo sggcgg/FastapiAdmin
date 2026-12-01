@@ -1,4 +1,6 @@
 <script setup lang="ts">
+// 小程序首页，组织首屏展示和进入业务页面的入口。
+
 import type { SwiperItem } from '@wot-ui/ui/components/wd-swiper/types'
 import type { DashboardStats, LoginTrendItem } from '@/api/module_monitor/dashboard'
 import type { NoticeItem } from '@/api/module_system/notice'

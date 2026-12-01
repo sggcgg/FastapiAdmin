@@ -1,3 +1,5 @@
+# 数据库链式迁移，处理「添加任务编排画布的表结构并调整审批菜单」。从 upgrade() 看升级操作，从 downgrade() 看脚本提供的回退路径。
+
 """task orchestration canvas: tables + hide approval-only menus
 
 Revision ID: d1e2f3a4b5c6

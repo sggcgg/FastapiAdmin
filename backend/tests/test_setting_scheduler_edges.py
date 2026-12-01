@@ -1,3 +1,5 @@
+# 验证 setting_scheduler_edges 相关行为。可以从 test_setting_uri_edges、test_scheduler_lock_continue 看起。
+
 """配置 URI / 调度器锁/序列化边缘。"""
 
 from __future__ import annotations

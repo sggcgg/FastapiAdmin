@@ -62,6 +62,8 @@
 </template>
 
 <script setup lang="ts">
+// 渲染一条聊天消息及其内容和操作。
+
 import { ElMessage } from "element-plus";
 import { ChatDotRound, CopyDocument, ArrowDown, ArrowUp } from "@element-plus/icons-vue";
 import { useUserStoreHook } from "@stores";

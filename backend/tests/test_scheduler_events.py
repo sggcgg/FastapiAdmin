@@ -1,3 +1,6 @@
+# 验证 scheduler_events 相关行为。
+# 可以从 test_humanize_and_trigger_and_state、test_finish_job_temp_and_date 看起。
+
 """调度器事件、任务状态与执行日志。"""
 
 from __future__ import annotations

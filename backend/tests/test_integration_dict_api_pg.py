@@ -1,3 +1,5 @@
+# 验证 integration_dict_api_pg 相关行为。可以从 test_dict_api、test_dict_cache_failures 看起。
+
 """字典类型/数据 HTTP 接口（真实 PG）。"""
 
 from __future__ import annotations

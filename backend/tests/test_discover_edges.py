@@ -1,3 +1,5 @@
+# 验证 discover_edges 相关行为。可以从 test_import_failure_hints、test_route_conflicts 看起。
+
 """动态路由发现失败提示/冲突检测。"""
 
 from __future__ import annotations

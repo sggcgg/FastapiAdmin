@@ -1,3 +1,5 @@
+# 验证 dependencies_session_edges 相关行为。可以从 test_ws_no_token、test_session_missing_id 看起。
+
 """认证会话滑动续期/状态分支。"""
 
 from __future__ import annotations

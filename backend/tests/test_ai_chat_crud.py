@@ -1,3 +1,5 @@
+# 验证 ai_chat_crud 相关行为。可以从 test_get_by_id_success_and_error、test_list_page_tuple_and_title 看起。
+
 """AI 会话 CRUD 数据层分支。"""
 
 from __future__ import annotations

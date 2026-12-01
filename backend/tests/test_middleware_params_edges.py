@@ -1,3 +1,6 @@
+# 验证 middleware_params_edges 相关行为。
+# 可以从 test_dispatch_custom_exception、test_load_config_branches 看起。
+
 """中间件异常/配置解析/HTTPS 重定向。"""
 
 from __future__ import annotations

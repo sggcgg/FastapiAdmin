@@ -1,3 +1,5 @@
+# 验证 integration_ai_controller_pg 相关行为。可以从 test_ai_session_api、test_ai_session_missing 看起。
+
 """真实 PostgreSQL 下 AI 会话/模型配置 HTTP 接口集成。"""
 
 from __future__ import annotations

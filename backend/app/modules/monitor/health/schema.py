@@ -1,3 +1,5 @@
+# 定义数据库与 Redis 健康检查的请求、校验或响应结构。控制器用于解析参数和声明响应，服务用于转换数据。本文件的入口可从 ServiceInfoOut 看起。
+
 from pydantic import BaseModel, Field
 
 

@@ -1,3 +1,7 @@
+# 定义画布任务编排的 HTTP 接口，连接请求参数、依赖注入与结果封装。
+# 具体业务逻辑从调用的服务继续读。
+# 本文件的入口可从 get_page_controller、get_handlers_controller 看起。
+
 from typing import Annotated
 
 from fastapi import APIRouter, Body, Depends, Path, Query, Security, status
@@ -120,6 +124,8 @@ async def run_controller(
     db: Annotated[AsyncSession, Depends(db_getter)],
     id: Annotated[int, Path(ge=1)],
 ) -> JSONResponse:
+    # 运行接口按 ID 载入已保存的画布，并等待运行结果。
+    # 例如刚在编辑器上拖进一个节点，只有保存后，这个节点才会进入执行过程。
     return SuccessResponse(data=await _service(auth, db).run(id), msg="编排运行完成")
 
 

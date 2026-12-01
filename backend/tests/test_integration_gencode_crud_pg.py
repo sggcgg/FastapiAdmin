@@ -1,3 +1,6 @@
+# 验证 integration_gencode_crud_pg 相关行为。
+# 可以从 test_physical_table_detection、test_gen_table_and_column_crud 看起。
+
 """真实 PostgreSQL 代码生成 CRUD/物理表探测集成。"""
 
 from __future__ import annotations

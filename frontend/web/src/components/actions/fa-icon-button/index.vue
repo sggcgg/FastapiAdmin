@@ -13,6 +13,8 @@
 </template>
 
 <script lang="ts" setup>
+// 统一图标按钮的外观和交互。
+
 defineOptions({ name: "FaIconButton" });
 
 interface Props {

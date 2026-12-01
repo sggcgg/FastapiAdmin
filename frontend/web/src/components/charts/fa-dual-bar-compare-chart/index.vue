@@ -4,6 +4,8 @@
 </template>
 
 <script setup lang="ts">
+// 把传入的数据和配置转换为双组柱状对比图选项，交给公共图表逻辑渲染。
+
 import { useChartOps, useChartComponent } from "@/hooks/core/useChart";
 import type { EChartsOption, BarSeriesOption } from "@/plugins/echarts";
 import type { BidirectionalBarChartProps } from "@/types/component/chart";

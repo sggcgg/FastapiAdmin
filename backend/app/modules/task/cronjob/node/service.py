@@ -1,3 +1,5 @@
+# 维护任务节点定义，验证触发条件并同步 APScheduler，供定时执行、立即执行和运行状态展示使用。
+
 import json
 import uuid
 from datetime import datetime, timedelta
@@ -147,6 +149,7 @@ class NodeService:
             temp_job_id = run_node_once(node=obj)
         except (ValueError, CustomException) as e:
             raise CustomException(msg=f"执行失败: {e!s}") from e
+        # 此处返回的是临时任务已提交的信息。例如处理器随后执行失败，结果要到执行日志里看。
         return NodeRunResultSchema(job_id=temp_job_id, status="executed", trigger="manual")
 
     async def batch_set_status(self, ids: list[int], status: int) -> None:
@@ -177,6 +180,7 @@ class NodeService:
             return
         from ..job.model import JobModel  # 延迟导入：避免模块级相互依赖
 
+        # 下次运行时间取调度器，最近结果取数据库日志。例如一次性任务被移除后，历史仍可展示。
         jobs = {job.id: job for job in SchedulerUtil.get_jobs()}
         for item in items:
             node_id = str(item.id) if item.id is not None else ""
@@ -284,6 +288,7 @@ def _build_job_trigger(
         fields = interval_args.split()
         if len(fields) != 5:
             raise ValueError("无效的 interval 表达式，格式: 秒 分 时 天 周")
+        # 这里的数字是间隔量。例如 0 15 0 0 0 表示每隔 15 分钟触发。
         second, minute, hour, day, week = tuple(int(field) if field != "*" else 0 for field in fields)
         return IntervalTrigger(
             weeks=week,
@@ -337,6 +342,7 @@ def _add_job_with_trigger(
     jobstore = job_info.jobstore or "default"
     executor = job_info.executor or "threadpool"
 
+    # 位置参数按逗号拆成字符串，关键字参数走 JSON。比如 kwargs 中的 15 会保留为数字。
     job_args = []
     if job_info.args:
         args_str = str(job_info.args).strip()
@@ -369,6 +375,7 @@ def _add_job_with_trigger(
         )
         logger.info(f"任务 {job_id} 添加到 {jobstore} 存储器成功")
         return job
+    # 正式任务使用节点 ID。比如节点 12 改了间隔，已有 ID 冲突时卸下旧计划再注册新计划。
     except ConflictingIdError:
         try:
             scheduler.remove_job(job_id=job_id, jobstore=jobstore)
@@ -420,6 +427,7 @@ def run_node_once(node: NodeModel) -> str:
         raise ValueError("任务代码块不能为空")
     # 手动执行同样按可调度性判定：builtin 引用可直接执行；原始代码块在开关关闭时给出替代写法
     SchedulerUtil.require_schedulable(node.func)
+    # 例如节点 12 的手动执行只创建一个临时任务，job ID 为 12 的正式计划仍按原时间触发。
     temp_job_id = f"{node.id}{_MANUAL_JOB_PREFIX}{datetime.now():%Y%m%d%H%M%S}"
     trigger = DateTrigger(run_date=datetime.now() + timedelta(seconds=0.1), timezone="Asia/Shanghai")
     _add_job_with_trigger(node, trigger, job_id_override=temp_job_id, name_suffix=" - 手动执行")

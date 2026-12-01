@@ -1,3 +1,6 @@
+# 验证 ai_chat_helpers 相关行为。
+# 可以从 test_extract_json_and_navigation_action、test_chat_tools_disabled 看起。
+
 """AI 会话动作解析与模型配置服务分支。"""
 
 from __future__ import annotations

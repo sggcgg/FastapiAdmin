@@ -1,3 +1,5 @@
+// 验证 smoke 相关行为。可以从 MenuTypeEnum — 菜单类型、should define 4 menu types with correct values 看起。
+
 /**
  * 前端关键模块烟雾测试
  * 验证运行时枚举、类型定义的完整性和正确性。

@@ -1,3 +1,5 @@
+# 验证 zzz_ai_ws_closed 相关行为。可以从 test_ai_ws_rejects_without_token 看起。
+
 """AI WebSocket 无效令牌握手（放最后）。"""
 
 from __future__ import annotations

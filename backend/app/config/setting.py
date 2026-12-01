@@ -1,3 +1,5 @@
+# 集中声明环境配置及默认值，组装数据库地址、中间件列表和 FastAPI 参数。启动入口是 backend/main.py。
+
 import os
 from functools import lru_cache
 from pathlib import Path
@@ -198,7 +200,7 @@ class Settings(BaseSettings):
     ALLOW_LOCALHOST_HOSTS: bool = True
     LOCALHOST_HOSTS: list[str] = ["localhost", "127.0.0.1", "[::1]"]  # ALLOW_LOCALHOST_HOSTS=True 时自动并入 ALLOWED_HOSTS
 
-    # 接口白名单（无需认证即可访问的接口路径，支持 * 开头表示前缀匹配）
+    # 演示模式的路径豁免规则。末尾 * 表示前缀匹配，各接口仍按自身依赖鉴权。
     WHITE_API_LIST_PATH: list[str] = [
         "/api/v1/system/auth/login",
         "/api/v1/system/auth/token/refresh",
@@ -422,6 +424,10 @@ class Settings(BaseSettings):
 
 @lru_cache(maxsize=1)
 def get_settings() -> Settings:
+    """加载当前进程共用的配置实例。
+
+    例如 ENVIRONMENT=dev 选用 .env.dev。首次读取后会缓存配置，切换环境需在导入前完成。
+    """
     return Settings(_env_file=ENV_DIR / f".env.{os.getenv('ENVIRONMENT', 'dev')}")  # pyright: ignore[reportCallIssue]
 
 

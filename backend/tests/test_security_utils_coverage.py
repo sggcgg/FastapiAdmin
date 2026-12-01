@@ -1,3 +1,6 @@
+# 验证 security_utils_coverage 相关行为。
+# 可以从 test_crypto_roundtrip_and_invalid、test_lazy_module_and_exception 看起。
+
 """crypto / lazy_sdk / agno factory 分支覆盖。"""
 
 from __future__ import annotations

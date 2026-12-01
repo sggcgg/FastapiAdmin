@@ -1,3 +1,5 @@
+# 验证 migrations 相关行为。可以从 test_bootstrap_matches_metadata 看起。
+
 """迁移一致性守卫 —— create_all 自举产物必须与模型 metadata 零漂移。
 
 双轨制风险：新装用户走 create_all + stamp head 路径，存量用户走 alembic upgrade 路径。

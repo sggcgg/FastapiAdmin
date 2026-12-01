@@ -1,3 +1,5 @@
+# 验证 integration_position_pg 相关行为。可以从 test_position_crud、test_position_duplicate_and_missing 看起。
+
 """真实 PostgreSQL 岗位服务集成。"""
 
 from __future__ import annotations

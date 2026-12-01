@@ -1,4 +1,6 @@
 <script lang="ts" setup>
+// 组织小程序登录表单、滑块验证和登录后的导航栈替换。
+
 import type { FormSchema } from "@wot-ui/ui/components/wd-form/types";
 import type {
   CaptchaInfo,
@@ -149,8 +151,8 @@ async function getLoginCaptcha() {
 }
 
 /**
- * wd-slide-verify 拖动到终点触发 success — 调用后端 slider_complete 接口标记验证完成
- * 后端仅标记 captcha_key 状态为 verified，不校验 x 坐标
+ * 滑块组件触发 success 后，将本次验证码标识和位置发给后端。
+ * 例如标识已过期时，组件即使触发 success，也要等服务端确认后才能继续登录。
  */
 async function handleSliderSuccess(position: number) {
   if (!captchaState.key) {

@@ -21,6 +21,8 @@
 </template>
 
 <script setup lang="ts">
+// 在搜索表单中通过表格选择用户，为创建人等筛选条件提供 ID。
+
 import type { ISelectConfig } from "@/components/tables/fa-table-select/index.vue";
 import FaTableSelect from "@/components/tables/fa-table-select/index.vue";
 import UserAPI, { UserPageQuery } from "@/api/module_system/user";

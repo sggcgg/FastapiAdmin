@@ -1,3 +1,5 @@
+# 提供敏感配置的加解密与旧密钥兼容，被调用方在读取或保存密文时使用。
+
 """静态数据加密工具（Fernet 对称加密）。
 
 用于统一「落库/落缓存的敏感字段」加密方式（存储源口令、AI 密钥等），
@@ -66,6 +68,7 @@ class CryptoUtil:
         """密文 → 明文；所有密钥均解不开视为密钥已变更/数据损坏，抛出可定位的异常。"""
         if not cipher:
             return ""
+        # 密钥环按顺序尝试。例如轮换主密钥后，新写入使用新密钥，历史记录仍可由旧密钥读出。
         for fernet in cls._key_ring():
             try:
                 return fernet.decrypt(cipher.encode("utf-8")).decode("utf-8")

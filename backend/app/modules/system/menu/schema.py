@@ -1,3 +1,5 @@
+# 定义菜单树与路由配置的请求、校验或响应结构。控制器用于解析参数和声明响应，服务用于转换数据。本文件的入口可从 MenuCreateSchema、MenuUpdateSchema 看起。
+
 from typing import Literal
 
 from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator

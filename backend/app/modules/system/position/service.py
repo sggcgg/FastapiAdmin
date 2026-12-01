@@ -1,3 +1,5 @@
+# 执行业务层的岗位流程，协调校验、数据库操作和其他依赖。接口入口可对照同目录 controller.py。
+
 from typing import Any
 
 from sqlalchemy.ext.asyncio import AsyncSession
@@ -68,6 +70,7 @@ class PositionService:
     async def update(self, id: int, data: PositionUpdateSchema) -> PositionOutSchema:
         _ = await PositionCRUD(self.auth, self.db).get_or_404(id=id, msg="更新失败，该数据不存在")
         exist_position = await PositionCRUD(self.auth, self.db).get(name=data.name)
+        # 允许沿用当前记录的名称。例如只修改「仓库主管」的排序时，查到当前岗位不算重名。
         if exist_position and exist_position.id != id:
             raise CustomException(msg="更新失败，名称已存在")
         await PositionCRUD(self.auth, self.db).update(id=id, data=data)
@@ -85,6 +88,7 @@ class PositionService:
 
     async def set_available(self, data: BatchSetAvailable) -> None:
         positions = await PositionCRUD(self.auth, self.db).get_list(search={"id": ("in", data.ids)})
+        # 先核对批量提交的每个 ID，再执行状态修改。目标中有查不到的岗位时整批不写。
         position_map = {p.id: p for p in positions}
         for pid in data.ids:
             if pid not in position_map:

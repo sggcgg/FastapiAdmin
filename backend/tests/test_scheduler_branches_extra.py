@@ -1,3 +1,5 @@
+# 验证 scheduler_branches_extra 相关行为。可以从 test_init_scheduler_logs、test_ensure_running_shortcuts 看起。
+
 """调度器剩余分支：init/maintain/reconcile/finish。"""
 
 from __future__ import annotations

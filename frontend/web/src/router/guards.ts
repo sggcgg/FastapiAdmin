@@ -1,3 +1,5 @@
+// 控制 Web 导航中的登录校验、动态路由加载和失败回退。菜单转路由的规则在 MenuProcessor.ts。
+
 /**
  * 路由守卫
  *
@@ -80,7 +82,8 @@ export function setupBeforeEachGuard(router: Router): void {
       if (redirect) return redirect;
       refreshState.dynamicRoutesRegistered = true;
 
-      // 注册动态路由后，若原导航被 catch-all 404 捕获（F5 刷新场景），重定向触发重新解析
+      // F5 直接进入业务页时，首次匹配可能只有兜底 404。
+      // 例如刷新 /system/user，注册菜单路由后用 replace 让同一地址重新匹配。
       if (to.matched.some((r) => r.name === "CatchAll404")) {
         return { path: to.path, replace: true };
       }
@@ -123,7 +126,7 @@ async function handleLoginStatus(to: RouteLocationNormalized): Promise<boolean> 
 
 /**
  * 加载动态路由
- * 1. 异常检测：空菜单修复
+ * 1. 检查菜单状态和已保存的路由卸载函数
  * 2. 拉用户信息（附带菜单）
  * 3. 注册动态路由
  * 4. 校验目标路径权限
@@ -136,7 +139,7 @@ async function handleDynamicRoutes(
   refreshState.pendingLoading = true;
 
   try {
-    // 异常恢复：菜单空了但路由还在，做反注册
+    // 记录侧栏菜单和 Router 注册状态不一致的情况。
     repairDynamicRoutesIfMenuEmpty();
 
     // 拉用户信息（F5 刷新后为空需重新获取；登录流程已获取过则跳过）
@@ -201,8 +204,7 @@ async function handleDynamicRoutes(
 }
 
 /**
- * 异常恢复：如果 menuStore 中的菜单列表为空但动态路由已经注册了，
- * 尝试恢复到已注册状态，防止重复拉菜单。
+ * 记录菜单列表为空但仍保留动态路由卸载函数的状态，协助定位初始化问题。
  */
 function repairDynamicRoutesIfMenuEmpty(): void {
   const menuStore = useMenuStore();

@@ -1,3 +1,5 @@
+// 声明或汇出应用状态相关类型与取值约定，供调用方和编译器使用。
+
 import type { MenuThemeEnum } from "@/enums/appEnum";
 import type { LocationQueryRaw } from "vue-router";
 

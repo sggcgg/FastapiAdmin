@@ -82,6 +82,8 @@
 </template>
 
 <script setup lang="ts">
+// 在角色页面配置菜单授权和数据范围。
+
 import { QuestionFilled } from "@element-plus/icons-vue";
 import RoleAPI, { permissionDataType } from "@/api/module_system/role";
 import MenuAPI, { MenuTable } from "@/api/module_system/menu";
@@ -183,7 +185,10 @@ async function handleDrawerSave() {
   }
 }
 
-/** 将选中的菜单/按钮 ID 展开为包含所有祖先菜单的完整集合 */
+/**
+ * 保存时补齐所有祖先菜单。比如勾选「用户管理 → 新增」按钮时，也保存用户管理页和上级目录，
+ * 后端返回的授权菜单才能按父子关系拼成完整树。
+ */
 function expandMenuIdsWithAncestors(checkedIds: number[], roots: MenuTable[]): number[] {
   const parentById = new Map<number, number | undefined>();
   const walk = (nodes: MenuTable[], parent: number | undefined) => {

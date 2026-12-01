@@ -1,3 +1,5 @@
+// 管理 Web 登录用户、授权信息、菜单及退出清理。
+
 /** User store. */
 import { defineStore } from "pinia";
 import { ref, computed } from "vue";
@@ -201,7 +203,8 @@ export const useUserStore = defineStore(
     }
 
     /**
-     * 设置权限
+     * 遍历菜单与角色菜单，收集前端按钮使用的权限标识。
+     * 同一权限可能经多个角色下发，Set 会合并这些重复项。
      */
     function setPermissions(menus: MenuTable[]) {
       prems.value = [];

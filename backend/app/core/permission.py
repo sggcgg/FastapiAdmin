@@ -1,3 +1,7 @@
+# 把角色的数据范围换成 SQLAlchemy 过滤条件。接口能否调用由 dependencies.py 的权限依赖判断。
+
+"""将角色的数据范围转换为业务查询可复用的 SQLAlchemy 条件。"""
+
 from typing import Any
 
 from sqlalchemy import select
@@ -10,7 +14,10 @@ from app.utils.common_util import get_child_id_map, get_child_recursion
 
 
 class Permission:
-    """为业务模型提供数据权限过滤功能"""
+    """根据操作人、模型和角色范围计算可见记录。
+
+    部门范围对用户表使用自身部门，对业务记录通常通过创建者关系追溯部门。
+    """
 
     # 数据权限常量定义，提高代码可读性
     DATA_SCOPE_SELF = 1  # 仅本人数据
@@ -23,6 +30,7 @@ class Permission:
         self.db = db
 
     async def filter_query(self, query: Any) -> Any:
+        """在现有查询上附加数据权限条件，无条件时返回原查询。"""
         condition = await self._permission_condition()
         return query.where(condition) if condition is not None else query
 
@@ -54,6 +62,8 @@ class Permission:
                 if dept_id_attr is not None:
                     return dept_id_attr.in_(list(accessible_dept_ids))
 
+            # 业务表通过创建者的当前部门归属判断记录可见性。
+            # 例如销售部员工创建了一笔订单，查询时按这名员工的部门判断记录是否可见。
             creator_rel = getattr(self.model, "created_by", None)
             creator_dept_col = Permission._relationship_column(creator_rel, "dept_id")
             if creator_rel is not None and creator_dept_col is not None:
@@ -64,6 +74,7 @@ class Permission:
                 return created_id_attr == self.auth.user.id
             return None
 
+        # 部门范围未生成时，只有显式配置「仅本人」的用户表查询会按用户主键过滤。
         if self.DATA_SCOPE_SELF in data_scopes:
             if self.model.__name__ == "UserModel":
                 id_attr = getattr(self.model, "id", None)

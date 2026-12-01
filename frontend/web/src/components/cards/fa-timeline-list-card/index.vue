@@ -37,6 +37,8 @@
 </template>
 
 <script setup lang="ts">
+// 封装时间线列表卡片，让仪表盘页面传入数据后复用同一展示结构。
+
 defineOptions({ name: "FaTimelineListCard" });
 
 // 常量配置

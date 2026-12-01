@@ -1,3 +1,5 @@
+# 维护工单与评论，校验工单能否转换状态及操作人是否符合该转换的要求。
+
 from typing import Any
 
 from sqlalchemy.ext.asyncio import AsyncSession
@@ -46,6 +48,10 @@ class TicketService:
         self.db = db
 
     def _validate_status_transition(self, ticket, new_status: int) -> None:
+        """校验工单状态转换及本次操作人的身份。
+
+        例如处理中可以转为已完成，但需由处理人或超级管理员操作。
+        """
         old_status = ticket.status if ticket.status is not None else 0
         old_label = _TICKET_STATUS_LABELS.get(old_status, str(old_status))
         new_label = _TICKET_STATUS_LABELS.get(new_status, str(new_status))
@@ -136,6 +142,7 @@ class TicketService:
             if not obj:
                 raise CustomException(msg=f"工单[{tid}]不存在")
             self._validate_status_transition(obj, data.status)
+        # 逐条通关后才批量写入。例如有一条工单不能关闭，整批都会在写入前返回错误。
         await TicketCRUD(self.auth, self.db).set(ids=data.ids, status=data.status)
 
     async def get_list(
@@ -198,6 +205,7 @@ class TicketCommentService:
     async def create(self, ticket_id: int, data: TicketCommentCreateSchema) -> TicketCommentOutSchema:
         # 验证工单存在
         await TicketCRUD(self.auth, self.db).get_or_404(id=ticket_id, msg="工单不存在")
+        # 评论归属以路径里的工单 ID 为准，服务层用它关联刚校验过的工单。
         create_data = data.model_dump() | {"ticket_id": ticket_id}
         obj = await TicketCommentCRUD(self.auth, self.db).create(data=create_data)  # type: ignore[arg-type]
         if not obj:

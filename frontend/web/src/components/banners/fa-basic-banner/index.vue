@@ -67,6 +67,8 @@
 </template>
 
 <script setup lang="ts">
+// 渲染包含标题、描述和操作入口的通用横幅。
+
 import { onMounted, ref, computed } from "vue";
 import { useSettingsStore } from "@stores";
 const settingStore = useSettingsStore();

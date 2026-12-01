@@ -71,6 +71,8 @@
 </template>
 
 <script setup lang="ts">
+// 递归渲染侧栏菜单的嵌套子项。
+
 import { computed, ref } from "vue";
 import { formatMenuTitle, handleMenuJump } from "@utils";
 import { useSettingsStore } from "@stores";

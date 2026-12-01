@@ -84,6 +84,8 @@
 </template>
 
 <script setup lang="ts">
+// 组织列表顶部左侧区域的标题和业务操作。
+
 import { computed } from "vue";
 import { useI18n } from "vue-i18n";
 import { ArrowDown, Delete, Download, Plus, Upload } from "@element-plus/icons-vue";

@@ -16,6 +16,8 @@
 </template>
 
 <script setup lang="ts">
+// 显示认证页面之间的导航链接。
+
 defineOptions({ name: "FaLoginAuthLinkRow" });
 
 interface Props {

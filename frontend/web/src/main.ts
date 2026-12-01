@@ -1,3 +1,5 @@
+// 创建前端应用并安装路由、状态与其他插件，之后由 App.vue 承载实际页面。
+
 // ---------------------------------------------------------------------------
 // 样式（顺序：EP 基础 → tailwind → 项目全局覆写）
 // 必须将 EP 预编译 CSS 放在 index.scss 之前，确保 :root 声明被后加载的覆盖。
@@ -33,6 +35,7 @@ document.addEventListener("touchstart", function () {}, { passive: false });
   installMessageDedupe();
   const app = createApp(App);
   printConsoleBanner();
+  // 先安装状态和导航插件，守卫才能读取登录状态与菜单。例如直接打开业务链接时需要等路由初始化。
   await initPlugins(app);
   // 等首帧路由（含动态路由注册）就绪再挂载，避免深链先渲染首页
   await router.isReady();

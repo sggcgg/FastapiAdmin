@@ -38,6 +38,8 @@
 </template>
 
 <script setup lang="ts">
+// 封装单个设置项的标签和控件插槽。
+
 import type { ComputedRef } from "vue";
 
 defineOptions({ name: "FaSettingItem" });

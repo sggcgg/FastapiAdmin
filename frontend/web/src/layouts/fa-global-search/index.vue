@@ -108,6 +108,8 @@
 </template>
 
 <script lang="ts" setup>
+// 从可用菜单中搜索页面，并维护访问历史及键盘导航。
+
 import { Search } from "@element-plus/icons-vue";
 import { mittBus, formatMenuTitle, handleMenuJump } from "@utils";
 import { useUserStore, useMenuStore } from "@stores";
@@ -196,6 +198,7 @@ const flattenAndFilterMenuItems = (items: AppRouteRecord[], val: string): AppRou
 
     const lowerItemTitle = formatMenuTitle(item.meta.title).toLowerCase();
 
+    // 目录节点递归查找可跳转的叶子。例如搜索「用户」可以命中「系统管理」下面的「用户管理」。
     if (item.children && item.children.length > 0) {
       item.children.forEach(flattenAndMatch);
       return;
@@ -335,6 +338,7 @@ const addHistory = (item: AppRouteRecord) => {
       (historyItem.path || String(historyItem.meta.link || "")) === itemKey
   );
 
+  // 再次打开相同页面时移去旧记录，下面会把它放回最前面。例如连续打开用户管理只保留一条历史。
   if (hasItemIndex !== -1) {
     historyResult.value.splice(hasItemIndex, 1);
   } else if (historyResult.value.length >= historyMaxLength) {

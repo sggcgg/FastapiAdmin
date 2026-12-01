@@ -1,3 +1,5 @@
+# 处理文件名、扩展名、内容和存放目录，文件业务服务在保存上传内容前委托这些校验。
+
 import os
 import random
 import re
@@ -418,6 +420,7 @@ class UploadUtil:
 
         cls.check_file_size(file)
 
+        # 先读取内容验证文件类型，再把流移回开头，后续分块保存才能写出完整文件。
         content = await file.read()
         await file.seek(0)
 
@@ -451,6 +454,7 @@ class UploadUtil:
 
             filepath = dir_path.joinpath(safe_filename)
 
+            # 在最终路径上再检查一次上传根目录边界，resolve 也会解析已有符号链接。
             if not filepath.resolve().is_relative_to(settings.UPLOAD_FILE_PATH.resolve()):
                 logger.error(f"检测到路径穿越攻击，目标路径: {filepath}")
                 raise CustomException(msg="非法的文件路径")

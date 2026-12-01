@@ -1,3 +1,5 @@
+# 提供终端启动横幅的读取和展示内容，main.py 在交给 Uvicorn 前调用。
+
 from app.config.path_conf import BANNER_FILE
 
 

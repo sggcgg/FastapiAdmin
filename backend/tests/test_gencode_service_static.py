@@ -1,3 +1,5 @@
+# 验证 gencode_service_static 相关行为。可以从 test_route_and_catalog_keys、test_master_sub_rules 看起。
+
 """代码生成器服务静态规则覆盖。"""
 
 from __future__ import annotations

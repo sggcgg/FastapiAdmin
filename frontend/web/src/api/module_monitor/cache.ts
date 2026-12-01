@@ -1,3 +1,5 @@
+// 封装Redis 缓存监控的接口调用，让页面复用请求路径、参数与响应类型。可以从 getCacheInfo 跟到统一请求层。
+
 import { request } from "@utils";
 
 const API_PATH = "/monitor/cache";

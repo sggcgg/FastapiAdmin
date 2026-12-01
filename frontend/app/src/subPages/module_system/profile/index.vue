@@ -1,4 +1,6 @@
 <script setup lang="ts">
+// 维护小程序用户资料与头像，先上传头像文件，再保存资料对该地址的引用。
+
 import type { UploadMethod } from '@wot-ui/ui/components/wd-upload/types'
 import type { UserInfo, UserProfileForm } from '@/api/module_system/user'
 import { onLoad } from '@dcloudio/uni-app'
@@ -94,6 +96,7 @@ async function saveProfile(patch: Partial<UserProfileForm>) {
     return
   saving.value = true
   try {
+    // 页面每次编辑一个字段，保存时用旧资料补齐其他字段。例如只改昵称时继续提交原性别和头像。
     await UserAPI.updateCurrentUserInfo({
       name: patch.name ?? profile.name ?? '',
       gender: patch.gender ?? profile.gender ?? '0',
@@ -125,6 +128,7 @@ function handleAvatarSuccess(e: { file: { response?: string | Record<string, any
     const res = JSON.parse(raw) as { code: number, msg?: string, data?: { file_url?: string } }
     if (res.code === 0 && res.data?.file_url) {
       avatarFileList.value = []
+      // 上传只拿到文件地址。接下来还要保存资料，账号才会引用这个新头像。
       saveProfile({ avatar: res.data.file_url })
     }
     else {

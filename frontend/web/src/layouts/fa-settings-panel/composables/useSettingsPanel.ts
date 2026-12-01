@@ -1,3 +1,5 @@
+// 协调设置抽屉、主题监听与响应式菜单布局切换。
+
 import { ref, computed, watch } from "vue";
 import { useSettingsStore } from "@stores";
 import { storeToRefs } from "pinia";
@@ -99,6 +101,7 @@ export function useSettingsPanel() {
         if (mobile) {
           // 切换到移动端布局
           if (!hasChangedMenu.value) {
+            // 先保存桌面布局。例如横向菜单缩到移动端会临时改侧栏，窗口变宽时还可恢复横向。
             beforeMenuType.value = menuType.value;
             if (menuType.value !== MenuTypeEnum.LEFT) {
               setStoredDesktopMenuType(menuType.value);
@@ -111,6 +114,7 @@ export function useSettingsPanel() {
         } else {
           // 恢复桌面端布局
           if (hasChangedMenu.value && beforeMenuType.value) {
+            // 只在仍处于临时侧栏时恢复，保留离开桌面后另行选择的布局。
             if (menuType.value === MenuTypeEnum.LEFT) {
               useSettingsState().switchMenuLayouts(beforeMenuType.value);
             }

@@ -1,3 +1,5 @@
+// 接收设置面板操作，更新共享状态，并在需要时同步 DOM。
+
 import { ContainerWidthEnum } from "@/enums/appEnum";
 import { useSettingsStore } from "@stores";
 import { storeToRefs } from "pinia";
@@ -51,6 +53,7 @@ export function useSettingsHandlers() {
     callback?: (value: T) => void
   ) => {
     return (value: T) => {
+      // 只忽略未传值。例如某个选项明确传 false 时，仍然执行写入。
       if (value !== undefined && value !== null) {
         storeMethod(value);
         callback?.(value);
@@ -141,6 +144,7 @@ export function useSettingsHandlers() {
       const targetBorder = type === "border-mode";
 
       if (boxBorderMode.value === targetBorder) {
+        // 例如当前为边框模式，点阴影后立刻点回边框，就取消刚排队的样式更新。
         // 用户快速点回当前模式：取消尚未执行的相反模式切换
         if (pendingBoxMode && pendingBoxMode !== type) {
           if (boxModeTimer) clearTimeout(boxModeTimer);

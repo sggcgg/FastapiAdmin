@@ -1,11 +1,10 @@
-/**
- * 存储工具类
- * 提供localStorage和sessionStorage操作方法
- */
+// 封装小程序同步存储、JSON 序列化及存储空间统计。
 
 /**
- * localStorage 存储
+ * 使用 uni-app 的同步存储接口读写 JSON，并统一适配 H5 与小程序。
  */
+
+/** 统一序列化存储。例如 boolean false 写入为 JSON 文本，读取可还原成布尔值。 */
 function set(key: string, value: unknown): void {
   uni.setStorageSync(key, JSON.stringify(value))
 }
@@ -19,7 +18,7 @@ function get<T>(key: string, defaultValue?: T): T {
     return JSON.parse(value)
   }
   catch {
-    // 如果解析失败，返回原始字符串
+    // 兼容历史未序列化的值。例如直接保存过的普通字符串可原样读出。
     return value as unknown as T
   }
 }

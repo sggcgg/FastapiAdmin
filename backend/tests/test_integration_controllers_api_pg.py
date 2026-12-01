@@ -1,3 +1,6 @@
+# 验证 integration_controllers_api_pg 相关行为。
+# 可以从 test_notice_controller、test_storage_node_controller 看起。
+
 """公告/存储源/版本 controller 接口。"""
 
 from __future__ import annotations

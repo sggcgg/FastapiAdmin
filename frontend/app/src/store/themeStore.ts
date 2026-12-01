@@ -1,3 +1,5 @@
+// 保存小程序的主题偏好，主题切换逻辑在 composables/useTheme.ts。
+
 import type { ThemeColorOption, ThemeMode, ThemeState } from '@/composables/types/theme'
 import { defineStore } from 'pinia'
 import { themeColorOptions } from '@/composables/types/theme'

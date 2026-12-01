@@ -1,3 +1,5 @@
+// 收纳编排编辑器复用的画布辅助逻辑，供节点与编辑抽屉计算展示。
+
 import type { OrchestrationNodeKind } from "@/api/module_task/orchestration";
 
 export const OPERATORS: Record<string, string> = {

@@ -1,3 +1,7 @@
+# 定义公告与已读状态的 HTTP 接口，连接请求参数、依赖注入与结果封装。
+# 具体业务逻辑从调用的服务继续读。
+# 本文件的入口可从 get_notice_detail_controller、get_notice_list_controller 看起。
+
 import asyncio
 from collections.abc import AsyncGenerator
 from typing import Annotated
@@ -145,4 +149,5 @@ async def notice_stream_controller(
             message = await queue.get()
             yield ServerSentEvent(event=str(message.get("type", "message")), data=message.get("data", message))
     finally:
+        # 客户端关页或流被取消时都会离开生成器，在这里注销当前页面的队列。
         notice_stream_manager.disconnect(auth.user.id, queue)

@@ -1,3 +1,5 @@
+# 验证 role_service 相关行为。可以从 test_role_create_update_delete、test_role_set_available_and_export 看起。
+
 """角色服务 CRUD/导出分支。"""
 
 from __future__ import annotations

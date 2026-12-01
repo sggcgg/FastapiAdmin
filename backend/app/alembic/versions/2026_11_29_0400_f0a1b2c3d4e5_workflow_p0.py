@@ -1,3 +1,5 @@
+# 数据库链式迁移，处理「扩展旧工作流版本、节点 ID 和事件日志」。从 upgrade() 看升级操作，从 downgrade() 看脚本提供的回退路径。
+
 """workflow P0: versioned definitions, stable node ids and event log
 
 Revision ID: f0a1b2c3d4e5

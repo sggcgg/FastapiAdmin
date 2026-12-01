@@ -1,3 +1,5 @@
+# 协调上传保存和下载目标验证，对外统一返回文件路径、名称或访问地址。
+
 from pathlib import Path
 
 from fastapi import UploadFile
@@ -21,7 +23,10 @@ class FileService:
         upload_type: str = "file",
         target_path: str | None = None,
     ) -> UploadResponseSchema:
-        """上传文件"""
+        """保存上传文件并分开返回原名、存储名和访问地址。
+
+        例如上传 avatar.png 后，界面可以展示原名，后续访问使用服务端生成的地址。
+        """
 
         filename, filepath, file_url = await UploadUtil.upload_file(
             file=file,

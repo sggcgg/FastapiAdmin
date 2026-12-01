@@ -1,3 +1,5 @@
+# 提供字符串命名与文本转换函数，例如生成器从数据库列名推导代码字段名。
+
 from app.common.constant import CommonConstant
 
 

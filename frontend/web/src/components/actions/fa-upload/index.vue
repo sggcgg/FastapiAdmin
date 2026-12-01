@@ -84,6 +84,8 @@
 </template>
 
 <script setup lang="ts">
+// 为业务表单提供统一的上传控件入口。
+
 defineOptions({ name: "FaUpload" });
 
 import { ref, watch } from "vue";

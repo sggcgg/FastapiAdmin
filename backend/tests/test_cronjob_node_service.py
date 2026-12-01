@@ -1,3 +1,6 @@
+# 验证 cronjob_node_service 相关行为。
+# 可以从 test_options_and_detail_missing、test_create_duplicate_and_invalid_trigger 看起。
+
 """定时任务节点服务基础分支。"""
 
 from __future__ import annotations

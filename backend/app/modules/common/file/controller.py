@@ -1,3 +1,7 @@
+# 定义文件上传与下载的 HTTP 接口，连接请求参数、依赖注入与结果封装。
+# 具体业务逻辑从调用的服务继续读。
+# 本文件的入口可从 upload_controller、download_controller 看起。
+
 from pathlib import Path
 from typing import Annotated, Literal
 
@@ -25,6 +29,7 @@ async def upload_controller(
     ] = "file",
     target_path: Annotated[str | None, Form(description="目标目录路径（仅 resource 类型支持）")] = None,
 ) -> JSONResponse:
+    # 文件与目标目录走 multipart 表单。upload_type 独立放在查询串，例如上传头像时传 upload_type=avatar。
     result = await FileService.upload_service(
         base_url=str(request.base_url),
         file=file,
@@ -41,6 +46,7 @@ async def download_controller(
     delete: Annotated[bool, Body(description="是否删除文件")] = False,
 ) -> FileResponse:
     result = await FileService.download_service(file_path=file_path)
+    # 清理交给响应后的任务。例如临时导出文件要先完整回传，发送完成后才删除。
     if delete:
         background_tasks.add_task(UploadUtil.delete_file, Path(result.file_path))
     return UploadFileResponse(file_path=result.file_path, filename=result.file_name)

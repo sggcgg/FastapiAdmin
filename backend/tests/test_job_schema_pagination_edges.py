@@ -1,3 +1,5 @@
+# 验证 job_schema_pagination_edges 相关行为。可以从 test_job_schema、test_pagination_util 看起。
+
 """调度任务 schema / 分页工具边缘。"""
 
 from __future__ import annotations

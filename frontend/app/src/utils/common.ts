@@ -1,3 +1,5 @@
+// 收纳小程序多个页面复用的通用函数，减少页面重复实现数据或文本处理。
+
 /**
  * CommonUtil 工具方法
  * 提供 deepClone / isString / isObj / isDef / deepMerge 等工具方法

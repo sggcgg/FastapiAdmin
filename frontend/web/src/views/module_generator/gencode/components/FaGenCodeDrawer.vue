@@ -80,6 +80,8 @@
 </template>
 
 <script setup lang="ts">
+// 在抽屉中浏览生成或预览的代码文件。
+
 import type { FormRules } from "element-plus";
 import { Close, Right, FolderOpened, Back, Download } from "@element-plus/icons-vue";
 import type { EditorConfiguration } from "codemirror";

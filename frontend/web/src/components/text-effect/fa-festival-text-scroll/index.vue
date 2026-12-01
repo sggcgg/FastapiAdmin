@@ -17,6 +17,8 @@
 </template>
 
 <script setup lang="ts">
+// 显示节日提示文本的滚动效果。
+
 import { computed } from "vue";
 import { storeToRefs } from "pinia";
 import { useSettingsStore } from "@stores";

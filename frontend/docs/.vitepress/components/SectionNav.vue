@@ -17,6 +17,8 @@
 </template>
 
 <script setup lang="ts">
+// 提供文档站首页内容分区导航。
+
 import { ref, computed, onMounted, onUnmounted } from 'vue'
 import { useData } from 'vitepress'
 

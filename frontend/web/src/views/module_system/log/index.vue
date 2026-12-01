@@ -306,6 +306,8 @@
 </template>
 
 <script setup lang="ts">
+// 展示系统日志并提供查询与维护入口；接口层分别封装登录和操作日志。
+
 import OperationLogAPI, {
   type OperationLogPageQuery,
   type OperationLogTable,

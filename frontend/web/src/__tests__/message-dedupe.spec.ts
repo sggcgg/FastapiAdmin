@@ -1,3 +1,5 @@
+// 验证 message-dedupe 相关行为。可以从 message dedupe、合并同级别短时间消息并关闭上一条 看起。
+
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 const mocks = vi.hoisted(() => ({

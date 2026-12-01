@@ -48,6 +48,8 @@
 </template>
 
 <script setup lang="ts">
+// 展示运行后的节点结果、输出和日志。
+
 import { Close, Loading } from "@element-plus/icons-vue";
 import type { RunResult } from "@/api/module_task/orchestration";
 import type { RunStatusMeta } from "./types";

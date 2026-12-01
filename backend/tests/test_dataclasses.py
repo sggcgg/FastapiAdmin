@@ -1,3 +1,5 @@
+# 验证 dataclasses 相关行为。可以从 test_dataclasses_instantiation 看起。
+
 """请求/令牌/上传等轻量数据结构。"""
 
 from __future__ import annotations

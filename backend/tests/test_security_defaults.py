@@ -1,3 +1,6 @@
+# 验证 security_defaults 相关行为。
+# 可以从 test_custom_exception_defaults_to_4xx、test_custom_exception_status_resolution 看起。
+
 """安全默认值与异常状态码回归测试。
 
 覆盖 backend/audit-security.md 的 S9/S10 与 backend/audit-backend.md 的 H1/H5 同类根因：

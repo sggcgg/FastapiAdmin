@@ -1,3 +1,5 @@
+# 数据库链式迁移，处理「清理废弃部门授权关系与旧工作流按钮」。从 upgrade() 看升级操作，从 downgrade() 看脚本提供的回退路径。
+
 """clean dead role-dept links and obsolete workflow buttons
 
 Revision ID: b7c8d9e0f1a2

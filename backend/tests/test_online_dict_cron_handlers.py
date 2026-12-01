@@ -1,3 +1,6 @@
+# 验证 online_dict_cron_handlers 相关行为。
+# 可以从 test_dict_batch_delete_and_type_list、test_cleanup_expired_logs_guard 看起。
+
 """在线用户/字典 CRUD/日志清理处理器。"""
 
 from __future__ import annotations

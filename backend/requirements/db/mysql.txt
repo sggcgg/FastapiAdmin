@@ -1,3 +1,5 @@
+# 列出 MySQL 方言使用的 Python 驱动等依赖。
+
 # ============================================================================
 # MySQL 驱动（DATABASE_TYPE=mysql 时必需）
 #   aiomysql / pymysql：异步与同步连接，分别对应 ASYNC_DB_URI 与 DB_URI

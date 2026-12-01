@@ -76,6 +76,8 @@
 </template>
 
 <script setup lang="ts">
+// 在日历格中展示日期及对应业务事件。
+
 import { ref, computed, watch } from "vue";
 import dayjs from "dayjs";
 

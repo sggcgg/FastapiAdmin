@@ -1,3 +1,7 @@
+# 定义定时任务节点的 HTTP 接口，连接请求参数、依赖注入与结果封装。
+# 具体业务逻辑从调用的服务继续读。
+# 本文件的入口可从 get_node_handlers_controller、get_node_options_controller 看起。
+
 from typing import Annotated
 
 from fastapi import APIRouter, Body, Depends, Path, Query, Security, status

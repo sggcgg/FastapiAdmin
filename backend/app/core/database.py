@@ -1,3 +1,5 @@
+# 组装 SQLAlchemy 同步引擎、异步引擎和会话工厂。请求侧的会话生命周期由 dependencies.py 管理。
+
 from sqlalchemy import Engine, create_engine, event
 from sqlalchemy.ext.asyncio import AsyncEngine, AsyncSession, async_sessionmaker, create_async_engine
 
@@ -77,6 +79,7 @@ def create_async_engine_and_session(db_url: str = settings.ASYNC_DB_URI) -> tupl
         raise
     else:
         # 异步数据库会话工厂
+        # 引擎负责连接池。会话工厂按请求创建会话，事务边界由调用处决定。
         AsyncSessionLocal = async_sessionmaker[AsyncSession](
             bind=async_engine,
             autocommit=settings.AUTOCOMMIT,

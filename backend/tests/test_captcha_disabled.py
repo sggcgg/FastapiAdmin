@@ -1,3 +1,5 @@
+# 验证 captcha_disabled 相关行为。可以从 test_get_captcha_when_disabled_returns_enable_false 看起。
+
 """验证码关闭时 /captcha/get 的行为 —— 返回 enable=false 而不是报错。"""
 
 from fastapi.testclient import TestClient

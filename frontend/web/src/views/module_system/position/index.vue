@@ -154,6 +154,8 @@
 </template>
 
 <script setup lang="ts">
+// 管理岗位列表、启停与表单操作；账号和岗位的绑定在用户模块处理。
+
 import PositionAPI, {
   type PositionForm,
   type PositionPageQuery,

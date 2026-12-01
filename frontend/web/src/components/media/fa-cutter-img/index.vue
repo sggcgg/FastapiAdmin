@@ -64,6 +64,8 @@
 </template>
 
 <script setup lang="ts">
+// 协调图片裁剪区域与裁剪结果，供头像等上传前编辑使用。
+
 import { computed, onMounted, ref, watch } from "vue";
 import ImgCutter from "vue-img-cutter";
 import "vue-img-cutter/vue-img-cutter.css";

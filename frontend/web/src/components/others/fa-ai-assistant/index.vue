@@ -118,6 +118,8 @@
 </template>
 
 <script setup lang="ts">
+// 承载公共 AI 助手入口或聊天面板。
+
 defineOptions({ name: "FaAiAssistant" });
 
 import { resolveIconForFaSvgIcon } from "@utils";

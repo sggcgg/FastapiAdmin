@@ -1,3 +1,5 @@
+# 执行业务层的Redis 缓存监控流程，协调校验、数据库操作和其他依赖。接口入口可对照同目录 controller.py。
+
 from redis.asyncio.client import Redis
 
 from app.common.enums import RedisInitKeyConfig
@@ -15,6 +17,7 @@ class CacheService:
         db_size = await RedisCURD(redis).db_size()
         command_stats_dict = await RedisCURD(redis).commandstats()
 
+        # Redis 的 commandstats 按命令累计调用次数。例如 cmdstat_get 被转换成 GET 的图表数据。
         command_stats = [{"name": key.split("_")[1], "value": str(value.get("calls"))} for key, value in command_stats_dict.items()]
         return CacheMonitorSchema(command_stats=command_stats, db_size=db_size, info=info)
 
@@ -33,6 +36,7 @@ class CacheService:
     @staticmethod
     async def get_monitor_cache_keys(redis: Redis, cache_name: str) -> list:
         cache_keys = await RedisCURD(redis).get_keys(f"{cache_name}*")
+        # 返回命名空间后的部分。例如 prefix:group:item 只去掉 prefix:，余下的冒号保留。
         return [key.split(":", 1)[1] for key in cache_keys if key.startswith(f"{cache_name}:")]
 
     @staticmethod

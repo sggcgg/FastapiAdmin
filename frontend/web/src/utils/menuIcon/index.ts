@@ -1,3 +1,5 @@
+// 提供菜单图标的统一处理入口，供导航组件根据菜单配置显示图标。
+
 import type { Component } from "vue";
 
 /**

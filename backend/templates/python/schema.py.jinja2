@@ -1,3 +1,4 @@
+{# 生成 Pydantic 输入、输出和搜索模型。 -#}
 # -*- coding: utf-8 -*-
 
 from pydantic import BaseModel, ConfigDict, Field
@@ -5,6 +6,7 @@ from pydantic import BaseModel, ConfigDict, Field
 {{ import_stmt }}
 {% endfor %}
 from app.core.base_schema import BaseSchema, UserBySchema, BaseQueryParam, UserByQueryParam
+{# Jinja 的 for 有独立作用域。在这里直接筛选字段，例如发现 date 字段就生成日期校验器导入。 -#}
 {% set has_date_validator = columns | selectattr('python_type', 'equalto', 'date') | list | length > 0 %}
 {% set has_time_validator = columns | selectattr('python_type', 'equalto', 'time') | list | length > 0 %}
 {% set has_datetime_validator = columns | selectattr('python_type', 'equalto', 'datetime') | list | length > 0 %}

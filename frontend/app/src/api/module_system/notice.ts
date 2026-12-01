@@ -1,3 +1,5 @@
+// 封装公告与已读状态的接口调用，让页面复用请求路径、参数与响应类型。可以从 getPage 跟到统一请求层。
+
 import type { BatchSetStatus } from './user'
 import { http } from '@/http'
 

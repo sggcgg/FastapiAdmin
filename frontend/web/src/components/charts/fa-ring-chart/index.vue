@@ -9,6 +9,8 @@
 </template>
 
 <script setup lang="ts">
+// 把传入的数据和配置转换为环形图选项，交给公共图表逻辑渲染。
+
 import type { EChartsOption } from "@/plugins/echarts";
 import { useChartOps, useChartComponent } from "@/hooks/core/useChart";
 import type { RingChartProps } from "@/types/component/chart";

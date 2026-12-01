@@ -45,6 +45,8 @@
 </template>
 
 <script setup lang="ts">
+// 以树表展示菜单与权限项，提供勾选和展开交互。
+
 import { ref, watch, nextTick, shallowRef } from "vue";
 import { Search } from "@element-plus/icons-vue";
 import FaMenuRouteIcon from "@/components/navigation/fa-menu-route-icon/index.vue";

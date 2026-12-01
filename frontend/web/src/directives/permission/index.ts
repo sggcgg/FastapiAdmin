@@ -1,3 +1,5 @@
+// 将权限判断接到模板指令，控制页面按钮等操作入口的展示。
+
 import type { Directive, DirectiveBinding } from "vue";
 import { useAuth } from "@/hooks/core/useAuth";
 

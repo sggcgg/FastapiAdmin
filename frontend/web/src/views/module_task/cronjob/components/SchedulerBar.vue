@@ -75,6 +75,8 @@
 </template>
 
 <script setup lang="ts">
+// 展示调度器当前状态及允许执行的操作。
+
 import {
   Refresh,
   RefreshRight,

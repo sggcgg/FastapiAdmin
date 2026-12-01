@@ -1,3 +1,5 @@
+# 验证 scheduler_reconcile 相关行为。可以从 test_reconcile 看起。
+
 """节点任务自愈：补注册/移除/跳过。"""
 
 from __future__ import annotations

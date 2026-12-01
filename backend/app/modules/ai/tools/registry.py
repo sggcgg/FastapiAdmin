@@ -1,3 +1,5 @@
+# 定义提供给 AI 的只读工具及参数签名检查。聊天服务根据请求配置选择是否加载。
+
 """AI 只读工具注册表（FastHub ``ai_tools`` 的只读子集）。
 
 设计要点：
@@ -99,6 +101,7 @@ def build_readonly_tools(auth: AuthSchema, redis: Any | None = None) -> list[Rea
         ReadonlyToolSpec("cron_jobs", "列出最近的定时任务及其状态", cron_jobs),
         ReadonlyToolSpec("redis_keys", "按模式浏览 Redis 键名（只读，不读取值）", redis_keys),
     ]
+    # 工具签名会变成模型可见参数。例如模型可以填写 limit，请求绑定的 Redis 客户端从闭包获取。
     _assert_no_injected_params(tools)
     return tools
 

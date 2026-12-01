@@ -1,3 +1,5 @@
+# 验证 integration_gencode_api_pg 相关行为。可以从 test_gencode_api、test_gencode_output_api 看起。
+
 """代码生成 HTTP 接口（真实 PG）。"""
 
 from __future__ import annotations

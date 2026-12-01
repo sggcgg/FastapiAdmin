@@ -72,6 +72,8 @@
 </template>
 
 <script setup lang="ts">
+// 为业务弹窗统一标题、确认和取消等行为。
+
 import type { DialogProps } from "element-plus";
 import { ElDialog } from "element-plus";
 import { computed, ref, useAttrs, watch, onMounted, onUnmounted } from "vue";
